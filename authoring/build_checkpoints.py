@@ -14,6 +14,7 @@ for n,title in enumerate(titles):
     shutil.copytree(root/'frontend',folder/'frontend',dirs_exist_ok=True)
     config={'checkpoint':n,'title':title,'engine':'starter' if n==0 else 'raw' if n<7 else 'agents_api' if n==13 else 'langchain','ui_cards':n>=5,'trace':n>=15,'mask_input':n>=19,'friendly_errors':n>=16,'builder':n in [14,22]}
     if n>=21:shutil.copy(a/'regression.py',folder/'regression.py')
+    if n==22:shutil.copy(a/'handover.md',folder/'handover.md')
     (folder/'config.json').write_text(json.dumps(config,indent=2)+'\n')
     allowed=base+(['search_policy'] if n>=6 else [])+(['get_flight_status'] if n>=8 else [])
     if n>=11:allowed+=['quote_flight_change','change_flight','quote_cancellation','cancel_booking','quote_seat_update','update_booking']
@@ -27,12 +28,13 @@ for n,title in enumerate(titles):
     (folder/'agent.py').write_text(code)
     instructions=(a/'instructions.txt').read_text()
     if n==2: instructions=instructions.replace('For missing references, ask a clear question. For unavailable records or rules, say what is missing and offer human escalation.','')
+    if n>=16:instructions+='\nIf flight search fails, say the search could not be completed, do not claim a booking change, and offer a retry or human support.\n'
     if n==17:instructions+='\nEXTRA CONTEXT: '+('Historical catering notes. '*30)
     (folder/'instructions.txt').write_text(instructions)
     (folder/'guardrails.py').write_text((a/'guardrails.py').read_text().replace('MASK_PHONE = True','MASK_PHONE = '+str(n>=20)))
     if n==10:
         fixtures=json.loads((folder/'fixtures.json').read_text());fixtures['flights'][1]['seats']=0
-        (folder/'fixtures.json').write_text(json.dumps(fixtures,indent=2))
+        (folder/'fixtures.json').write_text(json.dumps(fixtures,indent=2)+'\n')
     if n>=19:
         toolcode=(folder/'tools.py').read_text().replace('from business import Airline','from business import Airline\nfrom guardrails import redact')
         toolcode=toolcode.replace("self.emit({'type':'tool_result','name':name,'result':result})", "result=redact(result)\n        self.emit({'type':'tool_result','name':name,'result':result})")

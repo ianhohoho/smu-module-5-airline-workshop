@@ -30,7 +30,12 @@ async def run_agent(text, history, root, customer, session, emit, instructions):
         model=ChatOpenAI(model=os.getenv('OPENAI_MODEL','gpt-4.1-mini'),timeout=35,max_retries=0,max_tokens=1000)
         agent=create_agent(model=model,tools=tools,system_prompt=instructions)
         messages=[*history,{'role':'user','content':text}]
-        result=await agent.ainvoke({'messages':messages},config={'recursion_limit':12})
+        try:
+            result=await agent.ainvoke({'messages':messages},config={'recursion_limit':12})
+        finally:
+            # Each respond() call owns one asyncio.run loop; close its HTTP client
+            # before that loop ends, including when a request or tool fails.
+            await model.root_async_client.close()
         for message in result['messages']:
             if message in history: continue
             usage=getattr(message,'usage_metadata',None)

@@ -4,9 +4,9 @@ The local app is a teaching simulation. It is not a public service and the passe
 
 ## Local rehearsal (works with this repo)
 
-1. Finish at checkpoint 22 and start the local configuration panel.
+1. Load checkpoint 21, enable builder in workspace/config.json as shown in Demo 14, and run the app. Finish at 22 after the rehearsal.
 2. Set the assistant's purpose and tone; start a new session and test ABC123.
-3. Write a handover note: intended audience, supported requests, unsupported requests, policy owner, support owner, test results and unresolved gaps.
+3. Fill workspace/handover.md with the audience, supported requests, owner names, observed tests and unresolved gaps.
 4. Demonstrate stopping access on this laptop with `uv run workshop.py stop`.
 
 ## Actual platform sharing (pending class workspace)

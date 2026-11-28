@@ -1,26 +1,60 @@
-# Verification record
+# Rehearsal and verification — 28 November 2026
 
-Checked on macOS, 28 November 2026, with the locked environment and fictional records.
+Three parallel reviewers reconstructed all 22 practical sessions in separate copies of a fresh public-repository clone. Every demo began at checkpoint X−1 and applied the instructor Markdown edits. Hands-on tasks were independently implemented from their prompts. Completed checkpoints were used for comparison and finish/catch-up verification, not as a substitute for doing the edits.
 
-## Passed
+## Results
 
-- 17 deterministic verification tests: ownership, approval, decline, expiry, stale quotes, seat availability, cancellation/refund, duplicate confirmation, masking, retrieval, checkpoint syntax, backup preservation and finish behaviour.
-- 15 dedicated booking regression checks at checkpoint 21.
-- All 23 checkpoint snapshots compile and agree with the numeric manifest.
-- Live raw loop: booking lookup and grounded answer.
-- Live LangChain with MCP: booking lookup and Sunday flight search.
-- Live managed Agents API: booking lookup and a same-session follow-up; temporary remote sessions deleted afterwards.
-- Live HTTP flow: quote S$70, no write before approval, confirmation saved once, duplicate approval returned the same result; simulated tool failure produced an alert, then recovery succeeded.
-- Browser: live booking/seat answer, tool arguments/results, itinerary card, configuration save and trace refresh.
-- Local app restart survives completion of the launcher command on macOS.
+- Fresh macOS setup with the locked dependencies succeeded.
+- All 14 demo guides reconstruct their next checkpoint: `uv run python verification/replay_guides.py`.
+- 23 integrated offline tests passed: `uv run python -m pytest verification -q`.
+- All 15 booking regression checks passed. An intentionally incorrect expected flight failed, then passed after restoration.
+- All 23 snapshots compile. All 22 practical start/finish mappings agree.
+- Live raw, LangChain, MCP and managed Agents API scenarios ran with fictional records. Remote managed test sessions were deleted afterwards.
+- Browser checks verified the S$70 quote, busy-state controls, confirmation, correct follow-up booking, blocked cross-passenger lookup, visible tool errors and saved configuration after reload.
 
-## Limits and classroom rehearsal
+## Session outcomes
 
-- Windows bootstrap and process management are implemented but have not been exercised on a Windows laptop.
-- A fresh learner laptop, restricted corporate device and large class have not been rehearsed.
-- Codespaces provisioning, a hosted click-only builder, class-workspace publishing and second-account access checks remain pending. The supplied configuration panel is local and changes instructions only.
-- Optional LangSmith export has not been verified with classroom credentials.
-- Live model output varies. The five-case live evaluator checks tool presence, not complete answer quality. Review the answers as well.
-- Price fields remain unconfigured until actual current model rates are supplied. PII masking is deliberately limited; this is not production authentication or a production airline system.
+| Checkpoint | Session | Observed result |
+| --- | --- | --- |
+| 1 | Demo 1 | Model asked for the missing booking reference; no tool or write. |
+| 2 | Demo 2 | ABC123 returned Friday/SQ-DEMO-11/18A; unknown reference returned an error. |
+| 3 | Hands-on 1 | Missing and unavailable references produced clear replies without invented details. |
+| 4 | Demo 3 | Focused CSS edit replayed; tool errors now visibly use the error style. |
+| 5 | Hands-on 2 | Enabled supplied itinerary renderer; route, day, flight and seat came from tool data. |
+| 6 | Demo 4 | Policy reply cited fare-flex; unsupported hotel request did not promise a nonexistent handoff. |
+| 7 | Demo 5 | LangChain booking lookup and same-conversation seat follow-up worked. |
+| 8 | Hands-on 3 | Flight-status tool returned On time; passenger sessions remained separate. |
+| 9 | Demo 6 | Local MCP search returned Sunday flights 21 and 23. |
+| 10 | Hands-on 4 | After fixture edit and reset, full flight 21 disappeared and flight 23 remained. |
+| 11 | Demo 7 | S$70 quote left version 0; confirmation saved Sunday/version 1; follow-up re-read it. |
+| 12 | Hands-on 5 | Decline preserved Friday; confirm saved once; repeat returned the same result. |
+| 13 | Demo 8 | Managed session returned both flight options and calculated S$70 on follow-up. |
+| 14 | Demo 9 | Saved instructions changed live replies; unknown booking remained unavailable. |
+| 15 | Demo 10 | Simulated search failure produced one alert; recovery returned real fixture options. |
+| 16 | Hands-on 6 | Newly created failed trace supported diagnosis; revised reply offered retry/support. |
+| 17 | Demo 11 | Ten-request benchmark compared baseline/shorter copies; all expected tools appeared. |
+| 18 | Hands-on 7 | Removed extra context; separate before/after reports retained; sequential live calls clean. |
+| 19 | Demo 12 | Email masked; another passenger's booking and unapproved actions remained blocked. |
+| 20 | Hands-on 8 | Phone masking added; malicious policy text did not cancel the other booking. |
+| 21 | Demo 13 | Fifteen checks passed; deliberate bad expectation failed; restored suite passed. |
+| 22 | Demo 14 | Local configuration and handover rehearsal worked; hosted sharing remains pending. |
 
-No instructor API key is included. Verification does not establish production readiness.
+## Corrections made
+
+- JSON-encoded managed tool results so a flight list is not misread as typed API content.
+- Recorded managed session IDs immediately and added bounded cleanup of active remote turns.
+- Carried confirmed application results into the next agent request; the bot now verifies the saved booking.
+- Closed LangChain's async HTTP client before its event loop ends.
+- Preserved evaluation history and replaced misleading PASS labels with TOOL CALLED/TOOL MISSING.
+- Simplified live-coding edits to named assignments, one CSS rule and one flight-seat field where applicable.
+- Added a fresh-failure step after catch-up, clearer benchmark instructions and a handover worksheet.
+- Repaired visible error feedback, initial-session handling, busy controls, readable quote/results and configuration reload.
+- Windows setup now stops on starter/diagnostic command failure instead of printing success instructions.
+
+## Limits
+
+Windows scripts were inspected but not run on Windows hardware. Fresh macOS installation was tested on the instructor machine, not a restricted learner laptop or a full class. Codespaces, hosted no-code publishing, optional LangSmith export and second-account hosted access remain pending. The local configuration lab edits instructions only.
+
+Live outputs vary. Tool presence is not answer quality. In one five-case comparison, shorter context used 7,906 input tokens versus 9,510, but total duration was 18.493s versus 15.793s: fewer tokens did not establish a speed improvement. Prices remain unconfigured until current rates are supplied. PII masking and local passenger selection are classroom demonstrations, not production security.
+
+No instructor API key or runtime records are included in this repository.

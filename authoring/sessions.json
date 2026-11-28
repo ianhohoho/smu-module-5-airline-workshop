@@ -30,9 +30,9 @@
     "end": 2,
     "scenario": "Alex asks: “Show my booking ABC123.”",
     "steps": [
-      "Add get_customer and get_booking tool descriptions.",
-      "Execute approved tool requests and return their results.",
-      "Repeat until the model answers; cap the number of steps."
+      "Inspect the supplied tool descriptions; allow profile and booking lookup.",
+      "Run permitted lookup tools and return their results.",
+      "Ask the model again; stop at an answer or the six-round limit."
     ],
     "checks": [
       "ABC123 shows the stored details.",
@@ -86,7 +86,7 @@
     "number": 2,
     "start": 4,
     "end": 5,
-    "prompt": "Use the existing chat scaffold. Display the booking’s route, day, flight and seat in a compact card. Preserve messages, tool details, loading and error states.",
+    "prompt": "Use the supplied booking-card renderer in the chat scaffold. Ask Codex to enable it and improve its layout. Show route, day, flight and seat from the tool result. Preserve loading, errors and tool details.",
     "checks": [
       "The card matches the tool’s booking result.",
       "Unknown bookings still show a clear error.",
@@ -297,7 +297,7 @@
     "number": 6,
     "start": 15,
     "end": 16,
-    "prompt": "Inspect the failed search trace. Explain the cause simply. Improve the customer-facing response without claiming success. Turn the fault off and test recovery.",
+    "prompt": "Create a failed search with fault on, then inspect its trace. Improve the customer-facing response without claiming success. Turn the fault off and test recovery.",
     "checks": [
       "The failure message does not claim a change.",
       "There is one alert for the failed run.",
@@ -316,7 +316,7 @@
     "scenario": "Compare baseline instructions with a shorter version.",
     "steps": [
       "Run the same five booking and policy tasks.",
-      "Remove irrelevant context while keeping the rules.",
+      "Let the benchmark test a second copy without the extra context.",
       "Compare tool checks, duration and token usage."
     ],
     "checks": [
@@ -334,7 +334,7 @@
     "number": 7,
     "start": 17,
     "end": 18,
-    "prompt": "Run the supplied five-case benchmark. Shorten irrelevant context, rerun the cases and compare results. Keep policy rules and tool controls. Recommend keeping or reverting the change.",
+    "prompt": "Run the five-case evaluation and keep its report. Remove the irrelevant EXTRA CONTEXT paragraph, rerun the same cases and compare both reports. Preserve the policy rules and tool controls.",
     "checks": [
       "Save the before/after results.",
       "Inspect answers as well as tool checks.",

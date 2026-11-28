@@ -191,10 +191,9 @@ def main():
         if input(f'Delete {len(ids)} remote workshop test session(s)? [y/N] ').lower()!='y':return
         env_load()
         from openai import OpenAI
-        client=OpenAI();remaining=[]
-        for session_id in ids:
-            try:client.beta.agents.sessions.delete(session_id)
-            except Exception as e:remaining.append(session_id);print(type(e).__name__, 'could not delete one session')
+        from managed_cleanup import cleanup_sessions
+        client=OpenAI(timeout=30,max_retries=0)
+        remaining=cleanup_sessions(client,ids)
         ledger.write_text(json.dumps(remaining))
         print('Deleted',len(ids)-len(remaining),'workshop sessions.')
     elif args.command=='fault':

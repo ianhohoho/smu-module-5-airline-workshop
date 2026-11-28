@@ -54,7 +54,7 @@ class SessionInput(BaseModel):
 def new_session(body:SessionInput):
     if body.passenger not in ['alex','sam']:raise HTTPException(400,'Unknown fictional passenger')
     key=secrets.token_urlsafe(24)
-    sessions[key]={'customer':body.passenger,'history':[],'busy':False}
+    sessions[key]={'customer':body.passenger,'history':[],'busy':False,'application_result':None}
     return {'session':key,'passenger':body.passenger}
 
 def session(key):
@@ -73,8 +73,15 @@ async def chat(body:Chat):
     ctx['busy']=True
     queue=asyncio.Queue();loop=asyncio.get_running_loop()
     def emit(item):loop.call_soon_threadsafe(queue.put_nowait,item)
+    message=body.message
+    if ctx.get('application_result'):
+        # The Confirm button is outside the model conversation. Supply the actual
+        # saved result so the next reply does not repeat an obsolete approval request.
+        message=('Application confirmation result (recorded by this app): '+
+                 json.dumps(ctx['application_result'])+
+                 '\nUse get_booking to verify the current record if asked.\nPassenger message: '+body.message)
     async def work():
-        try:ctx['history']=await asyncio.to_thread(run_turn,WORK,body.message,ctx['history'],ctx['customer'],body.session,emit)
+        try:ctx['history']=await asyncio.to_thread(run_turn,WORK,message,ctx['history'],ctx['customer'],body.session,emit)
         finally:ctx['busy']=False;await queue.put(None)
     task=asyncio.create_task(work())
     async def stream():
@@ -98,7 +105,13 @@ def approve(body:Approval):
     try:
         airline=Airline(WORK)
         result=airline.approve(ctx['customer'],body.session,body.quote_id,body.accept)
-        if body.accept:result=airline.execute(ctx['customer'],body.session,body.quote_id)
+        if body.accept:
+            result=airline.execute(ctx['customer'],body.session,body.quote_id)
+            booking=result['booking']
+            ctx['application_result']={'approved':True,'reference':result['reference'],
+                'booking':{k:booking[k] for k in ['flight','day','seat','status','version']}}
+        else:
+            ctx['application_result']={'approved':False,'quote_id':body.quote_id,'booking_changed':False}
         return result
     except ValueError as e:raise HTTPException(400,str(e))
 

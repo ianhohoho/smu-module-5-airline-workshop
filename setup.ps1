@@ -7,7 +7,11 @@ if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
 }
 uv sync --locked
 if ($LASTEXITCODE -ne 0) { throw 'Dependency setup failed. Check the message above.' }
-if (-not (Test-Path workspace)) { uv run workshop.py catch-up 0 --yes }
+if (-not (Test-Path workspace)) {
+    uv run workshop.py catch-up 0 --yes
+    if ($LASTEXITCODE -ne 0) { throw 'Starter checkpoint setup failed. Check the message above.' }
+}
 uv run workshop.py doctor
+if ($LASTEXITCODE -ne 0) { throw 'Workshop checks failed. Resolve the message above before continuing.' }
 Write-Host "Next: uv run workshop.py configure"
 Write-Host "Then: uv run workshop.py run"
