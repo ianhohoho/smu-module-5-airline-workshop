@@ -7,5 +7,5 @@
 - Support owner: [name]
 - Last checks: [record date, cases and observed results]
 - Known gaps: [record remaining issues]
-- Stop the local app: `uv run workshop.py stop`.
+- Stop the local app: `make stop`.
 - Shared access: not configured; verify on the chosen platform with a second account.

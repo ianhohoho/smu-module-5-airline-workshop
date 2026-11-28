@@ -23,11 +23,11 @@ Nine demos + five hands-on exercises. Start at the checkpoint shown, then finish
 | 2 | Demo 8: Run the same journey through the Agents API | `catch-up 12` | `finish 13` |
 | 2 | Demo 9: Configure the assistant without editing code | `catch-up 13` | `finish 14` |
 
-Prefix commands with `uv run workshop.py`. Run `uv run workshop.py run` after catch-up. Finish restarts automatically. Checkpoint 13 is the Agents API comparison; 14 returns to LangChain.
+Prefix commands with `make`. Run `make run` after catch-up. Finish restarts automatically. Checkpoint 13 is the Agents API comparison; 14 returns to LangChain.
 
 ## Group project: branch from the Day 2 checkpoint, 14
 
-Start group work from checkpoint 14. If loading a fresh group copy, use `uv run workshop.py catch-up 14` once, then `uv run workshop.py run`. If already editing a group copy based on 14, keep the files and use run only. This uses the same LangChain app completed on Day 2. Monitoring, masking and evaluation improvements are applied to group code after the Day 3 demos; do not load instructor snapshots 15–22.
+Start group work from checkpoint 14. If loading a fresh group copy, use `make catch-up 14` once, then `make run`. If already editing a group copy based on 14, keep the files and use run only. This uses the same LangChain app completed on Day 2. Monitoring, masking and evaluation improvements are applied to group code after the Day 3 demos; do not load instructor snapshots 15–22.
 
 Read [the group brief](group-project/README.md). From now on: edit workspace/, Save All and run. **Do not use catch-up or finish again during group work.**
 

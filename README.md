@@ -15,13 +15,15 @@ This repository is independent of the teaching slide deck. All passengers, booki
 | macOS | `bash setup.sh` |
 | Windows PowerShell | `powershell -File .\setup.ps1` |
 
+The repository supplies a `make` shortcut for the VS Code **Workshop** terminal on Mac and Windows. It forwards commands to the Python launcher; GNU Make, Xcode and build tools are not needed. These terminal settings apply only to this folder. If VS Code asks, trust this workshop folder after reviewing its source.
+
 The scripts install uv if needed, download the pinned Python version, and install locked dependencies. No Node, Docker or database server is required. Network access is required. If an organisation blocks script execution or software installation, ask the classroom helper; do not disable device security. Codespaces preparation is deferred.
 
-4. Close and reopen the VS Code terminal if `uv` is not found, then run:
+4. Close the setup terminal. Choose **Terminal → New Terminal** and check its profile is **Workshop**. Then run:
 
 ```sh
-uv run workshop.py configure
-uv run workshop.py run
+make configure
+make run
 ```
 
 Paste **your own** API key into the hidden terminal prompt. It is saved to ignored `.env`, outside the editable workspace. ChatGPT subscriptions and API usage are separate. The instructor's key is not distributed.
@@ -31,13 +33,13 @@ Paste **your own** API key into the hidden terminal prompt. It is saved to ignor
 At the Day 2 group briefing, nominate one operator and open the workshop folder in VS Code. Save All. In the repository-root terminal, run **once**:
 
 ```sh
-uv run workshop.py catch-up 14
-uv run workshop.py run
+make catch-up 14
+make run
 ```
 
 Type `y`. Verify **Checkpoint 14 · Visual configuration lab** in the app and `"engine": "langchain"` in `workspace/config.json`.
 
-Then follow the [group-project instructions](group-project/README.md): choose one track, implement both stories and keep one evidence sheet. **Edit workspace/, never checkpoints/14/.** After edits, Save All and run `uv run workshop.py run`.
+Then follow the [group-project instructions](group-project/README.md): choose one track, implement both stories and keep one evidence sheet. **Edit workspace/, never checkpoints/14/.** After edits, Save All and run `make run`.
 
 **Do not run catch-up or finish during group development or Day 3 demos.** They replace workspace/ with an official snapshot. Keep the same group copy on Day 3 and submit your actual changes; there is no final checkpoint command.
 
@@ -46,16 +48,16 @@ Then follow the [group-project instructions](group-project/README.md): choose on
 At the start of a participant practical, use the checkpoint shown on its slide. For the activity ending at checkpoint 5:
 
 ```sh
-uv run workshop.py catch-up 4
-uv run workshop.py run
+make catch-up 4
+make run
 ```
 
-Edit files in **workspace/**. Save All in VS Code. Rerun `uv run workshop.py run` to apply changes. The app restarts the backend and serves the current interface; an already-open preview refreshes automatically. Ordinary reruns preserve your code and fictional booking data.
+Edit files in **workspace/**. Save All in VS Code. Rerun `make run` to apply changes. The app restarts the backend and serves the current interface; an already-open preview refreshes automatically if its port is unchanged. If the terminal prints a different URL, open that new URL. Ordinary reruns preserve your code and fictional booking data.
 
 At the end, rejoin the official version:
 
 ```sh
-uv run workshop.py finish 5
+make finish 5
 ```
 
 After the Save All confirmation, this backs up your attempt, loads completed checkpoint 5, resets its fictional data, and restarts the app. `.env`, installed dependencies and previous backups stay in place. Repeating `finish 5` while already on 5 only restarts; it does not advance again. No automatic timer can overwrite your work.
@@ -74,20 +76,24 @@ The interface is part of every checkpoint. Capability flags in `workspace/config
 - [Hands-on tasks](hands-on/README.md): five classroom tasks; three older exercises retained as optional instructor references.
 - [Verification record](VERIFICATION.md): what was tested and what still needs a classroom rehearsal.
 
+## If the shortcut is not found
+
+Open the repository **root** in VS Code, close the old terminal and create a new **Workshop** terminal. If you choose a different terminal profile, call the shortcut directly: `./bin/make run` on Mac/Linux, or `.\bin\make.cmd run` in Windows PowerShell. Use the same path with `configure`, `catch-up 4` or another command. No shell-profile edits or global aliases are required.
+
 ## Useful commands
 
 | Command | Purpose |
 | --- | --- |
-| `uv run workshop.py list` | Show available numeric checkpoints. |
-| `uv run workshop.py doctor` | Check dependencies and key presence without making an API call. |
-| `uv run workshop.py check` | Check current workspace syntax and deterministic business rules. |
-| `uv run workshop.py regression` | Run the dedicated booking scorecard after adding it with group-project/day-3-operating-steps.md, or in instructor checkpoints 21–22. |
-| `uv run workshop.py cli` | Chat in the terminal. |
-| `uv run workshop.py eval` | Run five live test cases after confirmation. |
-| `uv run workshop.py benchmark` | Compare two configurations on the same five live cases. |
-| `uv run workshop.py fault on` / `fault off` | Simulate or clear flight-search failure. |
-| `uv run workshop.py reset` | Reset fictional data and traces after confirmation; retain code. |
-| `uv run workshop.py stop` | Stop only this repository's app and child processes. |
+| `make list` | Show available numeric checkpoints. |
+| `make doctor` | Check dependencies and key presence without making an API call. |
+| `make check` | Check current workspace syntax and deterministic business rules. |
+| `make regression` | Run the dedicated booking scorecard after adding it with group-project/day-3-operating-steps.md, or in instructor checkpoints 21–22. |
+| `make cli` | Chat in the terminal. |
+| `make eval` | Run five live test cases after confirmation. |
+| `make benchmark` | Compare two configurations on the same five live cases. |
+| `make fault on` / `fault off` | Simulate or clear flight-search failure. |
+| `make reset` | Reset fictional data and traces after confirmation; retain code. |
+| `make stop` | Stop only this repository's app and child processes. |
 
 ## What is supplied
 
@@ -97,4 +103,4 @@ The passenger selector simulates signing in; it is **not production authenticati
 
 ## Instructor maintenance
 
-Edit `authoring/`, `data/` and `frontend/`, then run `uv run python authoring/build_checkpoints.py`. This regenerates official snapshots, never the learner's workspace. Keep `uv.lock` committed. Then run `uv run python authoring/build_docs.py` to refresh the participant docs. Instructor scripts are local-only and excluded from this repository. Group-project briefs live in group-project/. Codespaces configuration remains deferred.
+Edit `authoring/`, `data/` and `frontend/`, then run `make python authoring/build_checkpoints.py`. This regenerates official snapshots, never the learner's workspace. Keep `uv.lock` committed. Then run `make python authoring/build_docs.py` to refresh the participant docs. Instructor scripts are local-only and excluded from this repository. Group-project briefs live in group-project/. Codespaces configuration remains deferred.

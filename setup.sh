@@ -9,4 +9,5 @@ fi
 uv sync --locked
 if [ ! -d workspace ]; then uv run workshop.py catch-up 0 --yes; fi
 uv run workshop.py doctor
-printf '\nNext: uv run workshop.py configure\nThen: uv run workshop.py run\n'
+chmod +x bin/make
+printf '\nClose this terminal, then choose Terminal > New Terminal (Workshop).\nNext: make configure\nThen: make run\n'

@@ -13,5 +13,6 @@ if (-not (Test-Path workspace)) {
 }
 uv run workshop.py doctor
 if ($LASTEXITCODE -ne 0) { throw 'Workshop checks failed. Resolve the message above before continuing.' }
-Write-Host "Next: uv run workshop.py configure"
-Write-Host "Then: uv run workshop.py run"
+Write-Host "Close this terminal, then choose Terminal > New Terminal (Workshop)."
+Write-Host "Next: make configure"
+Write-Host "Then: make run"

@@ -1,6 +1,6 @@
 # Confirmation checks
 
-Run uv run workshop.py check.
+Run make check.
 
 | Case | Expected saved state | Observed |
 | --- | --- | --- |

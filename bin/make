@@ -1,0 +1,18 @@
+#!/bin/sh
+# Workshop shortcut; does not require GNU Make or compiler tools.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+if command -v uv >/dev/null 2>&1; then
+    uv_bin=$(command -v uv)
+elif [ -x "$HOME/.local/bin/uv" ]; then
+    uv_bin="$HOME/.local/bin/uv"
+else
+    echo 'Run bash setup.sh once, then open a new Workshop terminal in VS Code.' >&2
+    exit 127
+fi
+cd "$root"
+if [ "${1:-}" = python ]; then
+    shift
+    exec "$uv_bin" run --locked python "$@"
+fi
+exec "$uv_bin" run --locked workshop.py "$@"

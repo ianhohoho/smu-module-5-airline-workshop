@@ -6,7 +6,7 @@ Help a beginner with the current task in workspace/. Read workspace/config.json 
 - Keep API keys in the ignored root .env. Never print keys or copy them into code, UI, logs or documentation.
 - Preserve ownership, explicit approval, quote expiry and duplicate protection.
 - Use fictional data only. Do not connect to airline systems.
-- Run from the repository root: uv run workshop.py run. No manual frontend build is needed.
+- Run from the repository root: make run. No manual frontend build is needed.
 - During group work, do not run catch-up, finish or reset. Keep the group’s edited workspace; use run to apply changes. The operator loads checkpoint 14 once before development.
 - Only during Days 1–2 classroom exercises, rejoin the official checkpoint when the learner asks; catch-up and finish back up and replace workspace/.
 - A model/tool call is live and may cost money. Use the smallest relevant test; benchmark asks for confirmation.

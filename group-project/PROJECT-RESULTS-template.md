@@ -87,10 +87,10 @@ Unresolved issues:
 ## Handover
 
 - Supported workflow:
-- Run command: `uv run workshop.py run`
+- Run command: `make run`
 - Project test command:
-- Existing regression command: `uv run workshop.py regression`
-- Stop command: `uv run workshop.py stop`
+- Existing regression command: `make regression`
+- Stop command: `make stop`
 - Person/role responsible for exceptions:
 - Deployment gap 1:
 - Deployment gap 2:

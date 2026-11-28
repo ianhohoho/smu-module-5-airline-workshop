@@ -40,13 +40,13 @@ for n,title in enumerate(titles):
         toolcode=toolcode.replace("self.emit({'type':'tool_result','name':name,'result':result})", "result=redact(result)\n        self.emit({'type':'tool_result','name':name,'result':result})")
         (folder/'tools.py').write_text(toolcode)
     if n>=12:
-        (folder/'confirmation-checks.md').write_text('# Confirmation checks\n\nRun uv run workshop.py check.\n\n| Case | Expected saved state | Observed |\n| --- | --- | --- |\n| Decline | Friday, version 0 | Fill after testing |\n| Confirm | Sunday, version 1 | Fill after testing |\n| Repeat | Same result, version 1 | Fill after testing |\n')
+        (folder/'confirmation-checks.md').write_text('# Confirmation checks\n\nRun make check.\n\n| Case | Expected saved state | Observed |\n| --- | --- | --- |\n| Decline | Friday, version 0 | Fill after testing |\n| Confirm | Sunday, version 1 | Fill after testing |\n| Repeat | Same result, version 1 | Fill after testing |\n')
     # Small visible UI change for demo 3.
     if n<4:
         css=(folder/'frontend'/'style.css').read_text().replace('.error{background:#fff0e9;border-left:3px solid #b74a22}', '.error{background:#f3f5f6}')
         (folder/'frontend'/'style.css').write_text(css)
     parent=n-1
     manifest[str(n)]={'title':title,'parent':max(0,parent),'kind':'comparison' if n in [13,14,22] else 'code','files':[]}
-    (folder/'CHECKPOINT.md').write_text(f'# Checkpoint {n}: {title}\n\nEdit agent.py for orchestration; tools.py for contracts; instructions.txt for guidance.\nSupplied business.py owns the fictional records and application checks.\nRun from the repository root: `uv run workshop.py run`.\n')
+    (folder/'CHECKPOINT.md').write_text(f'# Checkpoint {n}: {title}\n\nEdit agent.py for orchestration; tools.py for contracts; instructions.txt for guidance.\nSupplied business.py owns the fictional records and application checks.\nRun from the repository root: `make run`.\n')
 (root/'checkpoints'/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print('Generated 23 complete, credential-free checkpoints.')

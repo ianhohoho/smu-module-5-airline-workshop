@@ -9,19 +9,19 @@
 At the beginning of group work, Save All and run these commands from the repository root in VS Code:
 
 ```sh
-uv run workshop.py catch-up 14
-uv run workshop.py run
+make catch-up 14
+make run
 ```
 
 Confirm with `y`. Check the banner says **Checkpoint 14 · Visual configuration lab**, and `workspace/config.json` says `"engine": "langchain"`.
 
-From now on, edit `workspace/`, save and rerun `uv run workshop.py run`. **Do not run catch-up or finish again**: keep your group's work for Day 3. Ian's Day 3 demos use his own copy.
+From now on, edit `workspace/`, save and rerun `make run`. **Do not run catch-up or finish again**: keep your group's work for Day 3. Ian's Day 3 demos use his own copy.
 
 ## Give this brief to Codex
 
 Save this entire file as `PROJECT-BRIEF.md` in the group repository, then send:
 
-> Read AGENTS.md and PROJECT-BRIEF.md. Extend our existing checkpoint-14 LangChain airline app to meet both required stories, the shared operating requirements and all acceptance checks in this brief. First inspect the app and identify the smallest changes needed. On Day 2, implement the two stories and functional checks; use `uv run workshop.py check` for existing business rules. After the Day 3 demos, continue with day-3-operating-steps.md and the operating checks. Do not implement later-day tasks before we reach that stage. Explain the files changed and the commands I should run in plain English. Do not start a new application or replace the supplied framework. Do not run catch-up, finish or reset. Ask before making live API calls that spend credits. Distinguish actual test results from checks I still need to perform in the browser.
+> Read AGENTS.md and PROJECT-BRIEF.md. Extend our existing checkpoint-14 LangChain airline app to meet both required stories, the shared operating requirements and all acceptance checks in this brief. First inspect the app and identify the smallest changes needed. On Day 2, implement the two stories and functional checks; use `make check` for existing business rules. After the Day 3 demos, continue with day-3-operating-steps.md and the operating checks. Do not implement later-day tasks before we reach that stage. Explain the files changed and the commands I should run in plain English. Do not start a new application or replace the supplied framework. Do not run catch-up, finish or reset. Ask before making live API calls that spend credits. Distinguish actual test results from checks I still need to perform in the browser.
 
 ### Rules for the implementation
 
@@ -32,7 +32,7 @@ Save this entire file as `PROJECT-BRIEF.md` in the group repository, then send:
 - For a new action, show an exact draft, require a visible Confirm/Decline choice, bind confirmation to this passenger/session and execute that approved draft once. Decline changes nothing. Changed details need a new confirmation. A repeated click/retry must return the same result without another record. Keep any existing booking-change checks intact.
 - Use only the fictional fixtures below. Keep new durable records in local state; an ordinary restart must preserve them. Create tests with disposable fixtures so tests never alter the group's live demonstration data.
 - Never call a real airline, process payments, email a passenger or publish the app. Use the operator's existing private API configuration; do not read, print or copy their key into prompts or project files.
-- Add tests for the new logic. Run `uv run workshop.py check` and `uv run workshop.py regression` as well. Explain how to run the additional tests.
+- Add tests for the new logic. Run `make check` and `make regression` as well. Explain how to run the additional tests.
 - Keep scope to the two required stories first. Do not add accounts, authentication systems, notifications, dashboards or extra workflows unless explicitly requested.
 
 ## Fictional rules and data to add

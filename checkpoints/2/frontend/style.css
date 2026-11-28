@@ -14,7 +14,6 @@ aside{align-self:start}
 .message{margin:15px 0;padding:16px;border-radius:10px;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
 .user{background:#e8f2f1;margin-left:50px}
 .assistant{background:#f3f5f6;margin-right:25px}
-.error{background:#f3f5f6}
 #messages{min-height:250px;max-height:52vh;overflow:auto}
 label{display:block;font-size:14px}
 textarea{width:100%;font:inherit;border:1px solid #bdcbd2;border-radius:7px;padding:12px;resize:vertical;margin:8px 0}
@@ -48,3 +47,6 @@ header{gap:12px}
 .run-card{border:1px solid #dce4e8;border-radius:6px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
 .run-card strong{font-size:13px}.run-card .error{padding:8px}
 #traces,#evaluations{max-height:60vh;overflow:auto}
+
+/* Keep after the tool border so failed tool results retain the coloured edge. */
+.error{background:#f3f5f6}

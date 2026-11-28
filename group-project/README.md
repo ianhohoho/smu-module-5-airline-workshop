@@ -13,13 +13,13 @@ Extend the final LangChain airline assistant with one new passenger workflow. Re
 3. Run the following **once, at the start of group work**:
 
 ```sh
-uv run workshop.py catch-up 14
-uv run workshop.py run
+make catch-up 14
+make run
 ```
 
 4. Type `y` at the save/backup confirmation. Check the app says **Checkpoint 14 · Visual configuration lab**. `workspace/config.json` should say `"engine": "langchain"`.
 5. Copy the chosen track's requirements into Codex, or save the complete brief as `PROJECT-BRIEF.md` in the group repository and ask Codex to implement it.
-6. Edit **`workspace/`**, not `checkpoints/14/`. Use **Save All → `uv run workshop.py run`** to apply changes. Restarting preserves the group's code and saved fictional records.
+6. Edit **`workspace/`**, not `checkpoints/14/`. Use **Save All → `make run`** to apply changes. Restarting preserves the group's code and saved fictional records.
 7. **Do not run `catch-up` or `finish` again during the project.** They load an official version and can replace the group's edits. Do not reset data while collecting evidence unless intentionally using disposable test fixtures.
 8. Keep the same group copy on Day 3. Ian's demonstrations use his own copy. At submission, hand over the work; there is no final checkpoint command.
 
@@ -27,7 +27,7 @@ Each operator uses their own API key. Do not put a key in Codex, slides, shared 
 
 ## When to build what
 
-- **Day 2:** branch from checkpoint 14 and build the two passenger stories, UI, confirmation and functional checks. Use `uv run workshop.py check` for existing rules.
+- **Day 2:** branch from checkpoint 14 and build the two passenger stories, UI, confirmation and functional checks. Use `make check` for existing rules.
 - **Day 3 morning:** watch Ian using his separate checkpoints 15–22. Keep your own project unchanged.
 - **Day 3 afternoon:** follow [Day 3 operating steps](day-3-operating-steps.md) to add traces, masking, evaluation and regression to your existing files. Do not load another checkpoint.
 

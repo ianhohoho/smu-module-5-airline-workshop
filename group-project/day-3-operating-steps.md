@@ -28,7 +28,7 @@ The runner and frontend already contain the supporting components. Flags reveal 
 Save All, then run from the repository root:
 
 ```sh
-uv run workshop.py run
+make run
 ```
 
 Try your new tool, open **Local traces and alerts**, and refresh. Show the real tool name/result. Add a deterministic fault switch for **your new tool**; the supplied `fault on` command affects flight search only. Demonstrate failure, no false saved action, one alert, fault off and a successful retry.
@@ -46,9 +46,9 @@ Open the supplied `authoring/regression.py` reference. Ask Codex to copy it into
 Set `regression_ui: true` in config.json after creating the file. Save and run:
 
 ```sh
-uv run workshop.py check
-uv run workshop.py regression
-uv run workshop.py run
+make check
+make regression
+make run
 ```
 
 Open **Regression scorecard → Refresh scorecard**. The original suite uses disposable fixtures rather than your active booking. Keep any failures visible; investigate them instead of deleting tests. The phone-masking check should fail if step 2 is incomplete.
@@ -61,4 +61,4 @@ After the operator agrees to the API usage, run those three prompts before and a
 
 ## Finish with the same working copy
 
-Complete the ten track cases, one peer-reported issue and its retest. Save the handover note and five slides. Continue using **Save All → `uv run workshop.py run`**. Submit your edited source and evidence; **there is no final checkpoint command**.
+Complete the ten track cases, one peer-reported issue and its retest. Save the handover note and five slides. Continue using **Save All → `make run`**. Submit your edited source and evidence; **there is no final checkpoint command**.

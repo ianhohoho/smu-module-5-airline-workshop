@@ -1,0 +1,40 @@
+{
+  "terminal.integrated.profiles.osx": {
+    "Workshop": {
+      "path": "/bin/zsh",
+      "args": [
+        "-f"
+      ],
+      "env": {
+        "PATH": "${workspaceFolder}/bin:${env:HOME}/.local/bin:${env:PATH}"
+      }
+    }
+  },
+  "terminal.integrated.defaultProfile.osx": "Workshop",
+  "terminal.integrated.profiles.linux": {
+    "Workshop": {
+      "path": "/bin/bash",
+      "args": [
+        "--noprofile",
+        "--norc"
+      ],
+      "env": {
+        "PATH": "${workspaceFolder}/bin:${env:HOME}/.local/bin:${env:PATH}"
+      }
+    }
+  },
+  "terminal.integrated.defaultProfile.linux": "Workshop",
+  "terminal.integrated.profiles.windows": {
+    "Workshop": {
+      "path": "${env:windir}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoLogo",
+        "-NoProfile"
+      ],
+      "env": {
+        "PATH": "${workspaceFolder}\\bin;${env:USERPROFILE}\\.local\\bin;${env:PATH}"
+      }
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "Workshop"
+}

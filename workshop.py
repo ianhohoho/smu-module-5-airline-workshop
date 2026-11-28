@@ -1,4 +1,4 @@
-"""Cross-platform classroom launcher. Run from the repository root with uv."""
+"""Cross-platform classroom launcher. Use the bundled make shortcut from the VS Code Workshop terminal."""
 import argparse
 import compileall
 import getpass
@@ -53,7 +53,7 @@ def manifest(): return json.loads((ROOT/'checkpoints'/'manifest.json').read_text
 
 def catch_up(number, yes=False):
     source=ROOT/'checkpoints'/str(number)
-    if not source.is_dir() or str(number) not in manifest(): raise SystemExit('Unknown checkpoint. Use: uv run workshop.py list')
+    if not source.is_dir() or str(number) not in manifest(): raise SystemExit('Unknown checkpoint. Use: make list')
     if WORK.is_symlink(): raise SystemExit('Refusing to replace a symlinked workspace.')
     if WORK.exists() and not yes:
         answer=input(f'Save All in VS Code first. Back up workspace and load checkpoint {number}? [y/N] ')
@@ -72,7 +72,7 @@ def catch_up(number, yes=False):
         print('Previous work saved:',backup.relative_to(ROOT))
     staged.rename(WORK)
     print(f'Checkpoint {number}: {manifest()[str(number)]["title"]}')
-    print('Edit workspace/. Then: uv run workshop.py run')
+    print('Edit workspace/. Then: make run')
 
 
 def doctor():
@@ -81,8 +81,8 @@ def doctor():
     print('Python:',sys.version.split()[0], '| executable:',sys.executable)
     for name in ['openai','langchain','fastapi','fastmcp']:
         print(name,importlib.metadata.version(name))
-    print('API key:', 'configured (not validated)' if os.getenv('OPENAI_API_KEY') else 'missing; run uv run workshop.py configure')
-    print('Workspace:', 'ready' if WORK.is_dir() else 'missing; run uv run workshop.py catch-up 0')
+    print('API key:', 'configured (not validated)' if os.getenv('OPENAI_API_KEY') else 'missing; run make configure')
+    print('Workspace:', 'ready' if WORK.is_dir() else 'missing; run make catch-up 0')
     print('No live API request was made.')
 
 
@@ -101,6 +101,9 @@ def configure():
 def available_port(preferred):
     for port in range(preferred,preferred+30):
         with socket.socket() as sock:
+            # Match the server's reuse semantics so TIME_WAIT does not move the preview.
+            if os.name != "nt":
+                sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             try: sock.bind(('127.0.0.1',port)); return port
             except OSError: continue
     raise SystemExit('No free workshop port. Close unused workshop instances and retry.')
@@ -134,10 +137,12 @@ def run(no_browser=False):
     else: stop(); raise SystemExit('Startup timed out. See .runtime/server.log')
     print('Workshop running:',url)
     print('Edit and save workspace/ files; rerun this same command to apply changes.')
-    print('Stop: uv run workshop.py stop | Diagnostics: uv run workshop.py doctor')
+    print('Stop: make stop | Diagnostics: make doctor')
+    if previous and previous["port"] != port:
+        print("The previous port is busy. Open the new URL above; the old tab cannot follow a changed port.")
     if status.get('load_error'): print('Your code needs a fix:',status['load_error'])
     # Existing preview detects instance change and refreshes; do not open duplicate tabs.
-    if not no_browser and previous is None:
+    if not no_browser and (previous is None or previous["port"] != port):
         if sys.platform=='darwin' and Path('/Applications/Dia.app').exists():
             subprocess.run(['open','-a','Dia',url],check=False)
         else: webbrowser.open(url)

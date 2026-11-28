@@ -203,7 +203,7 @@ $('refresh-evaluations').onclick = async () => {
   try {
     const reports = await api('/api/evaluations');
     $('evaluations').replaceChildren();
-    if (!reports.length) $('evaluations').append(node('p', 'No saved reports. Run uv run workshop.py benchmark or eval in the terminal first.'));
+    if (!reports.length) $('evaluations').append(node('p', 'No saved reports. Run make benchmark or eval in the terminal first.'));
     for (const report of reports) {
       const box = node('details'); box.append(node('summary', report.name));
       for (const row of report.rows) {
@@ -249,8 +249,8 @@ async function poll() {
     $('checkpoint').textContent = 'Checkpoint ' + health.checkpoint + ' · ' + health.title;
     $('builder').hidden = !health.builder;
     if (health.load_error) $('status').textContent = health.load_error;
-    else if (!health.configured) $('status').textContent = 'Set your API key with: uv run workshop.py configure';
-  } catch { $('status').textContent = 'App restarting or stopped. Run: uv run workshop.py run'; }
+    else if (!health.configured) $('status').textContent = 'Set your API key with: make configure';
+  } catch { $('status').textContent = 'App restarting or stopped. Run: make run'; }
 }
 async function initialize() {
   await poll();
