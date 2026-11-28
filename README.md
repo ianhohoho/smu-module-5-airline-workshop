@@ -47,6 +47,10 @@ After the Save All confirmation, this backs up your attempt, loads completed che
 
 Checkpoints are full snapshots in `checkpoints/0/` through `checkpoints/22/`. Your working folder stays `workspace/`; no Git branching or folder switching is needed. Recover an earlier attempt by copying selected files from the printed `backups/` folder into `workspace/`, then rerun. Do not copy API keys into checkpoints.
 
+## Frontend progression
+
+The interface is part of every checkpoint. Capability flags in `workspace/config.json` reveal the matching view during live coding, before Finish changes the checkpoint number. See [Frontend progression](FRONTEND-PROGRESSION.md).
+
 ## Where to go
 
 - [Session map](SESSIONS.md): all 22 numbered practical sessions.

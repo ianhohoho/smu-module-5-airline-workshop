@@ -58,3 +58,11 @@ Windows scripts were inspected but not run on Windows hardware. Fresh macOS inst
 Live outputs vary. Tool presence is not answer quality. In one five-case comparison, shorter context used 7,906 input tokens versus 9,510, but total duration was 18.493s versus 15.793s: fewer tokens did not establish a speed improvement. Prices remain unconfigured until current rates are supplied. PII masking and local passenger selection are classroom demonstrations, not production security.
 
 No instructor API key or runtime records are included in this repository.
+
+## Frontend progression update · 28 November 2026
+
+- All checkpoints include their frontend and explicit capability settings. Panels activate from settings while coding at X−1; they do not wait for Finish.
+- Added readable policy sources, flight status/options, run history with alerts, saved evaluation comparisons and regression scorecards.
+- 25 pytest checks passed, including read-only report access and persisted regression outcomes. All 14 printed demo guides reconstructed to the expected checkpoint changes. JavaScript syntax and direct/envelope/MCP flight-record tests passed.
+- Called the actual local MCP flight-search tool without a model to verify its text-content result format; fixed card parsing accordingly.
+- Browser checks used an isolated deterministic agent fixture with real fictional business tools, clearly labelled fixture output. Verified starter panels hidden, itinerary/policy/status/flight cards, trace steps, saved evaluation evidence and all 15 regression outcomes. This update did not rerun live provider evaluations or the managed API.

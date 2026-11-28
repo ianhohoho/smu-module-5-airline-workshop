@@ -62,4 +62,17 @@ class BookingChecks(unittest.TestCase):
 
 if __name__=='__main__':
     print('Business-rule scorecard; no live model calls. Review live answers separately.')
-    unittest.main(verbosity=2)
+    class RecordedResult(unittest.TextTestResult):
+        def __init__(self,*args,**kwargs):
+            super().__init__(*args,**kwargs);self.rows=[]
+        def addSuccess(self,test):
+            super().addSuccess(test);self.rows.append({'test':test.id().split('.')[-1],'result':'pass'})
+        def addFailure(self,test,err):
+            super().addFailure(test,err);self.rows.append({'test':test.id().split('.')[-1],'result':'fail'})
+        def addError(self,test,err):
+            super().addError(test,err);self.rows.append({'test':test.id().split('.')[-1],'result':'error'})
+    suite=unittest.defaultTestLoader.loadTestsFromModule(__import__('__main__'))
+    result=unittest.TextTestRunner(verbosity=2,resultclass=RecordedResult).run(suite)
+    state=ROOT/'state';state.mkdir(exist_ok=True)
+    (state/'regression.json').write_text(json.dumps({'scope':'Deterministic business rules; no live model calls','tests':result.rows},indent=2))
+    raise SystemExit(0 if result.wasSuccessful() else 1)

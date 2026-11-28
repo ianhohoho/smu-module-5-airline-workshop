@@ -12,7 +12,7 @@ for n,title in enumerate(titles):
         shutil.copy(a/name,folder/name)
     for name in ['fixtures.json','policies.json']:shutil.copy(root/'data'/name,folder/name)
     shutil.copytree(root/'frontend',folder/'frontend',dirs_exist_ok=True)
-    config={'checkpoint':n,'title':title,'engine':'starter' if n==0 else 'raw' if n<7 else 'agents_api' if n==13 else 'langchain','ui_cards':n>=5,'trace':n>=15,'mask_input':n>=19,'friendly_errors':n>=16,'builder':n in [14,22]}
+    config={'checkpoint':n,'title':title,'engine':'starter' if n==0 else 'raw' if n<7 else 'agents_api' if n==13 else 'langchain','ui_cards':n>=5,'tool_ui':n>=2,'policy_ui':n>=6,'flight_ui':n>=8,'metrics_ui':n>=17,'evaluation_ui':n>=17,'regression_ui':n>=21,'trace':n>=15,'mask_input':n>=19,'friendly_errors':n>=16,'builder':n in [14,22]}
     if n>=21:shutil.copy(a/'regression.py',folder/'regression.py')
     if n==22:shutil.copy(a/'handover.md',folder/'handover.md')
     (folder/'config.json').write_text(json.dumps(config,indent=2)+'\n')

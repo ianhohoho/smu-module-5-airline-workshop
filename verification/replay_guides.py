@@ -129,7 +129,7 @@ def apply_section(workspace: Path, relative: str, body: str) -> None:
         match = re.fullmatch(r'\s*(\.[\w-]+)\s*\{[^}]*\}\s*', code)
         if not match:
             raise ReplayError('Expected one CSS class rule')
-        updated, count = re.subn(re.escape(match[1]) + r'\s*\{[^}]*\}', lambda _: code.strip(), original)
+        updated, count = re.subn(r'^' + re.escape(match[1]) + r'\s*\{[^}]*\}', lambda _: code.strip(), original, flags=re.M)
         if count != 1:
             raise ReplayError('Expected one existing CSS rule to replace')
     elif 'Replace/create this file' in body:

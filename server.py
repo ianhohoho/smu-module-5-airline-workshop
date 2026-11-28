@@ -41,7 +41,7 @@ async def local_only(request,call_next):
     return response
 
 @app.get('/health')
-def health():return {'instance':TOKEN,'checkpoint':CONFIG['checkpoint'],'title':CONFIG['title'],'load_error':load_error,'configured':bool(os.getenv('OPENAI_API_KEY')),'ui_cards':CONFIG.get('ui_cards',False),'builder':CONFIG.get('builder',False)}
+def health():return {'instance':TOKEN,'checkpoint':CONFIG['checkpoint'],'title':CONFIG['title'],'load_error':load_error,'configured':bool(os.getenv('OPENAI_API_KEY')),'ui_cards':CONFIG.get('ui_cards',False),'builder':CONFIG.get('builder',False),'features':{k:CONFIG.get(k,False) for k in ['tool_ui','policy_ui','flight_ui','trace','metrics_ui','evaluation_ui','regression_ui']}}
 
 @app.get('/')
 def page():return FileResponse(WORK/'frontend'/'index.html')
@@ -134,6 +134,22 @@ def trace(run_id:str):
 def alerts():
     path=WORK/'state'/'alerts.jsonl'
     return [json.loads(x) for x in path.read_text().splitlines()][-30:] if path.exists() else []
+
+@app.get('/api/evaluations')
+def evaluations():
+    if not CONFIG.get('evaluation_ui'):raise HTTPException(403,'Evaluation view is not enabled at this stage.')
+    folder=WORK/'state'/'evaluations'
+    reports=[]
+    for path in sorted(folder.glob('*.json'),reverse=True)[:5]:
+        try:reports.append({'name':path.stem,'rows':json.loads(path.read_text())})
+        except (ValueError,OSError):continue
+    return reports
+
+@app.get('/api/regression')
+def regression_report():
+    if not CONFIG.get('regression_ui'):raise HTTPException(403,'Regression view is not enabled at this stage.')
+    path=WORK/'state'/'regression.json'
+    return json.loads(path.read_text()) if path.exists() else None
 
 class Builder(BaseModel):
     instructions:str=Field(max_length=2000)

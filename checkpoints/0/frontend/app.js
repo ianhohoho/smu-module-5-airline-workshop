@@ -1,6 +1,7 @@
 // Supplied interface: learners can focus on the agent in workspace/agent.py.
 const $ = id => document.getElementById(id);
 let session = null, sessionStart = null, instance = null, cards = false, busy = false;
+let features = {};
 let activePassenger = $('passenger').value;
 
 function node(tag, text, cls) {
@@ -103,13 +104,14 @@ function onEvent(event) {
     if (failed) message(String(event.result.error), 'error');
     if (event.type === 'tool_result' && event.result && typeof event.result === 'object') {
       quote(event.result);
+      renderToolCard(event.name, event.result);
       if (cards && event.name === 'get_booking' && !failed) {
         const card = node('div', undefined, 'itinerary');
         card.append(node('h3', event.result.route), node('div', event.result.day + ' · ' + event.result.flight + ' · Seat ' + event.result.seat));
         $('messages').append(card);
       }
     }
-  } else if (event.type === 'metrics') {
+  } else if (event.type === 'metrics' && features.metrics_ui) {
     $('activity').append(node('div', `${event.duration_s}s · ${event.input_tokens} input / ${event.output_tokens} output tokens · cost ${event.estimated_usd === null ? 'not configured' : '$' + event.estimated_usd.toFixed(5)}`, 'metrics'));
   }
 }
@@ -148,9 +150,83 @@ async function newSession() {
 }
 $('new-session').onclick = newSession;
 $('passenger').onchange = newSession;
+function flightRecords(result) {
+  // MCP returns text content blocks; direct tools return records.
+  let values = Array.isArray(result) ? result : (result.flights || []);
+  values = values.flatMap(value => {
+    if (value?.type !== 'text') return [value];
+    try { const parsed = JSON.parse(value.text); return Array.isArray(parsed) ? parsed : (parsed.flights || []); }
+    catch { return []; }
+  });
+  return values.filter(value => value && typeof value.id === 'string' && typeof value.price === 'number' && typeof value.seats === 'number');
+}
+function renderToolCard(name, result) {
+  if (result.error) return;
+  const box = node('div', undefined, 'result-card');
+  if (features.policy_ui && name === 'search_policy') {
+    box.append(node('h3', 'Policy sources'));
+    for (const source of result.sources || []) {
+      box.append(node('strong', source.title || source.id), node('p', source.text || source.content || ''), node('small', source.id));
+    }
+    if (!(result.sources || []).length) box.append(node('p', 'No matching source. Ask for more details.'));
+  } else if (features.flight_ui && name === 'get_flight_status') {
+    box.append(node('h3', 'Flight status'));
+    box.append(node('strong', result.id + ' · ' + result.status), node('p', `${result.route} · ${result.day} ${result.time} · Terminal ${result.terminal}`));
+  } else if (features.flight_ui && name === 'search_flights') {
+    const flights = flightRecords(result);
+    box.append(node('h3', 'Flight options'));
+    for (const flight of flights) box.append(node('p', `${flight.id} · ${flight.day} ${flight.time} · ${flight.seats} seats · S$${flight.price}`));
+    if (!flights.length) box.append(node('p', 'No available flights returned.'));
+  } else return;
+  box.append(details('Inspect source data', result));
+  $('messages').append(box);
+}
 $('refresh-traces').onclick = async () => {
-  try { $('traces').textContent = JSON.stringify({traces: await api('/api/traces'), alerts: await api('/api/alerts')}, null, 2); }
-  catch (error) { $('traces').textContent = error.message; }
+  try {
+    const [runs, alerts] = await Promise.all([api('/api/traces'), api('/api/alerts')]);
+    $('traces').replaceChildren();
+    if (!runs.length) $('traces').append(node('p', 'No saved runs yet. Send a message, then refresh.'));
+    for (const run of runs.slice().reverse()) {
+      const box = node('div', undefined, 'run-card');
+      box.append(node('strong', `${run.run_id} · ${run.status} · ${run.duration_s}s`), node('p', run.input));
+      for (const alert of alerts.filter(a => a.run_id === run.run_id)) box.append(node('p', alert.message + ' · ' + alert.owner, 'error'));
+      for (const event of run.events.filter(e => ['tool_start','tool_result','error'].includes(e.type))) {
+        const failed = event.type === 'error' || Boolean(event.result?.error);
+        box.append(node('p', (event.name || 'Application') + ' → ' + (failed ? 'Failed' : event.type === 'tool_start' ? 'Requested' : 'Returned'), failed ? 'error' : ''));
+      }
+      box.append(details('Full recorded events', run));
+      $('traces').append(box);
+    }
+  } catch (error) { $('traces').textContent = error.message; }
+};
+$('refresh-evaluations').onclick = async () => {
+  try {
+    const reports = await api('/api/evaluations');
+    $('evaluations').replaceChildren();
+    if (!reports.length) $('evaluations').append(node('p', 'No saved reports. Run uv run workshop.py benchmark or eval in the terminal first.'));
+    for (const report of reports) {
+      const box = node('details'); box.append(node('summary', report.name));
+      for (const row of report.rows) {
+        const card = node('div', undefined, 'run-card');
+        card.append(node('strong', `${row.configuration} · ${row.case}`));
+        card.append(node('p', `${row.expected_tool}: ${row.tool_check ? 'called' : 'missing'} · ${row.duration_s ?? '—'}s`));
+        card.append(node('p', `${row.input_tokens ?? 0} input / ${row.output_tokens ?? 0} output tokens`));
+        const answer = row.events.filter(e => e.type === 'answer').map(e => e.text).join('\n');
+        card.append(node('p', answer || 'No answer recorded.'), details('Inspect evidence', row));
+        box.append(card);
+      }
+      $('evaluations').append(box);
+    }
+  } catch (error) { $('evaluations').textContent = error.message; }
+};
+$('refresh-regression').onclick = async () => {
+  try {
+    const report = await api('/api/regression');
+    $('regression').replaceChildren();
+    if (!report) { $('regression').append(node('p', 'No saved scorecard yet.')); return; }
+    $('regression').append(node('p', report.scope));
+    for (const test of report.tests) $('regression').append(node('p', test.result.toUpperCase() + ' · ' + test.test.replace(/^test_\d+_/, '').replaceAll('_', ' '), test.result === 'pass' ? '' : 'error'));
+  } catch (error) { $('regression').textContent = error.message; }
 };
 $('save-config').onclick = async () => {
   try {
@@ -164,6 +240,12 @@ async function poll() {
     if (instance && instance !== health.instance) { location.reload(); return; }
     instance = health.instance;
     cards = health.ui_cards;
+    features = health.features || {};
+    $('tool-panel').hidden = !features.tool_ui;
+    $('stage-hint').hidden = features.tool_ui || health.builder;
+    $('trace-panel').hidden = !features.trace;
+    $('evaluation-panel').hidden = !features.evaluation_ui;
+    $('regression-panel').hidden = !features.regression_ui;
     $('checkpoint').textContent = 'Checkpoint ' + health.checkpoint + ' · ' + health.title;
     $('builder').hidden = !health.builder;
     if (health.load_error) $('status').textContent = health.load_error;
