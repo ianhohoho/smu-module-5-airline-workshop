@@ -1,6 +1,6 @@
 # Independent Codex exercises
 
-Ask Codex, run the result, inspect evidence, then finish at the official checkpoint.
+Hands-on 1–5 are classroom tasks on Days 1–2. Ask Codex, run, inspect and finish at the checkpoint on the slide. Hands-on 6–8 are retained optional instructor references only. Do not load them into your group project: groups start from checkpoint 14 once and keep their edits.
 
 - [1 · Make booking errors easy to understand](01.md) — 2 → 3
 - [2 · Turn a booking result into an itinerary card](02.md) — 4 → 5

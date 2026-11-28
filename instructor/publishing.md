@@ -4,7 +4,7 @@ The local app is a teaching simulation. It is not a public service and the passe
 
 ## Local rehearsal (works with this repo)
 
-1. Load checkpoint 21, enable builder in workspace/config.json as shown in Demo 14, and run the app. Finish at 22 after the rehearsal.
+1. In the instructor copy only, load checkpoint 21, enable builder in workspace/config.json as shown in Demo 14, and run the app. Finish at 22 after the rehearsal.
 2. Set the assistant's purpose and tone; start a new session and test ABC123.
 3. Fill workspace/handover.md with the audience, supported requests, owner names, observed tests and unresolved gaps.
 4. Demonstrate stopping access on this laptop with `uv run workshop.py stop`.
@@ -17,4 +17,4 @@ The local app is a teaching simulation. It is not a public service and the passe
 4. Use a separate authorised learner account to open and test the published agent. Also verify an unauthorised account cannot access it.
 5. Show the disable/unshare control, identify the support owner, and retain observed evidence.
 
-Do not expose the local FastAPI app on the internet to simulate this step. No workspace, user access or publishing permission is provisioned by these scripts. The course's group-project requirements will be developed separately.
+Do not expose the local FastAPI app on the internet to simulate this step. No workspace, user access or publishing permission is provisioned by these scripts. Groups extend the final checkpoint-14 local app. Follow [group-project instructions](../group-project/README.md); do not run this instructor rehearsal over group work.

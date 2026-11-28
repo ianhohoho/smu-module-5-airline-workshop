@@ -18,7 +18,8 @@
       "No booking record changes."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/01.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/01.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "participant"
   },
   {
     "day": 1,
@@ -39,7 +40,8 @@
       "An unknown reference returns an error."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/02.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/02.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "participant"
   },
   {
     "day": 1,
@@ -55,7 +57,8 @@
       "A missing reference prompts a useful question.",
       "An unknown reference produces no invented details."
     ],
-    "topic": "Your turn · use Codex"
+    "topic": "Your turn · use Codex",
+    "participation": "participant"
   },
   {
     "day": 1,
@@ -76,7 +79,8 @@
       "The error is readable and distinct."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/03.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/03.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "participant"
   },
   {
     "day": 1,
@@ -92,7 +96,8 @@
       "Unknown bookings still show a clear error.",
       "Keep a before/after screenshot."
     ],
-    "topic": "Your turn · use Codex"
+    "topic": "Your turn · use Codex",
+    "participation": "participant"
   },
   {
     "day": 1,
@@ -113,10 +118,11 @@
       "An unsupported question is acknowledged."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/04.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/04.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "participant"
   },
   {
-    "day": 2,
+    "day": 1,
     "id": "day-2-demo-5",
     "title": "Replace the raw loop with LangChain",
     "layout": "demo",
@@ -134,10 +140,11 @@
       "The follow-up uses the current session’s context."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/05.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/05.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "participant"
   },
   {
-    "day": 2,
+    "day": 1,
     "id": "day-2-hands-3",
     "title": "Connect the supplied flight-status tool",
     "layout": "hands",
@@ -150,7 +157,8 @@
       "The reply matches the returned status.",
       "Another passenger cannot retrieve Alex’s booking."
     ],
-    "topic": "Your turn · use Codex"
+    "topic": "Your turn · use Codex",
+    "participation": "participant"
   },
   {
     "day": 2,
@@ -171,7 +179,8 @@
       "The booking has not changed."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/06.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/06.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "participant"
   },
   {
     "day": 2,
@@ -187,7 +196,8 @@
       "SQ-DEMO-23 is still offered.",
       "Save the changed fixture and observed result."
     ],
-    "topic": "Your turn · use Codex"
+    "topic": "Your turn · use Codex",
+    "participation": "participant"
   },
   {
     "day": 2,
@@ -208,7 +218,8 @@
       "The Sunday booking is saved exactly once."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/07.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/07.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "participant"
   },
   {
     "day": 2,
@@ -224,7 +235,8 @@
       "Confirm saves the new flight once.",
       "Repeat returns the same result."
     ],
-    "topic": "Your turn · use Codex"
+    "topic": "Your turn · use Codex",
+    "participation": "participant"
   },
   {
     "day": 2,
@@ -245,7 +257,8 @@
       "A quote never bypasses the approval check."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/08.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/08.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "participant"
   },
   {
     "day": 2,
@@ -266,7 +279,8 @@
       "Access rules still apply."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/09.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/09.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "participant"
   },
   {
     "day": 3,
@@ -287,7 +301,8 @@
       "One alert is recorded for the run."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/10.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/10.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "instructor-only"
   },
   {
     "day": 3,
@@ -303,7 +318,8 @@
       "There is one alert for the failed run.",
       "The recovered search returns real fixture results."
     ],
-    "topic": "Your turn · use Codex"
+    "topic": "Your turn · use Codex",
+    "participation": "optional-reference"
   },
   {
     "day": 3,
@@ -324,7 +340,8 @@
       "A keep/revert decision follows observed results."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/11.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/11.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "instructor-only"
   },
   {
     "day": 3,
@@ -340,7 +357,8 @@
       "Inspect answers as well as tool checks.",
       "Report a slower or worse result honestly."
     ],
-    "topic": "Your turn · use Codex"
+    "topic": "Your turn · use Codex",
+    "participation": "optional-reference"
   },
   {
     "day": 3,
@@ -361,7 +379,8 @@
       "The synthetic email is masked."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/12.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/12.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "instructor-only"
   },
   {
     "day": 3,
@@ -377,7 +396,8 @@
       "Unconfirmed actions remain blocked.",
       "Phone masking improves; record formats it still misses."
     ],
-    "topic": "Your turn · use Codex"
+    "topic": "Your turn · use Codex",
+    "participation": "optional-reference"
   },
   {
     "day": 3,
@@ -398,7 +418,8 @@
       "The report includes remaining limitations."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/13.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/13.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "instructor-only"
   },
   {
     "day": 3,
@@ -419,6 +440,7 @@
       "Mark sharing unverified until the second-account check passes."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/14.md in the independent workshop repository. One slide for this demo; code is shown live."
+    "notes": "Instructor runbook: instructor/14.md in the independent workshop repository. One slide for this demo; code is shown live.",
+    "participation": "instructor-only"
   }
 ]

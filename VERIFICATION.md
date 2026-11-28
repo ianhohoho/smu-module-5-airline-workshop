@@ -66,3 +66,12 @@ No instructor API key or runtime records are included in this repository.
 - 25 pytest checks passed, including read-only report access and persisted regression outcomes. All 14 printed demo guides reconstructed to the expected checkpoint changes. JavaScript syntax and direct/envelope/MCP flight-record tests passed.
 - Called the actual local MCP flight-search tool without a model to verify its text-content result format; fixed card parsing accordingly.
 - Browser checks used an isolated deterministic agent fixture with real fictional business tools, clearly labelled fixture output. Verified starter panels hidden, itinerary/policy/status/flight cards, trace steps, saved evaluation evidence and all 15 regression outcomes. This update did not rerun live provider evaluations or the managed API.
+
+## 28 November 2026 · revised participant and group sequence
+
+- Participant code-alongs: nine demos + five hands-on segments across Days 1–2, progressing 0–14. LangChain/status moved into Day 1.
+- Groups branch from the Day 2 checkpoint **14**, keep their edits and add Day 3 operating checks after watching the demos. Checkpoints 15–22 are instructor-only. No group catch-up/finish during development.
+- Three standalone briefs, two stories and ten acceptance cases each; one evidence template; 90 + 60 + 60 minutes of group development, peer testing and five-slide presentations for 5–6 groups.
+- The teaching deck remains independent of this repository and local only.
+- Repository verification against checkpoint 14: 25 passed. Exact instructor-guide edit reconstruction: 14/14 passed. The Day 3 operating steps were applied to a disposable checkpoint-14 copy without loading another snapshot; all 15 regression checks passed. No live API calls were made for this revision.
+- These checks verify the supplied baseline, guides and deck. The three new group extensions remain learner assignments; complete reference solutions have not been rehearsed for this revision.

@@ -1,6 +1,6 @@
 # Instructor runbooks
 
-One runbook per live demo. The deck remains separate. Session numbers are the resulting checkpoint, not the demo number. Every section starts at X−1 and finishes at X.
+One runbook per live demo. The deck remains separate. Session numbers are the resulting checkpoint, not the demo number. Demos 1–9 are participant code-alongs on Days 1–2. Demos 10–14 are instructor-only on Day 3. Participants start the group project from checkpoint 14 and keep that copy unchanged during demonstrations.
 
 - [Demo 1 · Make the first live model call](01.md) — 0 → 1
 - [Demo 2 · Build the booking lookup loop](02.md) — 1 → 2
@@ -17,4 +17,4 @@ One runbook per live demo. The deck remains separate. Session numbers are the re
 - [Demo 13 · Run the booking-agent regression scorecard](13.md) — 20 → 21
 - [Demo 14 · Rehearse the handover and access checks](14.md) — 21 → 22
 
-Before class: run setup, check model access, rehearse each selected live flow, and verify browser reload and finish/backup. Keep the group-project slots as placeholders.
+Before class: run setup, check model access, rehearse each selected live flow, and verify browser reload and finish/backup. Use [Group project facilitation](group-project.md) for the start-at-14 handoff and 90 + 60 + 60 minute development blocks.

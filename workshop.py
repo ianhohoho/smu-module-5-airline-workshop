@@ -182,7 +182,7 @@ def main():
             stop();shutil.rmtree(WORK/'state',ignore_errors=True);print('Data reset. Run again.')
     elif args.command=='regression':
         path=WORK/'regression.py'
-        if not path.exists():raise SystemExit('This scorecard is added in session 21. Use check for earlier stages.')
+        if not path.exists():raise SystemExit('Use check first. After the Day 3 demos, follow group-project/day-3-operating-steps.md to add this scorecard to your existing workspace. Instructor snapshots 21–22 also include it.')
         raise SystemExit(subprocess.call([sys.executable,str(path)],cwd=ROOT))
     elif args.command=='cleanup-managed':
         ledger=WORK/'state'/'managed_sessions.json'

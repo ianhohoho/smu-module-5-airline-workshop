@@ -1,6 +1,6 @@
 # Module 5 · Airline agent workshop
 
-Build a fictional airline support assistant over three days: raw model calls, LangChain and MCP, a managed Agents API comparison, then tracing, performance and tests. The chat interface and business-data layer are supplied. Coding along is optional; every practical session has a completed checkpoint.
+Build a fictional airline support assistant in Days 1–2, then extend and test it as a group: raw model calls, LangChain and MCP, a managed Agents API comparison, then tracing, performance and tests. The chat interface and business-data layer are supplied. Coding along is optional. Days 1–2 have nine demos and five hands-on exercises, ending at checkpoint 14. Every group then branches from the Day 2 app at **checkpoint 14**. Day 3 morning demos are instructor-only.
 
 This repository is independent of the teaching slide deck. All passengers, bookings, prices and policies are fictional. No Singapore Airlines systems are connected. The app runs on your laptop and uses your own OpenAI API key for live model calls.
 
@@ -26,9 +26,24 @@ uv run workshop.py run
 
 Paste **your own** API key into the hidden terminal prompt. It is saved to ignored `.env`, outside the editable workspace. ChatGPT subscriptions and API usage are separate. The instructor's key is not distributed.
 
-## The classroom routine
+## Group project: EVERY GROUP STARTS FROM CHECKPOINT 14
 
-At the start of a session, load its starting checkpoint. For session 5:
+At the Day 2 group briefing, nominate one operator and open the workshop folder in VS Code. Save All. In the repository-root terminal, run **once**:
+
+```sh
+uv run workshop.py catch-up 14
+uv run workshop.py run
+```
+
+Type `y`. Verify **Checkpoint 14 · Visual configuration lab** in the app and `"engine": "langchain"` in `workspace/config.json`.
+
+Then follow the [group-project instructions](group-project/README.md): choose one track, implement both stories and keep one evidence sheet. **Edit workspace/, never checkpoints/14/.** After edits, Save All and run `uv run workshop.py run`.
+
+**Do not run catch-up or finish during group development or Day 3 demos.** They replace workspace/ with an official snapshot. Keep the same group copy on Day 3 and submit your actual changes; there is no final checkpoint command.
+
+## Participant routine: Days 1–2 only
+
+At the start of a participant practical, use the checkpoint shown on its slide. For the activity ending at checkpoint 5:
 
 ```sh
 uv run workshop.py catch-up 4
@@ -45,7 +60,7 @@ uv run workshop.py finish 5
 
 After the Save All confirmation, this backs up your attempt, loads completed checkpoint 5, resets its fictional data, and restarts the app. `.env`, installed dependencies and previous backups stay in place. Repeating `finish 5` while already on 5 only restarts; it does not advance again. No automatic timer can overwrite your work.
 
-Checkpoints are full snapshots in `checkpoints/0/` through `checkpoints/22/`. Your working folder stays `workspace/`; no Git branching or folder switching is needed. Recover an earlier attempt by copying selected files from the printed `backups/` folder into `workspace/`, then rerun. Do not copy API keys into checkpoints.
+Checkpoints are full snapshots in `checkpoints/0/` through `checkpoints/22/` (15–22 are instructor-only). Your working folder stays `workspace/`; no Git branching or folder switching is needed. Recover an earlier attempt by copying selected files from the printed `backups/` folder into `workspace/`, then rerun. Do not copy API keys into checkpoints.
 
 ## Frontend progression
 
@@ -53,9 +68,11 @@ The interface is part of every checkpoint. Capability flags in `workspace/config
 
 ## Where to go
 
-- [Session map](SESSIONS.md): all 22 numbered practical sessions.
+- [Session map](SESSIONS.md): 14 participant practicals, five instructor-only demos and the group branch from 14.
+- [Course schedule](SCHEDULE.md): lecture, demo, hands-on and group blocks across three days.
+- [Group project](group-project/README.md): start at 14; three complete briefs, acceptance cases and submission format.
 - [Instructor runbooks](instructor/README.md): exact starting point, edits, commands and expected evidence for 14 demos.
-- [Hands-on tasks](hands-on/README.md): eight independent Codex tasks, checks and catch-up commands.
+- [Hands-on tasks](hands-on/README.md): five classroom tasks; three older exercises retained as optional instructor references.
 - [Operating and sharing guide](instructor/publishing.md): local scope and future workspace sharing checks.
 - [Verification record](VERIFICATION.md): what was tested and what still needs a classroom rehearsal.
 
@@ -66,7 +83,7 @@ The interface is part of every checkpoint. Capability flags in `workspace/config
 | `uv run workshop.py list` | Show available numeric checkpoints. |
 | `uv run workshop.py doctor` | Check dependencies and key presence without making an API call. |
 | `uv run workshop.py check` | Check current workspace syntax and deterministic business rules. |
-| `uv run workshop.py regression` | Run the dedicated booking scorecard at checkpoint 21 or 22. |
+| `uv run workshop.py regression` | Run the dedicated booking scorecard after adding it with group-project/day-3-operating-steps.md, or in instructor checkpoints 21–22. |
 | `uv run workshop.py cli` | Chat in the terminal. |
 | `uv run workshop.py eval` | Run five live test cases after confirmation. |
 | `uv run workshop.py benchmark` | Compare two configurations on the same five live cases. |
@@ -82,4 +99,4 @@ The passenger selector simulates signing in; it is **not production authenticati
 
 ## Instructor maintenance
 
-Edit `authoring/`, `data/` and `frontend/`, then run `uv run python authoring/build_checkpoints.py`. This regenerates official snapshots, never the learner's workspace. Keep `uv.lock` committed. Then run `uv run python authoring/build_docs.py` to refresh runbook snippets. Group-project material and Codespaces configuration are intentionally deferred.
+Edit `authoring/`, `data/` and `frontend/`, then run `uv run python authoring/build_checkpoints.py`. This regenerates official snapshots, never the learner's workspace. Keep `uv.lock` committed. Then run `uv run python authoring/build_docs.py` to refresh runbook snippets. Group-project briefs live in group-project/. Codespaces configuration remains deferred.
