@@ -12,6 +12,18 @@ ALLOWED = ['get_customer', 'get_booking', 'search_policy', 'get_flight_status']
 USE_MCP = False
 
 
+def normalize_mcp_result(result):
+    """Give MCP text errors the same result shape as local tool errors."""
+    if isinstance(result, list):
+        errors = [block['text'] for block in result
+                  if isinstance(block, dict) and block.get('type') == 'text'
+                  and isinstance(block.get('text'), str)
+                  and block['text'].startswith('Error calling tool ')]
+        if errors:
+            return {'error': '\n'.join(errors)}
+    return result
+
+
 def respond(text, history, root, customer, session, emit, instructions):
     return asyncio.run(run_agent(text,history,root,customer,session,emit,instructions))
 
@@ -54,7 +66,7 @@ async def run_agent(text, history, root, customer, session, emit, instructions):
             for tool in remote:
                 async def call_remote(_tool=tool, **args):
                     emit({'type':'tool_start','name':_tool.name,'arguments':args,'transport':'MCP / stdio'})
-                    try: result=await _tool.ainvoke(args)
+                    try: result=normalize_mcp_result(await _tool.ainvoke(args))
                     except Exception: result={'error':'MCP tool failed. Check the simulated outage or server log.'}
                     emit({'type':'tool_result','name':_tool.name,'result':result,'transport':'MCP / stdio'})
                     return result

@@ -1,3 +1,19 @@
+# Current verification · 29 November 2026
+
+The bundled `make` shortcuts, VS Code Workshop terminal profile, README, participant tasks and local teaching materials now use the same short commands. GNU Make is not required. macOS command forwarding, restart, catch-up and finish were executed; Windows configuration was inspected, not executed on Windows.
+
+- 39 automated checks pass, including the observed MCP error-shape, baggage-retrieval and benchmark-padding failures.
+- Nineteen dedicated agents rehearsed 14 demos and five participant hands-on tasks in isolated copies. The corrected confirmation-test command checks the active workspace, not a reference checkpoint.
+- All 14 private demo scripts reconstruct the documented checkpoint changes from their starting snapshots.
+- Live rehearsals found and corrected an error-style override, restart-port drift, MCP failures labelled as successful tool returns, a context-trimming mismatch and a baggage-source ranking miss.
+- The benchmark now compares 30 padding sentences with zero. Two focused live baggage requests returned 30 kg after the retrieval fix. A complete corrected performance benchmark has not been rerun; earlier numbers are not evidence of a performance improvement.
+- This round verifies live backend behavior and frontend source/DOM contracts. It does not repeat rendered-browser verification for every session. The separate local deck passed its 112-slide layout audit.
+- Instructor scripts and rehearsal evidence remain local and excluded from Git. No credentials are distributed.
+
+The dated records below describe earlier runs; their results and scope should not be confused with this revision.
+
+---
+
 # Rehearsal and verification — 28 November 2026
 
 Three parallel reviewers reconstructed all 22 practical sessions in separate copies of a fresh public-repository clone. Every demo began at checkpoint X−1 and applied the instructor Markdown edits. Hands-on tasks were independently implemented from their prompts. Completed checkpoints were used for comparison and finish/catch-up verification, not as a substitute for doing the edits.

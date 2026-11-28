@@ -87,11 +87,12 @@ Open the repository **root** in VS Code, close the old terminal and create a new
 | `make list` | Show available numeric checkpoints. |
 | `make doctor` | Check dependencies and key presence without making an API call. |
 | `make check` | Check current workspace syntax and deterministic business rules. |
+| `make check --confirmations` | Check decline, approval and duplicate protection in your current workspace. |
 | `make regression` | Run the dedicated booking scorecard after adding it with group-project/day-3-operating-steps.md, or in instructor checkpoints 21–22. |
 | `make cli` | Chat in the terminal. |
 | `make eval` | Run five live test cases after confirmation. |
 | `make benchmark` | Compare two configurations on the same five live cases. |
-| `make fault on` / `fault off` | Simulate or clear flight-search failure. |
+| `make fault on` / `make fault off` | Simulate or clear flight-search failure. |
 | `make reset` | Reset fictional data and traces after confirmation; retain code. |
 | `make stop` | Stop only this repository's app and child processes. |
 

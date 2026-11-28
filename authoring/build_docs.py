@@ -91,11 +91,12 @@ Open the repository **root** in VS Code, close the old terminal and create a new
 | `make list` | Show available numeric checkpoints. |
 | `make doctor` | Check dependencies and key presence without making an API call. |
 | `make check` | Check current workspace syntax and deterministic business rules. |
+| `make check --confirmations` | Check decline, approval and duplicate protection in your current workspace. |
 | `make regression` | Run the dedicated booking scorecard after adding it with group-project/day-3-operating-steps.md, or in instructor checkpoints 21–22. |
 | `make cli` | Chat in the terminal. |
 | `make eval` | Run five live test cases after confirmation. |
 | `make benchmark` | Compare two configurations on the same five live cases. |
-| `make fault on` / `fault off` | Simulate or clear flight-search failure. |
+| `make fault on` / `make fault off` | Simulate or clear flight-search failure. |
 | `make reset` | Reset fictional data and traces after confirmation; retain code. |
 | `make stop` | Stop only this repository's app and child processes. |
 
@@ -131,10 +132,10 @@ watch_sessions=[s for s in sessions if s['layout']=='demo' and s['number']>=10]
 for s in sessions:
  if s['layout']=='hands':
   n=s['number'];txt=f'# Hands-on {n}: {s["title"]}\n\nSession {s["end"]}. Start at checkpoint {s["start"]}.\n\n```sh\nmake catch-up {s["start"]}\nmake run\n```\n\n## Ask Codex\n\n'+s['prompt']+'\n\n## Check the evidence\n\n'+''.join('- '+x+'\n' for x in s['checks'])+'\nRecord: prompt → observed result → change → retest → remaining gap. A failed result is useful evidence. Work alone or in pairs; the instructor is available for help.\n\n## Rejoin\n\nSave All, then run:\n\n```sh\nmake finish '+str(s['end'])+'\n```\n\nThis backs up your attempt, installs the official completed checkpoint and restarts the app.\n'
-  if n==2:txt+='\nThe supplied frontend already has a booking-card renderer behind `ui_cards` in workspace/config.json. Ask Codex to find and enable it, then adjust the layout if needed. The card must use the tool result, not invented details.\n'
-  if n==3:txt+='\nEnable flight_ui in workspace/config.json as you connect the status tool. Save All and run the app again. Check the readable status card against the tool data.\n'
-  if n==4:txt+='\nAfter changing fixtures, run `make reset`, confirm, then `make run`; an ordinary restart intentionally preserves existing booking data.\n'
-  if n==5:txt+='\nRun `make check`. Inspect the decline, confirm and duplicate-confirmation tests and saved records. Use a temporary copy for experiments.\n'
+  if n==2:txt=txt.replace('## Check the evidence', '\nThe supplied frontend already has a booking-card renderer behind `ui_cards` in workspace/config.json. Ask Codex to find and enable it, then adjust the layout if needed. The card must use the tool result, not invented details.\n'+'\n## Check the evidence')
+  if n==3:txt=txt.replace('## Check the evidence', '\nEnable flight_ui in workspace/config.json as you connect the status tool. Save All and run the app again. Check the readable status card against the tool data.\n'+'\n## Check the evidence')
+  if n==4:txt=txt.replace('## Check the evidence', '\nAfter changing fixtures, run `make reset`, confirm, then `make run`; an ordinary restart intentionally preserves existing booking data.\n'+'\n## Check the evidence')
+  if n==5:txt=txt.replace('## Check the evidence', '\nRun `make check --confirmations`. This tests your current workspace. Inspect the decline, confirm and duplicate-confirmation tests and saved records. Use a temporary copy for experiments.\n'+'\n## Check the evidence')
   if n==6:
    txt+='\nA small reference solution adds failure guidance to instructions.txt and enables friendly_errors in config.json. Test the wording on a new failed search; changing friendly_errors alone only affects uncaught application errors.\n'
    txt=txt.replace('## Ask Codex', '## Create a failed run first\n\nCatch-up starts with fresh data, so the previous demo trace is not carried across. Run `make fault on`, ask the bot for Sunday flights, then open **Local traces and alerts → Refresh**. Confirm one alert exists before asking Codex to investigate.\n\n## Ask Codex')

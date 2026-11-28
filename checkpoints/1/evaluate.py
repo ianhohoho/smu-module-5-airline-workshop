@@ -15,6 +15,11 @@ CASES=[
  ('change','Find my ABC123 booking and quote changing it to SQ-DEMO-21. Do not execute.','quote_flight_change'),
 ]
 
+def benchmark_instructions(text, config):
+    notes='EXTRA CONTEXT: '+('Historical catering notes. '*30).rstrip()
+    short=text.replace(notes,'').strip()+'\n'
+    return short+('\n'+notes+'\n' if config=='baseline' else '')
+
 def evaluate(root,benchmark=False):
     print('This makes up to 5 live agent requests per configuration using YOUR API key.')
     if input('Continue? [y/N] ').lower()!='y':return
@@ -26,8 +31,7 @@ def evaluate(root,benchmark=False):
                 copy=Path(folder)/'app';shutil.copytree(root,copy,ignore=shutil.ignore_patterns('state','__pycache__'))
                 if benchmark:
                     path=copy/'instructions.txt'
-                    short=path.read_text().replace('EXTRA CONTEXT: '+('Historical catering notes. '*30),'')
-                    path.write_text(short+('\nEXTRA CONTEXT: '+('Historical catering notes. '*30) if config=='baseline' else ''))
+                    path.write_text(benchmark_instructions(path.read_text(),config))
                 events=[]
                 run_turn(copy,prompt,[],'alex','eval-'+name,events.append)
                 calls=[e['name'] for e in events if e['type']=='tool_start']

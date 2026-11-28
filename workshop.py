@@ -115,7 +115,7 @@ def run(no_browser=False):
     RUNTIME.mkdir(exist_ok=True)
     previous=registry()
     stop()
-    port=available_port(previous['port'] if previous else 8765)
+    port=available_port(previous['port'] if previous else int(os.environ.get('WORKSHOP_START_PORT','8765')))
     env_load()
     token=secrets.token_urlsafe(24)
     environment={**os.environ,'WORKSHOP_ROOT':str(ROOT),'WORKSHOP_TOKEN':token,'WORKSHOP_PORT':str(port),'PYTHONUNBUFFERED':'1'}
@@ -155,7 +155,8 @@ def main():
     p=sub.add_parser('catch-up');p.add_argument('number',type=int);p.add_argument('--yes',action='store_true',help='Confirms files are saved and backup/replace is intended.')
     p=sub.add_parser('finish');p.add_argument('number',type=int);p.add_argument('--yes',action='store_true');p.add_argument('--no-browser',action='store_true')
     p=sub.add_parser('run');p.add_argument('--no-browser',action='store_true')
-    for cmd in ['stop','doctor','configure','list','check','reset','cli','eval','benchmark','regression','cleanup-managed']: sub.add_parser(cmd)
+    for cmd in ['stop','doctor','configure','list','reset','cli','eval','benchmark','regression','cleanup-managed']: sub.add_parser(cmd)
+    p=sub.add_parser('check');p.add_argument('--confirmations',action='store_true',help='Run the three approval/decline/duplicate checks against your workspace.')
     p=sub.add_parser('fault');p.add_argument('state',choices=['on','off'])
     args=parser.parse_args()
     if args.command=='catch-up':catch_up(args.number,args.yes)
@@ -181,7 +182,10 @@ def main():
         if not compileall.compile_dir(WORK,quiet=1):raise SystemExit(1)
         env_load()
         print('Checking your workspace business rules (no live model requests).')
-        raise SystemExit(subprocess.call([sys.executable,'-m','pytest','verification','-q'],cwd=ROOT,env={**os.environ,'TEST_WORKSPACE':str(WORK)}))
+        tests=['verification','-q']
+        if args.confirmations:
+            tests=['verification/test_workshop.py','-k','decline_no_change or confirm_once_and_duplicate or unapproved_action_blocked','-v']
+        raise SystemExit(subprocess.call([sys.executable,'-m','pytest',*tests],cwd=ROOT,env={**os.environ,'TEST_WORKSPACE':str(WORK)}))
     elif args.command=='reset':
         if input('Reset fictional bookings, quotes and local traces? Code is preserved. [y/N] ').lower()=='y':
             stop();shutil.rmtree(WORK/'state',ignore_errors=True);print('Data reset. Run again.')

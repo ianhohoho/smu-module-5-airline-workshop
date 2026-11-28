@@ -168,7 +168,7 @@ function renderToolCard(name, result) {
     for (const source of result.sources || []) {
       box.append(node('strong', source.title || source.id), node('p', source.text || source.content || ''), node('small', source.id));
     }
-    if (!(result.sources || []).length) box.append(node('p', 'No matching source. Ask for more details.'));
+    if (!(result.sources || []).length) box.append(node('p', 'No matching supplied policy. Contact support if the answer is not covered.'));
   } else if (features.flight_ui && name === 'get_flight_status') {
     box.append(node('h3', 'Flight status'));
     box.append(node('strong', result.id + ' · ' + result.status), node('p', `${result.route} · ${result.day} ${result.time} · Terminal ${result.terminal}`));
