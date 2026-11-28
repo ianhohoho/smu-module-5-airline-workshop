@@ -1,0 +1,5 @@
+# Checkpoint 6: Policy retrieval
+
+Edit agent.py for orchestration; tools.py for contracts; instructions.txt for guidance.
+Supplied business.py owns the fictional records and application checks.
+Run from the repository root: `uv run workshop.py run`.

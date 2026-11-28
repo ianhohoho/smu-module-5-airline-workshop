@@ -1,0 +1,10 @@
+{
+  "checkpoint": 14,
+  "title": "Visual configuration lab",
+  "engine": "langchain",
+  "ui_cards": true,
+  "trace": false,
+  "mask_input": false,
+  "friendly_errors": false,
+  "builder": true
+}

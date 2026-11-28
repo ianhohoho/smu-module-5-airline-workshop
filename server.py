@@ -1,0 +1,141 @@
+"""Supplied local web transport. No production authentication or public hosting."""
+import asyncio
+import importlib
+import json
+import os
+from pathlib import Path
+import secrets
+import sys
+import traceback
+from fastapi import FastAPI,Request,HTTPException
+from fastapi.responses import FileResponse,JSONResponse,StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel,Field
+
+ROOT=Path(os.environ.get('WORKSHOP_ROOT',Path(__file__).parent))
+WORK=ROOT/'workspace'
+sys.path.insert(0,str(WORK))
+TOKEN=os.environ.get('WORKSHOP_TOKEN',secrets.token_urlsafe(20))
+CONFIG=json.loads((WORK/'config.json').read_text())
+load_error=None
+try:
+    import agent
+    from business import Airline
+    from runner import run_turn
+except Exception as e:
+    load_error=f'{type(e).__name__}: {e}'
+    traceback.print_exc()
+
+app=FastAPI(docs_url=None,redoc_url=None)
+sessions={}
+
+@app.middleware('http')
+async def local_only(request,call_next):
+    if request.method in ['POST','PUT','DELETE']:
+        origin=request.headers.get('origin')
+        if origin and origin.rstrip('/')!=str(request.base_url).rstrip('/'):
+            return JSONResponse({'detail':'Cross-origin writes are not allowed.'},status_code=403)
+    response=await call_next(request)
+    response.headers['Cache-Control']='no-store'
+    response.headers['X-Content-Type-Options']='nosniff'
+    return response
+
+@app.get('/health')
+def health():return {'instance':TOKEN,'checkpoint':CONFIG['checkpoint'],'title':CONFIG['title'],'load_error':load_error,'configured':bool(os.getenv('OPENAI_API_KEY')),'ui_cards':CONFIG.get('ui_cards',False),'builder':CONFIG.get('builder',False)}
+
+@app.get('/')
+def page():return FileResponse(WORK/'frontend'/'index.html')
+app.mount('/assets',StaticFiles(directory=WORK/'frontend'),name='assets')
+
+class SessionInput(BaseModel):
+    passenger:str='alex'
+
+@app.post('/api/session')
+def new_session(body:SessionInput):
+    if body.passenger not in ['alex','sam']:raise HTTPException(400,'Unknown fictional passenger')
+    key=secrets.token_urlsafe(24)
+    sessions[key]={'customer':body.passenger,'history':[],'busy':False}
+    return {'session':key,'passenger':body.passenger}
+
+def session(key):
+    if key not in sessions:raise HTTPException(401,'Start a new demo session after restarting the app.')
+    if load_error:raise HTTPException(503,load_error)
+    return sessions[key]
+
+class Chat(BaseModel):
+    session:str
+    message:str=Field(min_length=1,max_length=4000)
+
+@app.post('/api/chat')
+async def chat(body:Chat):
+    ctx=session(body.session)
+    if ctx['busy']:raise HTTPException(409,'Wait for the current request to finish.')
+    ctx['busy']=True
+    queue=asyncio.Queue();loop=asyncio.get_running_loop()
+    def emit(item):loop.call_soon_threadsafe(queue.put_nowait,item)
+    async def work():
+        try:ctx['history']=await asyncio.to_thread(run_turn,WORK,body.message,ctx['history'],ctx['customer'],body.session,emit)
+        finally:ctx['busy']=False;await queue.put(None)
+    task=asyncio.create_task(work())
+    async def stream():
+        # The worker completes even if the UI disconnects; an in-flight approved
+        # action must not be blindly retried. Booking idempotency remains enforced.
+        while True:
+            item=await queue.get()
+            if item is None:break
+            yield json.dumps(item)+'\n'
+    return StreamingResponse(stream(),media_type='application/x-ndjson')
+
+class Approval(BaseModel):
+    session:str
+    quote_id:str
+    accept:bool
+
+@app.post('/api/approve')
+def approve(body:Approval):
+    ctx=session(body.session)
+    if ctx['busy']:raise HTTPException(409,'Wait for the request to finish before confirming.')
+    try:
+        airline=Airline(WORK)
+        result=airline.approve(ctx['customer'],body.session,body.quote_id,body.accept)
+        if body.accept:result=airline.execute(ctx['customer'],body.session,body.quote_id)
+        return result
+    except ValueError as e:raise HTTPException(400,str(e))
+
+@app.get('/api/booking')
+def booking(session_id:str,reference:str='ABC123'):
+    ctx=session(session_id)
+    try:return Airline(WORK).get_booking(ctx['customer'],reference)
+    except ValueError as e:raise HTTPException(404,str(e))
+
+@app.get('/api/traces')
+def traces():
+    path=WORK/'state'/'traces.jsonl'
+    return [json.loads(x) for x in path.read_text().splitlines()][-30:] if path.exists() else []
+
+@app.get('/api/traces/{run_id}')
+def trace(run_id:str):
+    return next((r for r in traces() if r['run_id']==run_id),{'error':'Run not found'})
+
+@app.get('/api/alerts')
+def alerts():
+    path=WORK/'state'/'alerts.jsonl'
+    return [json.loads(x) for x in path.read_text().splitlines()][-30:] if path.exists() else []
+
+class Builder(BaseModel):
+    instructions:str=Field(max_length=2000)
+
+@app.get('/api/builder')
+def builder_get():
+    path=WORK/'builder.json'
+    return json.loads(path.read_text()) if path.exists() else {'instructions':''}
+
+@app.post('/api/builder')
+def builder_save(body:Builder):
+    if not CONFIG.get('builder'):raise HTTPException(403,'This checkpoint has no configuration panel.')
+    (WORK/'builder.json').write_text(json.dumps(body.model_dump(),indent=2))
+    return {'saved':True,'scope':'Local workshop configuration only; not published.'}
+
+if __name__=='__main__':
+    import uvicorn
+    uvicorn.run(app,host='127.0.0.1',port=int(os.environ.get('WORKSHOP_PORT','8765')),log_level='warning')

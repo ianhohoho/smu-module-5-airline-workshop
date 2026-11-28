@@ -1,0 +1,10 @@
+{
+  "checkpoint": 21,
+  "title": "Regression suite",
+  "engine": "langchain",
+  "ui_cards": true,
+  "trace": true,
+  "mask_input": true,
+  "friendly_errors": true,
+  "builder": false
+}

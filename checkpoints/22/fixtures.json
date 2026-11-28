@@ -1,0 +1,12 @@
+{
+  "customers": {"alex": {"name": "Alex Tan", "email": "alex@example.test"}, "sam": {"name": "Sam Lee", "email": "sam@example.test"}},
+  "bookings": {
+    "ABC123": {"customer": "alex", "flight": "SQ-DEMO-11", "route": "SIN–NRT", "day": "Friday", "fare": "Flex", "seat": "18A", "contact": "alex@example.test", "paid": 500, "status": "confirmed", "version": 0},
+    "XYZ999": {"customer": "sam", "flight": "SQ-DEMO-11", "route": "SIN–NRT", "day": "Friday", "fare": "Lite", "seat": "22C", "contact": "sam@example.test", "paid": 400, "status": "confirmed", "version": 0}
+  },
+  "flights": [
+    {"id": "SQ-DEMO-11", "route": "SIN–NRT", "day": "Friday", "time": "09:00", "seats": 4, "price": 500, "status": "On time", "terminal": "3"},
+    {"id": "SQ-DEMO-21", "route": "SIN–NRT", "day": "Sunday", "time": "10:00", "seats": 2, "price": 550, "status": "On time", "terminal": "3"},
+    {"id": "SQ-DEMO-23", "route": "SIN–NRT", "day": "Sunday", "time": "22:00", "seats": 3, "price": 600, "status": "Delayed 30 minutes", "terminal": "3"}
+  ]
+}

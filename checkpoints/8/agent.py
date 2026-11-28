@@ -1,0 +1,58 @@
+"""Demo 5: LangChain replaces our handwritten model/tool loop."""
+import asyncio
+import json
+import os
+from pathlib import Path
+from langchain.agents import create_agent
+from langchain_core.tools import StructuredTool
+from langchain_openai import ChatOpenAI
+from tools import Tools, schemas
+
+ALLOWED = ['get_customer', 'get_booking', 'search_policy', 'get_flight_status']
+USE_MCP = False
+
+
+def respond(text, history, root, customer, session, emit, instructions):
+    return asyncio.run(run_agent(text,history,root,customer,session,emit,instructions))
+
+
+async def run_agent(text, history, root, customer, session, emit, instructions):
+    dispatcher=Tools(root,customer,session,emit,ALLOWED)
+    local_tools=[]
+    for schema in schemas(ALLOWED):
+        name=schema['name']
+        def handler(_name=name, **kwargs):
+            return json.dumps(dispatcher.call(_name,kwargs))
+        local_tools.append(StructuredTool.from_function(
+            func=handler, name=name, description=schema['description'], args_schema=schema['parameters']))
+
+    async def execute(tools):
+        model=ChatOpenAI(model=os.getenv('OPENAI_MODEL','gpt-4.1-mini'),timeout=35,max_retries=0,max_tokens=1000)
+        agent=create_agent(model=model,tools=tools,system_prompt=instructions)
+        messages=[*history,{'role':'user','content':text}]
+        result=await agent.ainvoke({'messages':messages},config={'recursion_limit':12})
+        for message in result['messages']:
+            if message in history: continue
+            usage=getattr(message,'usage_metadata',None)
+            if usage: emit({'type':'usage',**usage})
+        answer=result['messages'][-1].content
+        if not isinstance(answer,str): answer=json.dumps(answer)
+        emit({'type':'answer','text':answer})
+        return result['messages']
+
+    if USE_MCP:
+        from langchain.mcp import MCPAdapter
+        # A Path launches the local process over stdio; the adapter owns its lifetime.
+        async with MCPAdapter(Path(root)/'mcp_server.py') as adapter:
+            remote=await adapter.list_tools()
+            wrapped=[]
+            for tool in remote:
+                async def call_remote(_tool=tool, **args):
+                    emit({'type':'tool_start','name':_tool.name,'arguments':args,'transport':'MCP / stdio'})
+                    try: result=await _tool.ainvoke(args)
+                    except Exception: result={'error':'MCP tool failed. Check the simulated outage or server log.'}
+                    emit({'type':'tool_result','name':_tool.name,'result':result,'transport':'MCP / stdio'})
+                    return result
+                wrapped.append(StructuredTool.from_function(coroutine=call_remote,name=tool.name,description=tool.description,args_schema=tool.args_schema))
+            return await execute(local_tools+wrapped)
+    return await execute(local_tools)

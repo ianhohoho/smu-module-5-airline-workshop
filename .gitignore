@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+workspace/
+backups/
+.runtime/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+.workspace-next/
+**/state/

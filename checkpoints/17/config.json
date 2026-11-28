@@ -1,0 +1,10 @@
+{
+  "checkpoint": 17,
+  "title": "Performance baseline",
+  "engine": "langchain",
+  "ui_cards": true,
+  "trace": true,
+  "mask_input": false,
+  "friendly_errors": true,
+  "builder": false
+}

@@ -1,0 +1,10 @@
+{
+  "checkpoint": 18,
+  "title": "Performance experiment",
+  "engine": "langchain",
+  "ui_cards": true,
+  "trace": true,
+  "mask_input": false,
+  "friendly_errors": true,
+  "builder": false
+}

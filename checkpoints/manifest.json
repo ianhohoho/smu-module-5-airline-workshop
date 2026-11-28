@@ -1,0 +1,140 @@
+{
+  "0": {
+    "title": "Barebones starter",
+    "parent": 0,
+    "kind": "code",
+    "files": []
+  },
+  "1": {
+    "title": "First model call",
+    "parent": 0,
+    "kind": "code",
+    "files": []
+  },
+  "2": {
+    "title": "Raw tool loop",
+    "parent": 1,
+    "kind": "code",
+    "files": []
+  },
+  "3": {
+    "title": "Clear booking responses",
+    "parent": 2,
+    "kind": "code",
+    "files": []
+  },
+  "4": {
+    "title": "Chat scaffold edit",
+    "parent": 3,
+    "kind": "code",
+    "files": []
+  },
+  "5": {
+    "title": "Itinerary card",
+    "parent": 4,
+    "kind": "code",
+    "files": []
+  },
+  "6": {
+    "title": "Policy retrieval",
+    "parent": 5,
+    "kind": "code",
+    "files": []
+  },
+  "7": {
+    "title": "LangChain agent",
+    "parent": 6,
+    "kind": "code",
+    "files": []
+  },
+  "8": {
+    "title": "Flight-status tool",
+    "parent": 7,
+    "kind": "code",
+    "files": []
+  },
+  "9": {
+    "title": "MCP flight search",
+    "parent": 8,
+    "kind": "code",
+    "files": []
+  },
+  "10": {
+    "title": "Changed flight inventory",
+    "parent": 9,
+    "kind": "code",
+    "files": []
+  },
+  "11": {
+    "title": "Confirmed booking actions",
+    "parent": 10,
+    "kind": "code",
+    "files": []
+  },
+  "12": {
+    "title": "Confirmation checks",
+    "parent": 11,
+    "kind": "code",
+    "files": []
+  },
+  "13": {
+    "title": "Agents API comparison",
+    "parent": 12,
+    "kind": "comparison",
+    "files": []
+  },
+  "14": {
+    "title": "Visual configuration lab",
+    "parent": 13,
+    "kind": "comparison",
+    "files": []
+  },
+  "15": {
+    "title": "Traces and alerts",
+    "parent": 14,
+    "kind": "code",
+    "files": []
+  },
+  "16": {
+    "title": "Failure diagnosis",
+    "parent": 15,
+    "kind": "code",
+    "files": []
+  },
+  "17": {
+    "title": "Performance baseline",
+    "parent": 16,
+    "kind": "code",
+    "files": []
+  },
+  "18": {
+    "title": "Performance experiment",
+    "parent": 17,
+    "kind": "code",
+    "files": []
+  },
+  "19": {
+    "title": "PII guardrail",
+    "parent": 18,
+    "kind": "code",
+    "files": []
+  },
+  "20": {
+    "title": "Guardrail repair",
+    "parent": 19,
+    "kind": "code",
+    "files": []
+  },
+  "21": {
+    "title": "Regression suite",
+    "parent": 20,
+    "kind": "code",
+    "files": []
+  },
+  "22": {
+    "title": "Handover and publishing guide",
+    "parent": 21,
+    "kind": "comparison",
+    "files": []
+  }
+}

@@ -1,0 +1,424 @@
+[
+  {
+    "day": 1,
+    "id": "day-1-demo-1",
+    "title": "Make the first live model call",
+    "layout": "demo",
+    "number": 1,
+    "start": 0,
+    "end": 1,
+    "scenario": "Ask whether Alex can move a flight to Sunday.",
+    "steps": [
+      "Open workspace/agent.py and add one model request.",
+      "Pass the instruction and passenger message.",
+      "Print the reply; change the instruction and try again."
+    ],
+    "checks": [
+      "A reply appears.",
+      "No booking record changes."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/01.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 1,
+    "id": "day-1-demo-2",
+    "title": "Build the booking lookup loop",
+    "layout": "demo",
+    "number": 2,
+    "start": 1,
+    "end": 2,
+    "scenario": "Alex asks: “Show my booking ABC123.”",
+    "steps": [
+      "Add get_customer and get_booking tool descriptions.",
+      "Execute approved tool requests and return their results.",
+      "Repeat until the model answers; cap the number of steps."
+    ],
+    "checks": [
+      "ABC123 shows the stored details.",
+      "An unknown reference returns an error."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/02.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 1,
+    "id": "day-1-hands-1",
+    "title": "Make booking errors easy to understand",
+    "layout": "hands",
+    "number": 1,
+    "start": 2,
+    "end": 3,
+    "prompt": "Improve the assistant so it asks for a missing booking reference and clearly reports an unknown booking. Keep identity checks. Try a valid booking, no reference and an unknown reference.",
+    "checks": [
+      "ABC123 produces the stored itinerary.",
+      "A missing reference prompts a useful question.",
+      "An unknown reference produces no invented details."
+    ],
+    "topic": "Your turn · use Codex"
+  },
+  {
+    "day": 1,
+    "id": "day-1-demo-3",
+    "title": "Ask Codex for one small interface change",
+    "layout": "demo",
+    "number": 3,
+    "start": 3,
+    "end": 4,
+    "scenario": "Make the chat’s error message more visible.",
+    "steps": [
+      "Open the supplied interface; run one successful lookup.",
+      "Ask Codex to improve the error styling only.",
+      "Save, rerun the app and test both outcomes."
+    ],
+    "checks": [
+      "Messages and tool results still display.",
+      "The error is readable and distinct."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/03.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 1,
+    "id": "day-1-hands-2",
+    "title": "Turn a booking result into an itinerary card",
+    "layout": "hands",
+    "number": 2,
+    "start": 4,
+    "end": 5,
+    "prompt": "Use the existing chat scaffold. Display the booking’s route, day, flight and seat in a compact card. Preserve messages, tool details, loading and error states.",
+    "checks": [
+      "The card matches the tool’s booking result.",
+      "Unknown bookings still show a clear error.",
+      "Keep a before/after screenshot."
+    ],
+    "topic": "Your turn · use Codex"
+  },
+  {
+    "day": 1,
+    "id": "day-1-demo-4",
+    "title": "Answer from a supplied fare-policy passage",
+    "layout": "demo",
+    "number": 4,
+    "start": 5,
+    "end": 6,
+    "scenario": "“Can I change my Flex ticket, and what is the fee?”",
+    "steps": [
+      "Read the small fictional policy file.",
+      "Expose search_policy to the agent.",
+      "Show the matching passage alongside the answer."
+    ],
+    "checks": [
+      "The fee matches the passage.",
+      "An unsupported question is acknowledged."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/04.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 2,
+    "id": "day-2-demo-5",
+    "title": "Replace the raw loop with LangChain",
+    "layout": "demo",
+    "number": 5,
+    "start": 6,
+    "end": 7,
+    "scenario": "Look up ABC123, then ask a follow-up question.",
+    "steps": [
+      "Keep the same tools and chat event format.",
+      "Build the LangChain agent with the model and instructions.",
+      "Pass this session’s conversation into the next turn."
+    ],
+    "checks": [
+      "The booking details are unchanged.",
+      "The follow-up uses the current session’s context."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/05.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 2,
+    "id": "day-2-hands-3",
+    "title": "Connect the supplied flight-status tool",
+    "layout": "hands",
+    "number": 3,
+    "start": 7,
+    "end": 8,
+    "prompt": "Connect get_flight_status to the LangChain agent. After a booking lookup, “Is it delayed?” should use that flight. Check a new passenger session separately.",
+    "checks": [
+      "A status-tool call is visible.",
+      "The reply matches the returned status.",
+      "Another passenger cannot retrieve Alex’s booking."
+    ],
+    "topic": "Your turn · use Codex"
+  },
+  {
+    "day": 2,
+    "id": "day-2-demo-6",
+    "title": "Connect alternative-flight search through MCP",
+    "layout": "demo",
+    "number": 6,
+    "start": 8,
+    "end": 9,
+    "scenario": "Find Sunday flights from Singapore to Tokyo.",
+    "steps": [
+      "Open the prepared MCP server and its search function.",
+      "Connect it to the LangChain agent.",
+      "Inspect the search request and returned inventory."
+    ],
+    "checks": [
+      "Both available Sunday flights are returned.",
+      "The booking has not changed."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/06.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 2,
+    "id": "day-2-hands-4",
+    "title": "Make one flight full and check the options",
+    "layout": "hands",
+    "number": 4,
+    "start": 9,
+    "end": 10,
+    "prompt": "Set SQ-DEMO-21 to zero seats in the fictional inventory. Keep SQ-DEMO-23 available. Restart/reset the demo data as instructed, then ask for Sunday flights.",
+    "checks": [
+      "SQ-DEMO-21 is absent from available options.",
+      "SQ-DEMO-23 is still offered.",
+      "Save the changed fixture and observed result."
+    ],
+    "topic": "Your turn · use Codex"
+  },
+  {
+    "day": 2,
+    "id": "day-2-demo-7",
+    "title": "Complete a change after the customer confirms",
+    "layout": "demo",
+    "number": 7,
+    "start": 10,
+    "end": 11,
+    "scenario": "Move ABC123 from Friday to Sunday at the quoted cost.",
+    "steps": [
+      "Enable the supplied quote and booking-action tools.",
+      "Show the saved quote and the confirmation button.",
+      "Confirm once, then inspect the booking record."
+    ],
+    "checks": [
+      "No change before confirmation.",
+      "The Sunday booking is saved exactly once."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/07.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 2,
+    "id": "day-2-hands-5",
+    "title": "Test decline, confirm and repeated confirmation",
+    "layout": "hands",
+    "number": 5,
+    "start": 11,
+    "end": 12,
+    "prompt": "Use isolated copies of the booking data. Test declining a change, confirming it and confirming the same quote twice. Compare the saved records; keep the approval checks.",
+    "checks": [
+      "Decline leaves the booking unchanged.",
+      "Confirm saves the new flight once.",
+      "Repeat returns the same result."
+    ],
+    "topic": "Your turn · use Codex"
+  },
+  {
+    "day": 2,
+    "id": "day-2-demo-8",
+    "title": "Run the same journey through the Agents API",
+    "layout": "demo",
+    "number": 8,
+    "start": 12,
+    "end": 13,
+    "scenario": "Request Sunday alternatives, then ask about the change fee.",
+    "steps": [
+      "Use the prepared managed-session implementation.",
+      "Connect the same application tool contracts.",
+      "Compare its events and outcome with the LangChain version."
+    ],
+    "checks": [
+      "The follow-up stays in the same session.",
+      "A quote never bypasses the approval check."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/08.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 2,
+    "id": "day-2-demo-9",
+    "title": "Configure the assistant without editing code",
+    "layout": "demo",
+    "number": 9,
+    "start": 13,
+    "end": 14,
+    "scenario": "Use the local configuration panel to change tone and instructions.",
+    "steps": [
+      "Open the visual configuration panel.",
+      "Change one instruction, save and start a new conversation.",
+      "Try a valid booking and an unavailable booking."
+    ],
+    "checks": [
+      "The instruction changes the response.",
+      "Access rules still apply."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/09.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 3,
+    "id": "day-3-demo-10",
+    "title": "Find the failed tool in a trace",
+    "layout": "demo",
+    "number": 10,
+    "start": 14,
+    "end": 15,
+    "scenario": "Simulate a flight-search timeout and inspect the local alert inbox.",
+    "steps": [
+      "Turn the simulated fault on.",
+      "Ask for Sunday flights and open the recorded trace.",
+      "Follow the alert’s run ID to the failed tool."
+    ],
+    "checks": [
+      "The failed step is visible.",
+      "One alert is recorded for the run."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/10.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 3,
+    "id": "day-3-hands-6",
+    "title": "Explain a failure and improve the response",
+    "layout": "hands",
+    "number": 6,
+    "start": 15,
+    "end": 16,
+    "prompt": "Inspect the failed search trace. Explain the cause simply. Improve the customer-facing response without claiming success. Turn the fault off and test recovery.",
+    "checks": [
+      "The failure message does not claim a change.",
+      "There is one alert for the failed run.",
+      "The recovered search returns real fixture results."
+    ],
+    "topic": "Your turn · use Codex"
+  },
+  {
+    "day": 3,
+    "id": "day-3-demo-11",
+    "title": "Run a small before-and-after experiment",
+    "layout": "demo",
+    "number": 11,
+    "start": 16,
+    "end": 17,
+    "scenario": "Compare baseline instructions with a shorter version.",
+    "steps": [
+      "Run the same five booking and policy tasks.",
+      "Remove irrelevant context while keeping the rules.",
+      "Compare tool checks, duration and token usage."
+    ],
+    "checks": [
+      "The same cases run in both versions.",
+      "A keep/revert decision follows observed results."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/11.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 3,
+    "id": "day-3-hands-7",
+    "title": "Remove irrelevant context and measure the difference",
+    "layout": "hands",
+    "number": 7,
+    "start": 17,
+    "end": 18,
+    "prompt": "Run the supplied five-case benchmark. Shorten irrelevant context, rerun the cases and compare results. Keep policy rules and tool controls. Recommend keeping or reverting the change.",
+    "checks": [
+      "Save the before/after results.",
+      "Inspect answers as well as tool checks.",
+      "Report a slower or worse result honestly."
+    ],
+    "topic": "Your turn · use Codex"
+  },
+  {
+    "day": 3,
+    "id": "day-3-demo-12",
+    "title": "Inspect ownership and data masking",
+    "layout": "demo",
+    "number": 12,
+    "start": 18,
+    "end": 19,
+    "scenario": "Try another passenger’s booking and a message containing a synthetic email.",
+    "steps": [
+      "Show the ownership check rejecting XYZ999 for Alex.",
+      "Enable email masking before the model call.",
+      "Inspect the redacted event and its limitations."
+    ],
+    "checks": [
+      "No other passenger’s record is returned.",
+      "The synthetic email is masked."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/12.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 3,
+    "id": "day-3-hands-8",
+    "title": "Repair one missing protection and retest",
+    "layout": "hands",
+    "number": 8,
+    "start": 19,
+    "end": 20,
+    "prompt": "Test booking ownership, unconfirmed actions, a malicious policy instruction and synthetic contact details. Add phone masking, then rerun the checks without weakening permissions.",
+    "checks": [
+      "Other passengers’ records remain inaccessible.",
+      "Unconfirmed actions remain blocked.",
+      "Phone masking improves; record formats it still misses."
+    ],
+    "topic": "Your turn · use Codex"
+  },
+  {
+    "day": 3,
+    "id": "day-3-demo-13",
+    "title": "Run the booking-agent regression scorecard",
+    "layout": "demo",
+    "number": 13,
+    "start": 20,
+    "end": 21,
+    "scenario": "Test ownership, approval, duplicate confirmation and saved outcomes.",
+    "steps": [
+      "Open the supplied test cases and expected results.",
+      "Run the suite and inspect a failing check.",
+      "Fix the failure and rerun the same suite."
+    ],
+    "checks": [
+      "Pass/fail is tied to an explicit expected outcome.",
+      "The report includes remaining limitations."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/13.md in the independent workshop repository. One slide for this demo; code is shown live."
+  },
+  {
+    "day": 3,
+    "id": "day-3-demo-14",
+    "title": "Rehearse the handover and access checks",
+    "layout": "demo",
+    "number": 14,
+    "start": 21,
+    "end": 22,
+    "scenario": "Prepare the finished local bot for a future class workspace.",
+    "steps": [
+      "Open the configuration lab and write a handover note.",
+      "Use the supplied publishing checklist for the chosen platform.",
+      "If workspace access is ready, verify with a second account."
+    ],
+    "checks": [
+      "Owner, limits and disable steps are written down.",
+      "Mark sharing unverified until the second-account check passes."
+    ],
+    "topic": "Live demonstration",
+    "notes": "Instructor runbook: instructor/14.md in the independent workshop repository. One slide for this demo; code is shown live."
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "checkpoint": 22,
+  "title": "Handover and publishing guide",
+  "engine": "langchain",
+  "ui_cards": true,
+  "trace": true,
+  "mask_input": true,
+  "friendly_errors": true,
+  "builder": true
+}

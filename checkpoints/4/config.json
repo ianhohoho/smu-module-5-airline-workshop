@@ -1,0 +1,10 @@
+{
+  "checkpoint": 4,
+  "title": "Chat scaffold edit",
+  "engine": "raw",
+  "ui_cards": false,
+  "trace": false,
+  "mask_input": false,
+  "friendly_errors": false,
+  "builder": false
+}
