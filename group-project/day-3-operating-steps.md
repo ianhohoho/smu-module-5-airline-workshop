@@ -8,7 +8,7 @@ On Day 2, build the two passenger stories and their UI, confirmation and functio
 
 Keep the same VS Code folder. Save All and make a copy/commit of your group changes before editing. Ask:
 
-> Read AGENTS.md, PROJECT-BRIEF.md, this Day 3 guide and our current workspace. Preserve our new workflow. Apply the monitoring, masking and evaluation ideas demonstrated this morning to this app. Use the existing runner and frontend components. Add the regression scorecard from instructor/13.md without replacing our tools, fixtures or business logic. Implement the project's operating checks, explain the files changed and run deterministic tests. Do not run catch-up, finish or reset. Ask before live API calls. Report actual results and remaining gaps.
+> Read AGENTS.md, PROJECT-BRIEF.md, this Day 3 guide and our current workspace. Preserve our new workflow. Apply the monitoring, masking and evaluation ideas demonstrated this morning to this app. Use the existing runner and frontend components. Add the regression scorecard from authoring/regression.py without replacing our tools, fixtures or business logic. Implement the project's operating checks, explain the files changed and run deterministic tests. Do not run catch-up, finish or reset. Ask before live API calls. Report actual results and remaining gaps.
 
 ## 1. Enable the supplied views in place
 
@@ -41,7 +41,7 @@ Use `alex@example.test` and `+65 9123 4567`, never real contact details. Inspect
 
 ## 3. Add regression checks without changing the app version
 
-Open `instructor/13.md`. It is an instructor guide, so **ignore its checkpoint start/finish commands**. Ask Codex to create only the `workspace/regression.py` file from its exact code block, then add deterministic tests for your new rules. Keep the original checks. Adapt imports only if your group intentionally changed the app structure.
+Open the supplied `authoring/regression.py` reference. Ask Codex to copy it into `workspace/regression.py`, then add deterministic tests for your new rules. Do not replace the rest of your workspace or run catch-up/finish. Keep the original checks. Adapt imports only if your group intentionally changed the app structure.
 
 Set `regression_ui: true` in config.json after creating the file. Save and run:
 

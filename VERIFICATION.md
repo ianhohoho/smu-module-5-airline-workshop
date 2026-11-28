@@ -5,7 +5,7 @@ Three parallel reviewers reconstructed all 22 practical sessions in separate cop
 ## Results
 
 - Fresh macOS setup with the locked dependencies succeeded.
-- All 14 demo guides reconstruct their next checkpoint: `uv run python verification/replay_guides.py`.
+- Instructor guide reconstruction is verified separately using the local-only instructor scripts.
 - 23 integrated offline tests passed: `uv run python -m pytest verification -q`.
 - All 15 booking regression checks passed. An intentionally incorrect expected flight failed, then passed after restoration.
 - All 23 snapshots compile. All 22 practical start/finish mappings agree.

@@ -71,9 +71,7 @@ The interface is part of every checkpoint. Capability flags in `workspace/config
 - [Session map](SESSIONS.md): 14 participant practicals, five instructor-only demos and the group branch from 14.
 - [Course schedule](SCHEDULE.md): lecture, demo, hands-on and group blocks across three days.
 - [Group project](group-project/README.md): start at 14; three complete briefs, acceptance cases and submission format.
-- [Instructor runbooks](instructor/README.md): exact starting point, edits, commands and expected evidence for 14 demos.
 - [Hands-on tasks](hands-on/README.md): five classroom tasks; three older exercises retained as optional instructor references.
-- [Operating and sharing guide](instructor/publishing.md): local scope and future workspace sharing checks.
 - [Verification record](VERIFICATION.md): what was tested and what still needs a classroom rehearsal.
 
 ## Useful commands
@@ -99,4 +97,4 @@ The passenger selector simulates signing in; it is **not production authenticati
 
 ## Instructor maintenance
 
-Edit `authoring/`, `data/` and `frontend/`, then run `uv run python authoring/build_checkpoints.py`. This regenerates official snapshots, never the learner's workspace. Keep `uv.lock` committed. Then run `uv run python authoring/build_docs.py` to refresh runbook snippets. Group-project briefs live in group-project/. Codespaces configuration remains deferred.
+Edit `authoring/`, `data/` and `frontend/`, then run `uv run python authoring/build_checkpoints.py`. This regenerates official snapshots, never the learner's workspace. Keep `uv.lock` committed. Then run `uv run python authoring/build_docs.py` to refresh the participant docs. Instructor scripts are local-only and excluded from this repository. Group-project briefs live in group-project/. Codespaces configuration remains deferred.

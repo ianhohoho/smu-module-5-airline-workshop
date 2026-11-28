@@ -11,3 +11,6 @@ __pycache__/
 
 .workspace-next/
 **/state/
+
+# Private teaching scripts and their generator must remain local.
+/instructor/

@@ -18,7 +18,6 @@
       "No booking record changes."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/01.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "participant"
   },
   {
@@ -40,7 +39,6 @@
       "An unknown reference returns an error."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/02.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "participant"
   },
   {
@@ -79,7 +77,6 @@
       "The error is readable and distinct."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/03.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "participant"
   },
   {
@@ -118,7 +115,6 @@
       "An unsupported question is acknowledged."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/04.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "participant"
   },
   {
@@ -140,7 +136,6 @@
       "The follow-up uses the current session’s context."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/05.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "participant"
   },
   {
@@ -179,7 +174,6 @@
       "The booking has not changed."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/06.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "participant"
   },
   {
@@ -218,7 +212,6 @@
       "The Sunday booking is saved exactly once."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/07.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "participant"
   },
   {
@@ -257,7 +250,6 @@
       "A quote never bypasses the approval check."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/08.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "participant"
   },
   {
@@ -279,7 +271,6 @@
       "Access rules still apply."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/09.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "participant"
   },
   {
@@ -301,7 +292,6 @@
       "One alert is recorded for the run."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/10.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "instructor-only"
   },
   {
@@ -340,7 +330,6 @@
       "A keep/revert decision follows observed results."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/11.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "instructor-only"
   },
   {
@@ -379,7 +368,6 @@
       "The synthetic email is masked."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/12.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "instructor-only"
   },
   {
@@ -418,7 +406,6 @@
       "The report includes remaining limitations."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/13.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "instructor-only"
   },
   {
@@ -440,7 +427,6 @@
       "Mark sharing unverified until the second-account check passes."
     ],
     "topic": "Live demonstration",
-    "notes": "Instructor runbook: instructor/14.md in the independent workshop repository. One slide for this demo; code is shown live.",
     "participation": "instructor-only"
   }
 ]

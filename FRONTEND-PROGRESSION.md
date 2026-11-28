@@ -2,7 +2,7 @@
 
 Each checkpoint includes `frontend/` as well as the agent and configuration. Edit the working copy in `workspace/frontend/`. Save All, then run `uv run workshop.py run`; no Node install or build step is needed.
 
-The shared scaffold contains the views. Capability flags in `workspace/config.json` reveal them when the matching code is added. These flags appear in the instructor runbooks, so a view works while the banner still says checkpoint X−1. During Days 1–2 practicals, Finish installs the official X snapshot, including its frontend. Groups instead load the last participant checkpoint, 14, once and extend that full interface; do not run Finish or catch-up again over group edits. Day 3 demos use the instructor copy.
+The shared scaffold contains the views. Capability flags in `workspace/config.json` reveal them when the matching code is added. Enable the matching flags as the capability is added; a view works while the banner still says checkpoint X−1. During Days 1–2 practicals, Finish installs the official X snapshot, including its frontend. Groups instead load the last participant checkpoint, 14, once and extend that full interface; do not run Finish or catch-up again over group edits. Day 3 demos use the instructor copy.
 
 | Checkpoint | Participant-visible change | Setting / evidence |
 | --- | --- | --- |
