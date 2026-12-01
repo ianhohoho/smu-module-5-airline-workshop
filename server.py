@@ -45,11 +45,21 @@ def codespace_origin():
     if len(labels)<2 or len(domain)>253 or not all(re.fullmatch(label,x) for x in labels):return None
     return f'https://{host_label}.{domain}'
 
+def allowed_write_origin(origin,base_url):
+    if not origin or origin.rstrip('/')==base_url.rstrip('/'):return True
+    forwarded_origin=codespace_origin()
+    if not forwarded_origin:return False
+    if origin==forwarded_origin:return True
+    # Codespaces rewrites Origin and Host to localhost but retains HTTPS in
+    # the ASGI scheme. Permit only that observed pair on the configured port.
+    port=os.environ.get('WORKSHOP_PORT','8765')
+    return origin==f'http://localhost:{port}' and base_url.rstrip('/')==f'https://localhost:{port}'
+
 @app.middleware('http')
 async def local_only(request,call_next):
     if request.method in ['POST','PUT','DELETE']:
         origin=request.headers.get('origin')
-        if origin and origin.rstrip('/')!=str(request.base_url).rstrip('/') and origin!=codespace_origin():
+        if not allowed_write_origin(origin,str(request.base_url)):
             return JSONResponse({'detail':'Cross-origin writes are not allowed.'},status_code=403)
     response=await call_next(request)
     response.headers['Cache-Control']='no-store'

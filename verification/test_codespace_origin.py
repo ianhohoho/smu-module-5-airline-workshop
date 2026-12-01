@@ -92,3 +92,42 @@ def test_configured_port_and_domain_are_exact(client,monkeypatch):
     monkeypatch.setenv('GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN','forward.example.com')
     assert post(client,'https://workshop-example-abc123-9000.forward.example.com').status_code==200
     assert post(client,ORIGIN).status_code==403
+
+
+def test_codespaces_proxy_loopback_pair_can_create_session(client,monkeypatch):
+    enable_codespace(monkeypatch)
+    client.base_url='https://localhost:8765'
+    response=post(client,'http://localhost:8765')
+    assert response.status_code==200
+    assert response.json()['session']
+
+@pytest.mark.parametrize(('base_url','origin'),[
+    ('https://localhost:8765','http://localhost:3000'),
+    ('https://localhost:3000','http://localhost:3000'),
+    ('https://localhost:3000','http://localhost:8765'),
+    ('https://127.0.0.1:8765','http://localhost:8765'),
+    ('https://localhost:8765','http://127.0.0.1:8765'),
+    ('https://evil.example','http://localhost:8765'),
+    ('https://localhost:8765','https://evil.example'),
+    ('https://localhost:8765','https://other-codespace-8765.app.github.dev'),
+    ('https://localhost:8765','http://localhost:8765/'),
+])
+def test_loopback_exception_rejects_other_pairs(client,monkeypatch,base_url,origin):
+    enable_codespace(monkeypatch)
+    client.base_url=base_url
+    assert post(client,origin).status_code==403
+
+@pytest.mark.parametrize(('key','value'),[
+    ('CODESPACES','false'),('CODESPACE_NAME',''),
+    ('GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN','*.github.dev'),
+    ('WORKSHOP_PORT','3000'),
+])
+def test_loopback_exception_requires_valid_matching_codespace_configuration(client,monkeypatch,key,value):
+    enable_codespace(monkeypatch)
+    monkeypatch.setenv(key,value)
+    client.base_url='https://localhost:8765'
+    assert post(client,'http://localhost:8765').status_code==403
+
+def test_loopback_exception_is_disabled_outside_codespaces(client):
+    client.base_url='https://localhost:8765'
+    assert post(client,'http://localhost:8765').status_code==403
