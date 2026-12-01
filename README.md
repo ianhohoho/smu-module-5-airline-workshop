@@ -17,7 +17,7 @@ This repository is independent of the teaching slide deck. All passengers, booki
 
 The repository supplies a `make` shortcut for the VS Code **Workshop** terminal on Mac and Windows. It forwards commands to the Python launcher; GNU Make, Xcode and build tools are not needed. These terminal settings apply only to this folder. If VS Code asks, trust this workshop folder after reviewing its source.
 
-The scripts install uv if needed, download the pinned Python version, and install locked dependencies. No Node, Docker or database server is required. Network access is required. If an organisation blocks script execution or software installation, ask the classroom helper; do not disable device security. Codespaces preparation is deferred.
+The scripts install uv if needed, download the pinned Python version, and install locked dependencies. No Node, Docker or database server is required. Network access is required. If an organisation blocks script execution or software installation, ask the classroom helper; do not disable device security. For browser setup, see [the Codespaces guide](CODESPACES.md), including the verified checks and remaining Codex sign-in limitation.
 
 4. Close the setup terminal. Choose **Terminal → New Terminal** and check its profile is **Workshop**. Then run:
 
@@ -95,4 +95,4 @@ The passenger selector simulates signing in; it is **not production authenticati
 
 ## Instructor maintenance
 
-Edit `authoring/`, `data/` and `frontend/`, then run `make python authoring/build_checkpoints.py`. This regenerates official snapshots, never the learner's workspace. Keep `uv.lock` committed. Then run `make python authoring/build_docs.py` to refresh the participant docs. Instructor scripts are local-only and excluded from this repository. Group-project briefs live in group-project/. Codespaces configuration remains deferred.
+Edit `authoring/`, `data/` and `frontend/`, then run `make python authoring/build_checkpoints.py`. This regenerates official snapshots, never the learner's workspace. Keep `uv.lock` committed. Then run `make python authoring/build_docs.py` to refresh the participant docs. Instructor scripts are local-only and excluded from this repository. Group-project briefs live in group-project/. See [Codespaces setup and verification](CODESPACES.md).
