@@ -1,6 +1,6 @@
 # Module 5 · Airline agent workshop
 
-Build a fictional airline support assistant in Days 1–2, then extend and test it as a group: raw model calls, LangChain and MCP, a managed Agents API comparison, then tracing, performance and tests. The chat interface and business-data layer are supplied. Coding along is optional. Days 1–2 have nine demos and five hands-on exercises, ending at checkpoint 14. Every group then branches from the Day 2 app at **checkpoint 14**. Day 3 morning demos are instructor-only.
+Build a fictional airline assistant through 14 demos across all three days. Use Codex for edits and follow the start and finish checkpoints on each slide. Optional extensions follow each demo. The group project is a separate hotel agent built from scratch.
 
 This repository is independent of the teaching slide deck. All passengers, bookings, prices and policies are fictional. No Singapore Airlines systems are connected. The app runs on your laptop and uses your own OpenAI API key for live model calls.
 
@@ -28,27 +28,18 @@ make run
 
 Paste **your own** API key into the hidden terminal prompt. It is saved to ignored `.env`, outside the editable workspace. ChatGPT subscriptions and API usage are separate. The instructor's key is not distributed.
 
-## Group project: EVERY GROUP STARTS FROM CHECKPOINT 14
+## Group project: a fresh hotel agent
 
-At the Day 2 group briefing, nominate one operator and open the workshop folder in VS Code. Save All. In the repository-root terminal, run **once**:
+Create a separate `hotel-agent` folder. Build a LangChain assistant that finds a hotel and saves a booking request after confirmation. Use your own OpenAI key and fictional data.
 
-```sh
-make catch-up 14
-make run
-```
+Follow [the current hotel brief](group-project/hotel-agent-brief.md). Do not copy or extend an airline checkpoint. Keep the hotel folder on Day 3. Never run airline catch-up or finish commands inside it.
 
-Type `y`. Verify **Checkpoint 14 · Visual configuration lab** in the app and `"engine": "langchain"` in `workspace/config.json`.
-
-Then follow the [group-project instructions](group-project/README.md): choose one track, implement both stories and keep one evidence sheet. **Edit workspace/, never checkpoints/14/.** After edits, Save All and run `make run`.
-
-**Do not run catch-up or finish during group development or Day 3 demos.** They replace workspace/ with an official snapshot. Keep the same group copy on Day 3 and submit your actual changes; there is no final checkpoint command.
-
-## Participant routine: Days 1–2 only
+## Participant routine: all three days
 
 At the start of a participant practical, use the checkpoint shown on its slide. For the activity ending at checkpoint 5:
 
 ```sh
-make catch-up 4
+make catch-up 3
 make run
 ```
 
@@ -62,7 +53,7 @@ make finish 5
 
 After the Save All confirmation, this backs up your attempt, loads completed checkpoint 5, resets its fictional data, and restarts the app. `.env`, installed dependencies and previous backups stay in place. Repeating `finish 5` while already on 5 only restarts; it does not advance again. No automatic timer can overwrite your work.
 
-Checkpoints are full snapshots in `checkpoints/0/` through `checkpoints/22/` (15–22 are instructor-only). Your working folder stays `workspace/`; no Git branching or folder switching is needed. Recover an earlier attempt by copying selected files from the printed `backups/` folder into `workspace/`, then rerun. Do not copy API keys into checkpoints.
+Checkpoints are full snapshots in `checkpoints/0/` through `checkpoints/22/` (all are available for classroom follow-along). Your working folder stays `workspace/`; no Git branching or folder switching is needed. Recover an earlier attempt by copying selected files from the printed `backups/` folder into `workspace/`, then rerun. Do not copy API keys into checkpoints.
 
 ## Frontend progression
 
@@ -70,10 +61,10 @@ The interface is part of every checkpoint. Capability flags in `workspace/config
 
 ## Where to go
 
-- [Session map](SESSIONS.md): 14 participant practicals, five instructor-only demos and the group branch from 14.
+- [Session map](SESSIONS.md): 14 demos, their checkpoints and optional extensions.
 - [Course schedule](SCHEDULE.md): lecture, demo, hands-on and group blocks across three days.
-- [Group project](group-project/README.md): start at 14; three complete briefs, acceptance cases and submission format.
-- [Hands-on tasks](hands-on/README.md): five classroom tasks; three older exercises retained as optional instructor references.
+- [Group project](group-project/README.md): a fresh hotel app, acceptance checks and the five-slide presentation.
+- [Hands-on tasks](hands-on/README.md): older reference tasks. Follow the current deck for the optional extensions.
 - [Verification record](VERIFICATION.md): what was tested and what still needs a classroom rehearsal.
 
 ## If the shortcut is not found
@@ -88,7 +79,7 @@ Open the repository **root** in VS Code, close the old terminal and create a new
 | `make doctor` | Check dependencies and key presence without making an API call. |
 | `make check` | Check current workspace syntax and deterministic business rules. |
 | `make check --confirmations` | Check decline, approval and duplicate protection in your current workspace. |
-| `make regression` | Run the dedicated booking scorecard after adding it with group-project/day-3-operating-steps.md, or in instructor checkpoints 21–22. |
+| `make regression` | Run the dedicated booking scorecard at checkpoints 21–22. |
 | `make cli` | Chat in the terminal. |
 | `make eval` | Run five live test cases after confirmation. |
 | `make benchmark` | Compare two configurations on the same five live cases. |

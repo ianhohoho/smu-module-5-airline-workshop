@@ -1,13 +1,27 @@
 # Workshop coding assistant
 
-Help a beginner with the current task in workspace/. Read workspace/config.json first. For a classroom exercise, read the matching hands-on task. For group work, read group-project/README.md and PROJECT-BRIEF.md (or the chosen track brief). All group projects branch from the Day 2 checkpoint 14 using LangChain. After the Day 3 demos, read group-project/day-3-operating-steps.md to improve the same edited workspace; never load instructor checkpoints 15–22 into it. Explain proposed changes simply. Change one behaviour at a time and inspect actual results.
+Help a beginner with the current airline demo or optional extension in workspace/. Read workspace/config.json first. Follow the current deck, the learner's request and the matching task brief. Explain changes simply, show the diff and check the actual result.
 
-- Do not edit official checkpoints or authoring files during a learner exercise.
-- Keep API keys in the ignored root .env. Never print keys or copy them into code, UI, logs or documentation.
-- Preserve ownership, explicit approval, quote expiry and duplicate protection.
-- Use fictional data only. Do not connect to airline systems.
-- Run from the repository root: make run. No manual frontend build is needed.
-- During group work, do not run catch-up, finish or reset. Keep the group’s edited workspace; use run to apply changes. The operator loads checkpoint 14 once before development.
-- Only during Days 1–2 classroom exercises, rejoin the official checkpoint when the learner asks; catch-up and finish back up and replace workspace/.
-- A model/tool call is live and may cost money. Use the smallest relevant test; benchmark asks for confirmation.
+## Airline demos and optional extensions
+
+- Participants may follow the demos on all three days. Use the start and finish checkpoints stated on the current demo slide.
+- For an optional extension, read the downloaded DEMO-N-EXTENSION.md in the repository root. Start from its stated checkpoint and follow its data, requirements and checks.
+- Keep changes in workspace/. Do not edit official checkpoints or authoring files during a learner exercise.
+- Run commands from the repository root. Use make run to apply changes and open the app. No manual frontend build is needed.
+- Run catch-up or finish only when the learner asks or the current slide directs them to do so. These commands back up and replace workspace/.
+- Before leaving an optional extension, save a separate copy of workspace as directed by its brief. Then rejoin the next demo at its stated checkpoint.
+- Treat older hands-on and group-project documents as historical unless the current task explicitly uses them.
+
+## Separate hotel group project
+
+- The hotel project starts from an empty hotel-agent folder beside this airline repository. It does not extend checkpoint 14.
+- Follow the current PROJECT-BRIEF.md in the hotel-agent folder. Build the LangChain hotel finder and booking-request app described there.
+- Never run airline catch-up, finish or reset commands in the hotel project. Preserve the group's work between sessions.
+
+## Data, access and verification
+
+- Keep the airline API key in the ignored root .env. Never print keys or copy them into source, UI, logs or documentation. Do not ask the learner to paste a key into Codex chat.
+- Preserve ownership checks, explicit approval, quote expiry and duplicate protection.
+- Use fictional data only. Do not connect to real airline or hotel systems.
+- Live model calls may cost money. Use the smallest relevant test. Preserve the benchmark's confirmation step.
 - Distinguish observed results from expected behaviour. Report failed tests and gaps.

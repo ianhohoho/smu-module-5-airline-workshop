@@ -1,3 +1,5 @@
+> Historical schedule. For the current sequence, optional extensions and hotel group project, use the [live deck](https://smu-module-5-workshop.ianhojy.chatgpt.site) and [session map](SESSIONS.md).
+
 # Three-day course schedule
 
 Times are Singapore time. Each lecture precedes its associated demo. The code-along and hands-on rows are separate. Lunch remains 12:30–13:30; tea breaks remain 10:30–10:45 and 15:00–15:15.
