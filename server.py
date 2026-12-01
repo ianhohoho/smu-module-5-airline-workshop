@@ -3,6 +3,7 @@ import asyncio
 import importlib
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import sys
@@ -29,11 +30,26 @@ except Exception as e:
 app=FastAPI(docs_url=None,redoc_url=None)
 sessions={}
 
+def codespace_origin():
+    """Trust only the current Codespace URL derived from process configuration."""
+    if os.environ.get('CODESPACES')!='true':return None
+    name=os.environ.get('CODESPACE_NAME','')
+    domain=os.environ.get('GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN','')
+    port=os.environ.get('WORKSHOP_PORT','8765')
+    label=r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
+    if not re.fullmatch(label,name):return None
+    if not re.fullmatch(r'[0-9]{1,5}',port) or not 1<=int(port)<=65535:return None
+    host_label=f'{name}-{port}'
+    if not re.fullmatch(label,host_label):return None
+    labels=domain.split('.')
+    if len(labels)<2 or len(domain)>253 or not all(re.fullmatch(label,x) for x in labels):return None
+    return f'https://{host_label}.{domain}'
+
 @app.middleware('http')
 async def local_only(request,call_next):
     if request.method in ['POST','PUT','DELETE']:
         origin=request.headers.get('origin')
-        if origin and origin.rstrip('/')!=str(request.base_url).rstrip('/'):
+        if origin and origin.rstrip('/')!=str(request.base_url).rstrip('/') and origin!=codespace_origin():
             return JSONResponse({'detail':'Cross-origin writes are not allowed.'},status_code=403)
     response=await call_next(request)
     response.headers['Cache-Control']='no-store'

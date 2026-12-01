@@ -126,15 +126,24 @@ def run(no_browser=False):
     record={'pid':process.pid,'created':psutil.Process(process.pid).create_time(),'port':port,'token':token}
     (RUNTIME/'server.json').write_text(json.dumps(record))
     url=f'http://127.0.0.1:{port}'
-    for _ in range(80):
+    print('Starting workshop. The first start can take up to 90 seconds while packages load.', flush=True)
+    deadline=time.monotonic()+90
+    progress_at=time.monotonic()+10
+    progress_shown=False
+    while time.monotonic()<deadline:
         if process.poll() is not None:
             print(log.read_text()[-4500:]); raise SystemExit('App could not start. Fix the error and rerun the same command.')
         try:
             with urllib.request.urlopen(url+'/health',timeout=0.3) as response:
                 status=json.load(response)
             if status.get('instance')==token: break
-        except Exception: time.sleep(0.15)
-    else: stop(); raise SystemExit('Startup timed out. See .runtime/server.log')
+        except Exception:
+            pass
+        if not progress_shown and time.monotonic()>=progress_at:
+            print('Still starting. Please keep this terminal open.', flush=True)
+            progress_shown=True
+        time.sleep(0.15)
+    else: stop(); raise SystemExit('Startup timed out after 90 seconds. See .runtime/server.log')
     print('Workshop running:',url)
     print('Edit and save workspace/ files; rerun this same command to apply changes.')
     print('Stop: make stop | Diagnostics: make doctor')
