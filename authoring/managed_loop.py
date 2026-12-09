@@ -21,7 +21,7 @@ def respond(text, history, root, customer, session, emit, instructions):
         stream=client.beta.agents.sessions.stream(history[0],input=text,tool_handlers=handlers)
     else:
         stream=client.beta.agents.sessions.create(
-            agent={'model':os.getenv('AGENTS_MODEL','gpt-6-astra'),'instructions':instructions,'tools':[{k:v for k,v in tool.items() if k!='strict'} for tool in schemas(ALLOWED)]},
+            agent={'model':os.getenv('AGENTS_MODEL','gpt-6.2-sol'),'instructions':instructions,'tools':[{k:v for k,v in tool.items() if k!='strict'} for tool in schemas(ALLOWED)]},
             environment={'type':'none'},input=text,stream=True,tool_handlers=handlers,
         )
     ledger=Path(root)/'state'/'managed_sessions.json'

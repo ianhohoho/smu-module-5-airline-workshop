@@ -22,11 +22,11 @@ def main():
     load_dotenv(Path(__file__).parents[1]/'.env')
     if input('Run six live model calls using your own API key? [y/N] ').lower()!='y':return
     root=Path(__file__).parent;reports=[]
-    with OpenAI(timeout=35,max_retries=0) as client:
+    with OpenAI(timeout=60,max_retries=0) as client:
         for case in cases(root):
             for variant in ['full','selected']:
                 start=time.perf_counter()
-                result=client.responses.create(model=os.getenv('OPENAI_MODEL','gpt-4.1-mini'),instructions='Answer only from the supplied verified record. Give the short value. Do not invent facts.',input=case[variant])
+                result=client.responses.create(model=os.getenv('OPENAI_MODEL','gpt-6.2-sol'),instructions='Answer only from the supplied verified record. Give the short value. Do not invent facts.',input=case[variant])
                 reports.append({'case':case['case'],'configuration':variant,'duration_s':round(time.perf_counter()-start,3),
                    'input_tokens':result.usage.input_tokens,'output_tokens':result.usage.output_tokens,'expected':case['expected'],
                    'answer':result.output_text,'correct':case['expected'].lower() in result.output_text.lower(),

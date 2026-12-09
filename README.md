@@ -96,3 +96,7 @@ The passenger selector simulates signing in; it is **not production authenticati
 ## Instructor maintenance
 
 Edit `authoring/`, `data/` and `frontend/`, then run `make python authoring/build_checkpoints.py`. This regenerates official snapshots, never the learner's workspace. Keep `uv.lock` committed. Then run `make python authoring/build_docs.py` to refresh the participant docs. Instructor scripts are local-only and excluded from this repository. Group-project briefs live in group-project/. See [Codespaces setup and verification](CODESPACES.md).
+
+## Workshop model
+
+All live demos use `gpt-6.2-sol`. Both `OPENAI_MODEL` and `AGENTS_MODEL` in `.env.example` select it. If you already have a local `.env`, set those two model fields to `gpt-6.2-sol` and keep your API key unchanged. The Playground simulates results without API calls.

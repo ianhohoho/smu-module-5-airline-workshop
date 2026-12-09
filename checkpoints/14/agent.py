@@ -39,7 +39,7 @@ async def run_agent(text, history, root, customer, session, emit, instructions):
             func=handler, name=name, description=schema['description'], args_schema=schema['parameters']))
 
     async def execute(tools):
-        model=ChatOpenAI(model=os.getenv('OPENAI_MODEL','gpt-4.1-mini'),timeout=35,max_retries=0,max_tokens=1000)
+        model=ChatOpenAI(model=os.getenv('OPENAI_MODEL','gpt-6.2-sol'),timeout=60,max_retries=0,max_completion_tokens=4096,reasoning_effort="low")
         agent=create_agent(model=model,tools=tools,system_prompt=instructions)
         messages=[*history,{'role':'user','content':text}]
         try:
