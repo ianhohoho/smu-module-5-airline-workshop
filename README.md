@@ -97,6 +97,21 @@ The passenger selector simulates signing in; it is **not production authenticati
 
 Edit `authoring/`, `data/` and `frontend/`, then run `make python authoring/build_checkpoints.py`. This regenerates official snapshots, never the learner's workspace. Keep `uv.lock` committed. Then run `make python authoring/build_docs.py` to refresh the participant docs. Instructor scripts are local-only and excluded from this repository. Group-project briefs live in group-project/. See [Codespaces setup and verification](CODESPACES.md).
 
+## Windows setup is blocked
+
+In VS Code, open the workshop repository folder and choose **Terminal → New Terminal**. If PowerShell reports **“running scripts is disabled”** or **“not digitally signed”**, run this for this setup process only:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+This does not permanently change your Windows execution policy and normally needs no administrator rights. Only run it for this workshop repository after reviewing the source. Organisation Group Policy can still block it.
+
+- **Blocked by your organisation, administrator approval required, or installation denied:** use the [browser Playground](https://smu-module-5-playground.ianhojy.chatgpt.site). Select the demo's finishing checkpoint, type along, then use Autocomplete and Play. It needs no installation or API key. Its results are prepared simulations, not execution of your edits.
+- **“setup.ps1 cannot be found”:** open the repository root in VS Code. Run the command in that folder.
+- **“make is not recognised” after setup:** close the terminal and open a new **Workshop** terminal. Or use `.\bin\make.cmd configure` and `.\bin\make.cmd run`.
+- **Network/download failure:** check the connection. On a managed laptop, ask IT or use the Playground instead of changing company security settings.
+
 ## Workshop model
 
 All live demos use `gpt-6.2-sol`. Both `OPENAI_MODEL` and `AGENTS_MODEL` in `.env.example` select it. If you already have a local `.env`, set those two model fields to `gpt-6.2-sol` and keep your API key unchanged. The Playground simulates results without API calls.
