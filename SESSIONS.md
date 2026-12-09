@@ -1,6 +1,6 @@
 # Current demo map
 
-Demos are manual live coding. Ian and participants type directly in VS Code or the browser Playground. Codex is only for the separate hotel group project. Each guide contains the exact old and new code, file locations, commands, scenario checks and implementation explanations. Complete the code edits, then run the checks for each part. Start once and finish once.
+Demos are manual live coding. Ian and participants type directly in VS Code or the browser Playground. Codex is only for the separate hotel group project. Each guide contains the exact old and new code, file locations, commands, scenario checks and implementation explanations. Complete the code edits, then run the scenario checks. Start once and finish once.
 
 | Part | Demo | Start → finish | Content |
 | --- | --- | --- | --- |

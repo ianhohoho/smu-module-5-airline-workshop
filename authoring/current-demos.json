@@ -29,7 +29,7 @@
       "commands": [
         "run"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Alex · New conversation",
@@ -131,7 +131,7 @@
       "commands": [
         "run"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Alex · New conversation",
@@ -271,7 +271,7 @@
       "commands": [
         "run"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Alex · New conversation",
@@ -411,7 +411,7 @@
       "commands": [
         "run"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Alex · New conversation",
@@ -515,7 +515,7 @@
       "commands": [
         "run"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Alex · New conversation",
@@ -666,7 +666,7 @@
       "commands": [
         "run"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Alex · New conversation",
@@ -791,7 +791,7 @@
         "reset",
         "run"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Alex · New conversation",
@@ -943,7 +943,7 @@
       "commands": [
         "run"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "before_finish": [
         "make cleanup-managed"
       ],
@@ -1065,7 +1065,7 @@
       "commands": [
         "run"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Browser · Configuration lab",
@@ -1190,7 +1190,7 @@
       "commands": [
         "run"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Workshop terminal",
@@ -1336,7 +1336,7 @@
         "run",
         "benchmark"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Workshop terminal",
@@ -1453,7 +1453,7 @@
       "commands": [
         "run"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Alex · New conversation",
@@ -1569,7 +1569,7 @@
         "run",
         "regression"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Workshop terminal",
@@ -1698,7 +1698,7 @@
         "doctor",
         "regression"
       ],
-      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "check": "Run the guide’s checks, then finish once with Ian.",
       "test_cases": [
         [
           "Workshop terminal",
