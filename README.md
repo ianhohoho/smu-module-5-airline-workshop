@@ -1,6 +1,6 @@
 # Module 5 · Airline agent workshop
 
-Build a fictional airline assistant through 14 demos across all three days. Use Codex for edits and follow the start and finish checkpoints on each slide. Optional extensions follow each demo. The group project is a separate hotel agent built from scratch.
+Build a fictional airline assistant through 14 demos across all three days. Use Codex for edits and follow the start and finish checkpoints on each slide. Each demo includes all of its parts before one final finish command. The group project is a separate hotel agent built from scratch.
 
 This repository is independent of the teaching slide deck. All passengers, bookings, prices and policies are fictional. No Singapore Airlines systems are connected. The app runs on your laptop and uses your own OpenAI API key for live model calls.
 
@@ -61,10 +61,10 @@ The interface is part of every checkpoint. Capability flags in `workspace/config
 
 ## Where to go
 
-- [Session map](SESSIONS.md): 14 demos, their checkpoints and optional extensions.
-- [Course schedule](SCHEDULE.md): lecture, demo, hands-on and group blocks across three days.
+- [Session map](SESSIONS.md): 14 demos, their checkpoints and required parts.
+- [Course schedule](SCHEDULE.md): lecture, demo and group blocks across three days.
 - [Group project](group-project/README.md): a fresh hotel app, acceptance checks and the five-slide presentation.
-- [Hands-on tasks](hands-on/README.md): older reference tasks. Follow the current deck for the optional extensions.
+- [Browser playground](https://smu-module-5-playground.ianhojy.chatgpt.site): select the demo’s finishing checkpoint for starting code, Autocomplete and prepared playback.
 - [Verification record](VERIFICATION.md): what was tested and what still needs a classroom rehearsal.
 
 ## If the shortcut is not found

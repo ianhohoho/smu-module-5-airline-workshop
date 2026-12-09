@@ -60,6 +60,10 @@ class Airline:
                 if not flight or flight['id']==booking['flight']: raise ValueError('Choose another available flight.')
                 detail={'flight':flight, 'fee':20, 'fare_difference':max(0,flight['price']-booking['paid'])}
                 detail['total']=detail['fee']+detail['fare_difference']
+            elif kind=='meal':
+                if reference.upper()!='ABC123':raise ValueError('Meal eligibility is not supplied for this booking.')
+                if target not in ['vegetarian','child meal']:raise ValueError('Choose vegetarian or child meal.')
+                detail={'meal':target,'total':0,'eligibility':'Fictional ABC123 fixture is more than 24 hours from departure.'}
             elif kind=='cancel':
                 detail={'refund':max(0,booking['paid']-50) if booking['fare']=='Flex' else 0, 'fee':50 if booking['fare']=='Flex' else booking['paid']}
             elif kind=='update':
@@ -97,6 +101,12 @@ class Airline:
                     if old['id']==booking['flight']: old['seats']+=1
                 booking.update(flight=flight['id'],day=flight['day'],paid=flight['price'])
                 self.save(db,'_flights',flights)
+            elif q['kind']=='meal':
+                result={'request_id':'MEAL-'+quote_id,'reference':q['reference'],'meal':q['meal'],
+                        'status':'request saved','booking':booking}
+                self.save(db,'_meal:'+quote_id,result)
+                db.execute('UPDATE quotes SET result=? WHERE id=?',(json.dumps(result),quote_id))
+                return result
             elif q['kind']=='cancel':
                 booking['status']='cancelled'
                 flights=self.read(db,'_flights')

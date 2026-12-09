@@ -60,6 +60,37 @@ class BookingChecks(unittest.TestCase):
         text=redact('alex@example.test +65 9123 4567')
         self.assertNotIn('alex@example.test',text);self.assertNotIn('9123',text)
 
+class AdditionalChecks(BookingChecks):
+    # Avoid rerunning the inherited suite: these cases are added to BookingChecks below.
+    pass
+
+def test_16_missing_reference_preserves_state(self):
+    before=self.a.get_booking('alex','ABC123')
+    result=Tools(self.root,'alex','session',lambda e:None,['get_booking']).call('get_booking',{'reference':''})
+    self.assertIn('error',result)
+    self.assertEqual(before,self.a.get_booking('alex','ABC123'))
+
+def test_17_unknown_reference_preserves_state(self):
+    before=self.a.get_booking('alex','ABC123')
+    result=Tools(self.root,'alex','session',lambda e:None,['get_booking']).call('get_booking',{'reference':'NOPE00'})
+    self.assertIn('error',result)
+    self.assertNotIn('reference',result)
+    self.assertEqual(before,self.a.get_booking('alex','ABC123'))
+
+def test_18_empty_inventory_preserves_booking(self):
+    before=self.a.get_booking('alex','ABC123')
+    with self.a.connect() as db:
+        flights=self.a.read(db,'_flights')
+        for flight in flights:flight['seats']=0
+        self.a.save(db,'_flights',flights)
+    self.assertEqual(self.a.search('Sunday'),[])
+    self.assertEqual(before,self.a.get_booking('alex','ABC123'))
+
+del AdditionalChecks
+BookingChecks.test_16_missing_reference_preserves_state=test_16_missing_reference_preserves_state
+BookingChecks.test_17_unknown_reference_preserves_state=test_17_unknown_reference_preserves_state
+BookingChecks.test_18_empty_inventory_preserves_booking=test_18_empty_inventory_preserves_booking
+
 if __name__=='__main__':
     print('Business-rule scorecard; no live model calls. Review live answers separately.')
     class RecordedResult(unittest.TextTestResult):
@@ -74,5 +105,5 @@ if __name__=='__main__':
     suite=unittest.defaultTestLoader.loadTestsFromModule(__import__('__main__'))
     result=unittest.TextTestRunner(verbosity=2,resultclass=RecordedResult).run(suite)
     state=ROOT/'state';state.mkdir(exist_ok=True)
-    (state/'regression.json').write_text(json.dumps({'scope':'Deterministic business rules; no live model calls','tests':result.rows},indent=2))
+    (state/'regression.json').write_text(json.dumps({'scope':'Deterministic business rules; no live model calls','timestamp':__import__('time').time(),'tests':result.rows},indent=2))
     raise SystemExit(0 if result.wasSuccessful() else 1)

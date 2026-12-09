@@ -28,4 +28,4 @@ def test_confirmation_result_reaches_next_turn_without_contacts(tmp_path,monkeyp
         assert 'get_booking' in seen[-1]
         other=client.post('/api/session',json={'passenger':'sam'}).json()['session']
         client.post('/api/chat',json={'session':other,'message':'Hello'})
-        assert seen[-1]=='Hello'
+        assert seen[-1]=='Reply language: English\nHello'

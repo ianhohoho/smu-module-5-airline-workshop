@@ -35,5 +35,5 @@ def test_regression_saves_actual_outcomes(tmp_path):
     result=subprocess.run([sys.executable,str(tmp_path/'workspace'/'regression.py')],capture_output=True,text=True)
     assert result.returncode==0,result.stderr
     report=json.loads((tmp_path/'workspace'/'state'/'regression.json').read_text())
-    assert len(report['tests'])==15
+    assert len(report['tests'])==18
     assert all(row['result']=='pass' for row in report['tests'])

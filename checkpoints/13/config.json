@@ -12,5 +12,11 @@
   "trace": false,
   "mask_input": false,
   "friendly_errors": false,
-  "builder": false
+  "builder": false,
+  "language_ui": true,
+  "evidence_ui": true,
+  "managed_session_ui": true,
+  "style_presets": false,
+  "slow_tool_alerts": false,
+  "readiness_ui": false
 }

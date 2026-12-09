@@ -1,6 +1,6 @@
 """Visible pre-model and pre-log masking. Not comprehensive PII detection."""
 import re
-MASK_PHONE = False
+MASK_PHONE = True
 
 def redact(value):
     if isinstance(value,dict): return {k:redact(v) for k,v in value.items()}

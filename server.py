@@ -67,7 +67,7 @@ async def local_only(request,call_next):
     return response
 
 @app.get('/health')
-def health():return {'instance':TOKEN,'checkpoint':CONFIG['checkpoint'],'title':CONFIG['title'],'load_error':load_error,'configured':bool(os.getenv('OPENAI_API_KEY')),'ui_cards':CONFIG.get('ui_cards',False),'builder':CONFIG.get('builder',False),'features':{k:CONFIG.get(k,False) for k in ['tool_ui','policy_ui','flight_ui','trace','metrics_ui','evaluation_ui','regression_ui']}}
+def health():return {'instance':TOKEN,'checkpoint':CONFIG['checkpoint'],'title':CONFIG['title'],'load_error':load_error,'configured':bool(os.getenv('OPENAI_API_KEY')),'ui_cards':CONFIG.get('ui_cards',False),'builder':CONFIG.get('builder',False),'features':{k:CONFIG.get(k,False) for k in ['tool_ui','policy_ui','flight_ui','trace','metrics_ui','evaluation_ui','regression_ui','language_ui','evidence_ui','managed_session_ui','style_presets','readiness_ui']}}
 
 @app.get('/')
 def page():return FileResponse(WORK/'frontend'/'index.html')
@@ -91,6 +91,7 @@ def session(key):
 class Chat(BaseModel):
     session:str
     message:str=Field(min_length=1,max_length=4000)
+    language:str='English'
 
 @app.post('/api/chat')
 async def chat(body:Chat):
@@ -99,13 +100,17 @@ async def chat(body:Chat):
     ctx['busy']=True
     queue=asyncio.Queue();loop=asyncio.get_running_loop()
     def emit(item):loop.call_soon_threadsafe(queue.put_nowait,item)
+    if body.language not in ['English','Mandarin']:
+        ctx['busy']=False
+        raise HTTPException(400,'Choose English or Mandarin.')
     message=body.message
+    if CONFIG.get('language_ui'):message='Reply language: '+body.language+'\n'+message
     if ctx.get('application_result'):
         # The Confirm button is outside the model conversation. Supply the actual
         # saved result so the next reply does not repeat an obsolete approval request.
         message=('Application confirmation result (recorded by this app): '+
                  json.dumps(ctx['application_result'])+
-                 '\nUse get_booking to verify the current record if asked.\nPassenger message: '+body.message)
+                 '\nUse get_booking to verify the current record if asked.\nPassenger message: '+message)
     async def work():
         try:ctx['history']=await asyncio.to_thread(run_turn,WORK,message,ctx['history'],ctx['customer'],body.session,emit)
         finally:ctx['busy']=False;await queue.put(None)
@@ -136,6 +141,8 @@ def approve(body:Approval):
             booking=result['booking']
             ctx['application_result']={'approved':True,'reference':result['reference'],
                 'booking':{k:booking[k] for k in ['flight','day','seat','status','version']}}
+            if result.get('request_id'):
+                ctx['application_result'].update({k:result[k] for k in ['request_id','meal','status']})
         else:
             ctx['application_result']={'approved':False,'quote_id':body.quote_id,'booking_changed':False}
         return result
@@ -190,6 +197,14 @@ def builder_save(body:Builder):
     if not CONFIG.get('builder'):raise HTTPException(403,'This checkpoint has no configuration panel.')
     (WORK/'builder.json').write_text(json.dumps(body.model_dump(),indent=2))
     return {'saved':True,'scope':'Local workshop configuration only; not published.'}
+
+@app.get('/api/readiness')
+def readiness():
+    if not CONFIG.get('readiness_ui'):raise HTTPException(403,'Readiness panel is not enabled.')
+    def report(name):
+        p=WORK/'state'/name
+        return json.loads(p.read_text()) if p.exists() else {'status':'Not run'}
+    return {'key_configured':bool(os.getenv('OPENAI_API_KEY')),'doctor':report('doctor.json'),'regression':report('regression.json')}
 
 if __name__=='__main__':
     import uvicorn

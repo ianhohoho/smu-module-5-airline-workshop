@@ -30,7 +30,7 @@ for n,title in enumerate(titles):
     if n==2: instructions=instructions.replace('For missing references, ask a clear question. For unavailable records or rules, say what is missing and offer human escalation.','')
     if n>=16:instructions+='\nIf flight search fails, say the search could not be completed, do not claim a booking change, and offer a retry or human support.\n'
     if n==17:instructions+='\nEXTRA CONTEXT: '+('Historical catering notes. '*30)
-    (folder/'instructions.txt').write_text(instructions)
+    (folder/'instructions.txt').write_text('\n'.join(line.rstrip() for line in instructions.splitlines())+'\n')
     (folder/'guardrails.py').write_text((a/'guardrails.py').read_text().replace('MASK_PHONE = True','MASK_PHONE = '+str(n>=20)))
     if n==10:
         fixtures=json.loads((folder/'fixtures.json').read_text());fixtures['flights'][1]['seats']=0
@@ -50,3 +50,7 @@ for n,title in enumerate(titles):
     (folder/'CHECKPOINT.md').write_text(f'# Checkpoint {n}: {title}\n\nEdit agent.py for orchestration; tools.py for contracts; instructions.txt for guidance.\nSupplied business.py owns the fictional records and application checks.\nRun from the repository root: `make run`.\n')
 (root/'checkpoints'/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print('Generated 23 complete, credential-free checkpoints.')
+
+# Keep the merged demo implementations in generated checkpoints.
+import runpy
+runpy.run_path(str(a/"merge_demo_parts.py"))

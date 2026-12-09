@@ -17,7 +17,14 @@ def run_turn(root, text, history, customer, session, emit):
         instructions+='\nAdditional tone guidance: '+custom.get('instructions','')[:2000]
     model_text=redact(text) if config.get('mask_input') else text
     record={'run_id':uuid.uuid4().hex[:12],'started':time.time(),'events':[],'input':redact(model_text),'checkpoint':config['checkpoint']}
+    tool_started={}
     def event(item):
+        item=dict(item)
+        if item.get('type')=='tool_start':
+            tool_started[item['name']]=time.perf_counter()
+            if config.get('slow_tool_alerts') and (root/'state'/'slow-tool.flag').exists():time.sleep(2.5)
+        if item.get('type')=='tool_result' and item.get('name') in tool_started:
+            item['duration_ms']=round((time.perf_counter()-tool_started.pop(item['name']))*1000,1)
         safe=redact(item)
         record['events'].append(safe)
         emit(safe)
@@ -52,6 +59,11 @@ def run_turn(root, text, history, customer, session, emit):
             failed=record['status']=='failed' or any(('error' in str(e.get('result','')).lower() or e.get('failed',False)) for e in record['events'] if e['type']=='tool_result')
             if failed:
                 with (state/'alerts.jsonl').open('a') as f:f.write(json.dumps({'run_id':record['run_id'],'message':'Review failed model/tool step','owner':'Workshop support','trace':'/api/traces/'+record['run_id']})+'\n')
+        if config.get('trace') and config.get('slow_tool_alerts'):
+            for item in record['events']:
+                if item.get('type')=='tool_result' and item.get('duration_ms',0)>2000:
+                    with (state/'alerts.jsonl').open('a') as f:
+                        f.write(json.dumps({'run_id':record['run_id'],'tool':item['name'],'duration_ms':item['duration_ms'],'message':'Slow tool: '+item['name'],'owner':'Workshop support','trace':'/api/traces/'+record['run_id']})+'\n')
         event({'type':'metrics','run_id':record['run_id'],'duration_s':record['duration_s'],'input_tokens':record['input_tokens'],'output_tokens':record['output_tokens'],'estimated_usd':record['estimated_usd']})
 
 

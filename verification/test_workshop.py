@@ -129,6 +129,6 @@ def test_finish_advances_once_and_preserves_edits(tmp_path,monkeypatch):
     launcher.main()
     assert (launcher.WORK/'after-finish.txt').read_text()=='keep my edits'
     assert restarted==[True,True]
-    monkeypatch.setattr(sys,'argv',['workshop.py','finish','3','--yes'])
+    monkeypatch.setattr(sys,'argv',['workshop.py','finish','4','--yes'])
     with pytest.raises(SystemExit):launcher.main()
     assert len(restarted)==2

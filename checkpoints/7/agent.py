@@ -8,7 +8,7 @@ from langchain_core.tools import StructuredTool
 from langchain_openai import ChatOpenAI
 from tools import Tools, schemas
 
-ALLOWED = ['get_customer', 'get_booking', 'search_policy']
+ALLOWED = ['get_customer', 'get_booking', 'search_policy', 'get_baggage_allowance']
 USE_MCP = False
 
 

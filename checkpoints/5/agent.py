@@ -5,7 +5,7 @@ from openai import OpenAI
 from tools import Tools, schemas
 
 # EDIT: allow tools only after implementing the dispatcher below.
-ALLOWED = ['get_customer', 'get_booking']
+ALLOWED = ['get_customer', 'get_booking', 'get_baggage_allowance']
 MAX_STEPS = 6
 
 

@@ -78,12 +78,18 @@ def catch_up(number, yes=False):
 def doctor():
     env_load()
     import importlib.metadata
+    missing=[]
     print('Python:',sys.version.split()[0], '| executable:',sys.executable)
     for name in ['openai','langchain','fastapi','fastmcp']:
-        print(name,importlib.metadata.version(name))
-    print('API key:', 'configured (not validated)' if os.getenv('OPENAI_API_KEY') else 'missing; run make configure')
+        try:print(name,importlib.metadata.version(name))
+        except importlib.metadata.PackageNotFoundError:missing.append(name);print(name,'MISSING')
+    configured=bool(os.getenv('OPENAI_API_KEY'))
+    print('API key:', 'configured (not validated)' if configured else 'missing; run make configure')
     print('Workspace:', 'ready' if WORK.is_dir() else 'missing; run make catch-up 0')
     print('No live API request was made.')
+    if WORK.is_dir():
+        state=WORK/'state';state.mkdir(exist_ok=True)
+        (state/'doctor.json').write_text(json.dumps({'status':'pass' if configured and not missing else 'fail','timestamp':time.time(),'detail':'Missing dependencies: '+', '.join(missing) if missing else 'Dependencies installed. Key present (not validated).' if configured else 'Run make configure.'}))
 
 
 def configure():
@@ -172,7 +178,7 @@ def main():
     elif args.command=='finish':
         if not WORK.is_dir():raise SystemExit('Load the starting checkpoint first.')
         current=json.loads((WORK/'config.json').read_text())['checkpoint']
-        if args.number not in (current,current+1) or str(args.number) not in manifest():
+        if args.number not in ({current,current+1} | {1: {3},3: {5},6: {8},8: {10},10: {12}}.get(current,set())) or str(args.number) not in manifest():
             raise SystemExit(f'Current checkpoint: {current}. Finish {current+1}, or use catch-up for another session.')
         if current==args.number:
             print(f'Already at checkpoint {current}; restarting without replacing edits.')

@@ -6,6 +6,10 @@ from business import Airline
 from guardrails import redact
 
 DEFINITIONS = {
+ 'get_baggage_allowance': ('Read the fictional baggage allowance for an owned booking.', {'booking_reference':'Owned booking reference'}),
+ 'get_airport_services': ('Read fictional lounge and assistance services for an airport.', {'airport_code':'IATA airport code such as SIN'}),
+ 'quote_meal_request': ('Propose a meal request. Does not save or approve it.', {'reference':'Owned booking reference','meal':'vegetarian or child meal'}),
+ 'save_meal_request': ('Save an already button-approved meal proposal.', {'quote_id':'Approved meal proposal ID'}),
  'get_customer': ('Read the signed-in demo passenger profile.', {}),
  'get_booking': ('Read a booking owned by the signed-in passenger.', {'reference':'Booking reference such as ABC123'}),
  'get_flight_status': ('Read current simulated flight status.', {'flight':'Flight ID from a booking'}),
@@ -18,6 +22,21 @@ DEFINITIONS = {
  'quote_seat_update': ('Quote an allowed seat update without changing the booking.', {'reference':'Booking reference','seat':'18A, 18B, 22A or 22C'}),
  'update_booking': ('Execute an already approved seat-update quote.', {'quote_id':'Approved update quote ID'}),
 }
+
+
+def get_baggage_allowance(airline, customer, booking_reference):
+    booking=airline.get_booking(customer,booking_reference)
+    if 'error' in booking:return booking
+    weight={'Flex':30,'Lite':20}.get(booking['fare'])
+    if weight is None:return {'error':'Allowance unavailable. Contact support.'}
+    return {'reference':booking['reference'],'fare':booking['fare'],'checked_kg':weight,
+            'source':'Fictional workshop allowance','sports_equipment':'No rule supplied. Contact support.'}
+
+def get_airport_services(airport_code):
+    services={'SIN':{'lounge':'East Lounge','lounge_hours':'06:00–23:00','assistance_hours':'24 hours'},
+              'NRT':{'lounge':'North Lounge','lounge_hours':'07:00–21:00','assistance_hours':'07:00–22:00'}}
+    code=airport_code.upper()
+    return {'airport':code,**services[code]} if code in services else {'error':'Airport information unavailable.'}
 
 def schemas(names):
     return [{'type':'function','name':name,'description':DEFINITIONS[name][0],
@@ -49,7 +68,10 @@ class Tools:
         self.emit({'type':'tool_start','name':name,'arguments':arguments})
         try:
             a=self.airline; c=self.customer; s=self.session
-            if name=='get_customer': result=a.get_customer(c)
+            if name=='get_baggage_allowance': result=get_baggage_allowance(a,c,arguments['booking_reference'])
+            elif name=='get_airport_services': result=get_airport_services(arguments['airport_code'])
+            elif name=='quote_meal_request': result=a.quote(c,s,arguments['reference'],'meal',arguments['meal'])
+            elif name=='get_customer': result=a.get_customer(c)
             elif name=='get_booking': result=a.get_booking(c,arguments['reference'])
             elif name=='get_flight_status': result=a.status(arguments['flight'])
             elif name=='search_flights': result=a.search(arguments['day'])
@@ -61,7 +83,7 @@ class Tools:
                 # Match action type as well as approval/session.
                 with a.connect() as db:
                     row=db.execute('SELECT body FROM quotes WHERE id=?',(arguments['quote_id'],)).fetchone()
-                kind={'change_flight':'change','cancel_booking':'cancel','update_booking':'update'}[name]
+                kind={'change_flight':'change','cancel_booking':'cancel','update_booking':'update','save_meal_request':'meal'}[name]
                 if not row or json.loads(row[0])['kind']!=kind: raise ValueError('Wrong quote type.')
                 result=a.execute(c,s,arguments['quote_id'])
         except (ValueError,TimeoutError) as e: result={'error':str(e)}

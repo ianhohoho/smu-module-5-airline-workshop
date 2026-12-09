@@ -1,0 +1,30 @@
+class AdditionalChecks(BookingChecks):
+    # Avoid rerunning the inherited suite: these cases are added to BookingChecks below.
+    pass
+
+def test_16_missing_reference_preserves_state(self):
+    before=self.a.get_booking('alex','ABC123')
+    result=Tools(self.root,'alex','session',lambda e:None,['get_booking']).call('get_booking',{'reference':''})
+    self.assertIn('error',result)
+    self.assertEqual(before,self.a.get_booking('alex','ABC123'))
+
+def test_17_unknown_reference_preserves_state(self):
+    before=self.a.get_booking('alex','ABC123')
+    result=Tools(self.root,'alex','session',lambda e:None,['get_booking']).call('get_booking',{'reference':'NOPE00'})
+    self.assertIn('error',result)
+    self.assertNotIn('reference',result)
+    self.assertEqual(before,self.a.get_booking('alex','ABC123'))
+
+def test_18_empty_inventory_preserves_booking(self):
+    before=self.a.get_booking('alex','ABC123')
+    with self.a.connect() as db:
+        flights=self.a.read(db,'_flights')
+        for flight in flights:flight['seats']=0
+        self.a.save(db,'_flights',flights)
+    self.assertEqual(self.a.search('Sunday'),[])
+    self.assertEqual(before,self.a.get_booking('alex','ABC123'))
+
+del AdditionalChecks
+BookingChecks.test_16_missing_reference_preserves_state=test_16_missing_reference_preserves_state
+BookingChecks.test_17_unknown_reference_preserves_state=test_17_unknown_reference_preserves_state
+BookingChecks.test_18_empty_inventory_preserves_booking=test_18_empty_inventory_preserves_booking

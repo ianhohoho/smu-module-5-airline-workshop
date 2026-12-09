@@ -7,7 +7,7 @@ from pathlib import Path
 from openai import OpenAI
 from tools import Tools, schemas
 
-ALLOWED = ['get_customer','get_booking','search_policy','search_flights','quote_flight_change','change_flight']
+ALLOWED = ['get_customer', 'get_booking', 'search_policy', 'search_flights', 'quote_flight_change', 'change_flight', 'get_baggage_allowance', 'get_airport_services', 'quote_meal_request', 'save_meal_request']
 
 
 def respond(text, history, root, customer, session, emit, instructions):
@@ -38,5 +38,6 @@ def respond(text, history, root, customer, session, emit, instructions):
             emit({'type':'managed_event','name':event.type})
         result=events.get_final_result()
     remember(result.session_id)
+    emit({'type':'managed_session','session_id':result.session_id,'fresh':not bool(history)})
     emit({'type':'answer','text':result.output_text})
     return [result.session_id]

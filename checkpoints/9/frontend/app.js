@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 let session = null, sessionStart = null, instance = null, cards = false, busy = false;
 let features = {};
+let evidenceTurn = null;
 let activePassenger = $('passenger').value;
 
 function node(tag, text, cls) {
@@ -34,6 +35,7 @@ async function api(path, body) {
   return data;
 }
 async function start() {
+  if ($('managed-id')) $('managed-id').textContent='New session on next message';
   // Share initialization if the first message arrives before the page is ready.
   if (sessionStart) return sessionStart;
   const passenger = $('passenger').value;
@@ -62,6 +64,8 @@ function quote(q) {
   if (q.kind === 'change') {
     box.append(node('p', `${q.flight.day} · ${q.flight.id}`));
     box.append(node('p', `Extra cost: S$${q.total} (S$${q.fare_difference} fare difference + S$${q.fee} fee).`));
+  } else if (q.kind === 'meal') {
+    box.append(node('p','Meal: '+q.meal+'. No fee. This is a fictional meal request.'));
   } else if (q.kind === 'update') {
     box.append(node('p', `Move to seat ${q.seat}. Extra cost: S$${q.total}.`));
   } else {
@@ -79,7 +83,8 @@ function quote(q) {
         const result = await api('/api/approve', {session: quoteSession, quote_id: q.quote_id, accept});
         if (accept) {
           const booking = result.booking;
-          message(booking.status === 'cancelled'
+          if (result.request_id) message('Saved meal request '+result.request_id+' · '+result.meal);
+          else message(booking.status === 'cancelled'
             ? `Booking ${q.reference} is cancelled.`
             : `Saved: ${q.reference} · ${booking.day} · ${booking.flight} · seat ${booking.seat}.`);
           $('messages').append(details('Inspect the saved record', result));
@@ -93,9 +98,14 @@ function quote(q) {
   $('messages').append(box);
 }
 function onEvent(event) {
-  if (event.type === 'answer') message(event.text);
+  if (event.type === 'managed_session') { $('managed-id').textContent = (event.fresh ? 'Fresh session · ' : 'Session · ') + event.session_id; }
+  else if (event.type === 'answer') message(event.text);
   else if (event.type === 'error') message(event.text, 'error');
   else if (event.type === 'tool_start' || event.type === 'tool_result') {
+    if (features.evidence_ui && event.type === 'tool_result') {
+      if (!evidenceTurn) { evidenceTurn=node('details'); evidenceTurn.append(node('summary','Where this answer came from')); $('messages').append(evidenceTurn); }
+      evidenceTurn.append(node('strong',event.name + (event.result?.error ? ' · Error' : ' · Result')),node('pre',JSON.stringify(event.result,null,2)));
+    }
     const failed = event.type === 'tool_result' && event.result?.error;
     const box = node('div', undefined, failed ? 'tool error' : 'tool');
     box.append(node('strong', event.name + ' · ' + (event.type === 'tool_start' ? 'requested' : 'returned') + (event.transport ? ' · ' + event.transport : '')),
@@ -119,13 +129,14 @@ $('chat').onsubmit = async event => {
   event.preventDefault();
   if (busy) return;
   const text = $('input').value.trim();
+  evidenceTurn = null;
   if (!text) return;
   setBusy(true);
   try {
     if (!session || sessionStart) await (sessionStart || start());
     $('input').value = '';
     message(text, 'user');
-    const response = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({session, message:text})});
+    const response = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({session, message:text, language:$('reply-language')?.value || 'English'})});
     if (!response.ok) throw Error((await response.json()).detail);
     const reader = response.body.getReader(), decoder = new TextDecoder();
     let pending = '';
@@ -241,6 +252,7 @@ async function poll() {
     instance = health.instance;
     cards = health.ui_cards;
     features = health.features || {};
+    demoControls(health);
     $('tool-panel').hidden = !features.tool_ui;
     $('stage-hint').hidden = features.tool_ui || health.builder;
     $('trace-panel').hidden = !features.trace;
@@ -266,3 +278,34 @@ $('present').onclick = async () => {
   try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
   catch { $('present').textContent = 'Use browser fullscreen'; }
 };
+
+// Integrated demo controls. All values shown come from the running application.
+function demoControls(health) {
+  let controls=$('demo-controls');
+  if (!controls) {controls=node('section');controls.id='demo-controls';document.querySelector('header').after(controls);}
+  if (features.language_ui && !$('reply-language')) {
+    const label=node('label','Reply language '),select=node('select');select.id='reply-language';
+    for (const name of ['English','Mandarin']) {const option=node('option',name);option.value=name;select.append(option);}
+    label.append(select);controls.append(label);
+  }
+  if (features.managed_session_ui && !$('managed-id')) {const label=node('p','Fresh session · send a message to create its managed ID');label.id='managed-id';controls.append(label);}
+  if (features.style_presets && !$('style-presets')) {
+    const group=node('div');group.id='style-presets';
+    for (const [label,instructions] of [['Concise','Answer in at most three short bullets.'],['Step-by-step','Answer with numbered next steps.']]) {
+      const button=node('button',label);
+      button.onclick=()=>{$('instructions').value=instructions;$('config-status').textContent='Click Save, then start a new conversation.';};
+      group.append(button);
+    }
+    $('builder').prepend(group);
+  }
+  if (features.readiness_ui && !$('readiness')) {
+    const box=node('section');box.id='readiness';const button=node('button','Refresh readiness'),output=node('pre');
+    button.onclick=async()=>{
+      try {const data=await api('/api/readiness');
+        const describe=(r)=>r.status==='Not run'?'Not run':(r.tests ? (r.tests.every(t=>t.result==='pass')?'pass':'fail') : r.status)+' · '+new Date(r.timestamp*1000).toLocaleString();
+        output.textContent='API key: '+(data.key_configured?'Configured (not validated)':'Missing — run make configure')+'\nDoctor: '+describe(data.doctor)+'\nRegression: '+describe(data.regression)+'\nRun make doctor and make regression to update these results.';
+      }catch(error){output.textContent=error.message;}
+    };
+    box.append(node('h3','Local readiness'),button,output);controls.append(box);button.click();
+  }
+}

@@ -1,0 +1,1786 @@
+[
+  {
+    "day": 1,
+    "id": "day-1-demo-1",
+    "title": "Make the first live model call",
+    "layout": "demo",
+    "number": 1,
+    "start": 0,
+    "end": 1,
+    "scenario": "Ask whether Alex can move a flight to Sunday.",
+    "steps": [
+      "Make the first live model call",
+      "Answer in the passenger’s preferred language"
+    ],
+    "checks": [
+      "A reply appears.",
+      "No booking record changes."
+    ],
+    "topic": "Demo 1 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "participant": {
+      "files": [
+        "workspace/agent.py",
+        "workspace/config.json",
+        "workspace/runner.py",
+        "workspace/frontend/app.js"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "run"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Alex · New conversation",
+          "My booking reference is ABC123. Can I move my flight to Sunday?",
+          "Generated reply appears. No booking lookup or change."
+        ]
+      ],
+      "guide": "participant-guides/day-1-demo-1.html",
+      "before_edit": [
+        "make configure"
+      ],
+      "phases": [
+        {
+          "files": [
+            "workspace/agent.py",
+            "workspace/config.json"
+          ],
+          "action": "In agent.py, follow Ian to replace respond with the live model call. In config.json, set \"engine\": \"raw\".",
+          "commands": [
+            "run"
+          ],
+          "check": "Ask: “My booking reference is ABC123. Can I move my flight to Sunday?” A reply appears. No tool or booking change.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "My booking reference is ABC123. Can I move my flight to Sunday?",
+              "Generated reply appears. No booking lookup or change."
+            ]
+          ],
+          "before_edit": [
+            "make configure"
+          ],
+          "title": "Make the first live model call",
+          "start": 0,
+          "end": 1,
+          "prompt": "- Edit workspace/agent.py: replace the fixed respond() answer with a live OpenAI Responses call.\n- Keep the function signature and answer events. Send instructions and this session’s messages.\n- In workspace/config.json, set engine to raw.\n- Do not add tools or booking writes.\n- Show the diff."
+        },
+        {
+          "title": "Answer in the passenger’s preferred language",
+          "files": [
+            "workspace/agent.py",
+            "workspace/runner.py",
+            "workspace/frontend/app.js",
+            "workspace/config.json"
+          ],
+          "prompt": "- Enable language_ui in workspace/config.json.\n- Use the supplied English / Mandarin selector and validated language field. Keep conversation history.\n- Inspect the request in server.py and the reply handling in workspace/agent.py. Do not add tools.\n- Show the diff and run the checks.",
+          "commands": [
+            "run"
+          ],
+          "test_cases": [
+            [
+              "English selected",
+              "My booking is ABC123. Can I move my flight to Sunday?",
+              "English reply. No booking lookup or saved change."
+            ],
+            [
+              "Mandarin selected · new chat",
+              "My booking is ABC123. Can I move my flight to Sunday?",
+              "Mandarin reply with the same limits. Keep ABC123 unchanged."
+            ]
+          ],
+          "fixture": "",
+          "concept": "Instructions change how an answer is expressed.",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "prompt": "In workspace/agent.py, replace the fixed respond() answer with a live OpenAI Responses call. Keep its signature and answer events. Send the instructions and this session’s messages. Set engine to raw in workspace/config.json. Do not add tools or booking writes. Show the diff."
+    }
+  },
+  {
+    "day": 1,
+    "id": "day-1-demo-2",
+    "title": "Build the tool loop and handle booking errors",
+    "layout": "demo",
+    "number": 2,
+    "start": 1,
+    "end": 3,
+    "scenario": "Alex asks: “Show my booking ABC123.”",
+    "steps": [
+      "Build the booking lookup loop",
+      "Make booking errors easy to understand",
+      "Add a baggage-allowance tool"
+    ],
+    "checks": [
+      "ABC123 shows the stored details.",
+      "An unknown reference returns an error."
+    ],
+    "topic": "Demo 2 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "participant": {
+      "files": [
+        "workspace/agent.py",
+        "workspace/instructions.txt",
+        "workspace/config.json",
+        "workspace/tools.py"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "run"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Alex · New conversation",
+          "Show my booking ABC123.",
+          "get_booking result: Friday · SQ-DEMO-11 · 18A."
+        ],
+        [
+          "Alex · New conversation",
+          "Can you show my booking?",
+          "Asks you for a reference."
+        ],
+        [
+          "Alex · New conversation",
+          "Show my booking ABC123.",
+          "Friday · SQ-DEMO-11 · seat 18A."
+        ],
+        [
+          "Alex · New conversation",
+          "Look up booking NOPE00.",
+          "Clear error. No invented itinerary."
+        ]
+      ],
+      "guide": "participant-guides/day-1-demo-2.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/agent.py",
+            "workspace/instructions.txt",
+            "workspace/config.json"
+          ],
+          "action": "In agent.py, follow Ian to add the tool loop. Update instructions.txt with his booking guidance. Set \"tool_ui\": true in config.json.",
+          "commands": [
+            "run"
+          ],
+          "check": "Ask: “Show my booking ABC123.” Expect Friday, flight SQ-DEMO-11, seat 18A.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "Show my booking ABC123.",
+              "get_booking result: Friday · SQ-DEMO-11 · 18A."
+            ]
+          ],
+          "title": "Build the booking lookup loop",
+          "start": 1,
+          "end": 2,
+          "prompt": "- In workspace/agent.py, add a model → tool → result loop.\n- Use the supplied dispatcher for get_customer and get_booking.\n- Return function_call_output with its matching call_id.\n- Stop at a final answer or six rounds.\n- Preserve history and ownership checks.\n- In workspace/config.json, enable tool_ui. Show the diff."
+        },
+        {
+          "files": [
+            "workspace/instructions.txt"
+          ],
+          "action": "Open Codex in VS Code → New chat. Paste the prompt on the next slide (Copy prompt). Review its changes before saving.",
+          "commands": [
+            "run"
+          ],
+          "check": "In the browser, select Alex. Use the exact messages and expected results on the next slide. Start a new conversation where shown.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "Can you show my booking?",
+              "Asks you for a reference."
+            ],
+            [
+              "Alex · New conversation",
+              "Show my booking ABC123.",
+              "Friday · SQ-DEMO-11 · seat 18A."
+            ],
+            [
+              "Alex · New conversation",
+              "Look up booking NOPE00.",
+              "Clear error. No invented itinerary."
+            ]
+          ],
+          "prompt": "- Edit workspace/instructions.txt only.\n- Ask for a booking reference when it is missing.\n- Explain unknown references without inventing booking details.\n- Keep ownership checks and tool permissions unchanged.\n- Apply the edit and show the changed lines.",
+          "title": "Make booking errors easy to understand",
+          "start": 2,
+          "end": 3
+        },
+        {
+          "title": "Add a baggage-allowance tool",
+          "files": [
+            "workspace/agent.py",
+            "workspace/tools.py"
+          ],
+          "prompt": "- In workspace/agent.py, add get_baggage_allowance to ALLOWED. Keep existing tools.\n- Inspect its definition and dispatcher in workspace/tools.py. Reuse the ownership-checked lookup.\n- Use the supplied fictional values: Flex 30 kg, Lite 20 kg. Unknown fare or sports equipment: no rule supplied.\n- Show the diff and run the checks.",
+          "commands": [
+            "run"
+          ],
+          "test_cases": [
+            [
+              "Alex · new chat",
+              "What baggage can I bring on booking ABC123?",
+              "New tool runs. Flex returns 30 kg checked baggage."
+            ],
+            [
+              "Alex · new chat",
+              "What baggage can I bring on booking NOPE00?",
+              "Unknown-booking error. No invented allowance."
+            ]
+          ],
+          "fixture": "Fictional allowance table, not an airline policy:\n- Flex: 30 kg checked baggage.\n- Lite: 20 kg checked baggage.\n- Unknown fare: allowance unavailable.\n- Sports equipment: no rule supplied. Offer human help.",
+          "concept": "A new capability needs a schema, implementation and tool connection.",
+          "start": 1,
+          "end": 3
+        }
+      ],
+      "prompt": "In workspace/agent.py, add a model → tool → result loop. Allow get_customer and get_booking through the supplied dispatcher. Return function_call_output with the matching call_id. Stop at a final answer or six rounds. Preserve history and ownership checks. Enable tool_ui in workspace/config.json. Show the diff."
+    }
+  },
+  {
+    "day": 1,
+    "id": "day-1-demo-3",
+    "title": "Show booking results and errors in the interface",
+    "layout": "demo",
+    "number": 3,
+    "start": 3,
+    "end": 5,
+    "scenario": "Make the chat’s error message more visible.",
+    "steps": [
+      "Ask Codex for one small interface change",
+      "Turn a booking result into an itinerary card",
+      "Show the evidence behind a reply"
+    ],
+    "checks": [
+      "Messages and tool results still display.",
+      "The error is readable and distinct."
+    ],
+    "topic": "Demo 3 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "participant": {
+      "files": [
+        "workspace/frontend/style.css",
+        "workspace/config.json",
+        "workspace/frontend/app.js"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "run"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Alex · New conversation",
+          "Look up booking NOPE00.",
+          "Error has a pale background and left border."
+        ],
+        [
+          "Alex · New conversation",
+          "Show my booking ABC123.",
+          "Friday · SQ-DEMO-11 · seat 18A."
+        ],
+        [
+          "Alex · New conversation",
+          "Show my booking ABC123.",
+          "Card: SIN → NRT · Friday · SQ-DEMO-11 · 18A."
+        ],
+        [
+          "Alex · New conversation",
+          "Look up booking NOPE00.",
+          "Error is visible. No itinerary card."
+        ]
+      ],
+      "prompt": "Edit workspace/frontend/style.css only.\nMake .error messages easier to notice: use a pale red background, dark readable text and a solid red left border.\nKeep all other styles, booking logic and data unchanged. Do not change checkpoints/.\nApply the edit and show me the changed lines.",
+      "guide": "participant-guides/day-1-demo-3.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/frontend/style.css"
+          ],
+          "action": "Open Codex in VS Code → New chat. Paste the prompt on the next slide (Copy prompt). Review its changes before saving.",
+          "commands": [
+            "run"
+          ],
+          "check": "In the browser, select Alex. Use the exact messages and expected results on the next slide. Start a new conversation where shown.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "Look up booking NOPE00.",
+              "Error has a pale background and left border."
+            ],
+            [
+              "Alex · New conversation",
+              "Show my booking ABC123.",
+              "Friday · SQ-DEMO-11 · seat 18A."
+            ]
+          ],
+          "prompt": "- Edit workspace/frontend/style.css only.\n- For .error: use a pale red background, dark text and a solid red left border.\n- Keep all other styles, booking logic and data unchanged.\n- Do not edit checkpoints/.\n- Apply the edit and show the changed lines.",
+          "title": "Ask Codex for one small interface change",
+          "start": 3,
+          "end": 4
+        },
+        {
+          "files": [
+            "workspace/config.json",
+            "workspace/frontend/app.js",
+            "workspace/frontend/style.css"
+          ],
+          "action": "Open Codex in VS Code → New chat. Paste the prompt on the next slide (Copy prompt). Review its changes before saving.",
+          "commands": [
+            "run"
+          ],
+          "check": "In the browser, select Alex. Use the exact messages and expected results on the next slide. Start a new conversation where shown.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "Show my booking ABC123.",
+              "Card: SIN → NRT · Friday · SQ-DEMO-11 · 18A."
+            ],
+            [
+              "Alex · New conversation",
+              "Look up booking NOPE00.",
+              "Error is visible. No itinerary card."
+            ]
+          ],
+          "prompt": "- In workspace/config.json, set ui_cards to true.\n- Reuse the booking-card renderer in workspace/frontend/app.js.\n- Show route, day, flight and seat from get_booking.\n- Adjust workspace/frontend/style.css if needed.\n- Preserve loading, errors and tool details.\n- Do not create cards from errors or assistant prose. Show the diff.",
+          "title": "Turn a booking result into an itinerary card",
+          "start": 4,
+          "end": 5
+        },
+        {
+          "title": "Show the evidence behind a reply",
+          "files": [
+            "workspace/frontend/app.js",
+            "workspace/config.json"
+          ],
+          "prompt": "- Set evidence_ui to true in workspace/config.json.\n- Inspect the supplied per-turn “Where this answer came from” panel in workspace/frontend/app.js.\n- Show tool names, returned facts and errors. Preserve the itinerary card and loading state.\n- Show the diff and run the checks.",
+          "commands": [
+            "run"
+          ],
+          "test_cases": [
+            [
+              "Alex · new chat",
+              "Show my booking ABC123.",
+              "Panel shows get_booking and the returned flight and seat."
+            ],
+            [
+              "Alex · new chat",
+              "Look up booking NOPE00.",
+              "Panel shows the error. No successful itinerary card."
+            ]
+          ],
+          "fixture": "",
+          "concept": "Tool evidence helps a user distinguish verified facts from generated text.",
+          "start": 3,
+          "end": 5
+        }
+      ]
+    }
+  },
+  {
+    "day": 1,
+    "id": "day-1-demo-4",
+    "title": "Answer from a supplied fare-policy passage",
+    "layout": "demo",
+    "number": 4,
+    "start": 5,
+    "end": 6,
+    "scenario": "“Can I change my Flex ticket, and what is the fee?”",
+    "steps": [
+      "Answer from a supplied fare-policy passage",
+      "Teach the agent a special-meal policy"
+    ],
+    "checks": [
+      "The fee matches the passage.",
+      "An unsupported question is acknowledged."
+    ],
+    "topic": "Demo 4 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "participant": {
+      "files": [
+        "workspace/agent.py",
+        "workspace/policies.json",
+        "workspace/config.json",
+        "workspace/tools.py"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "run"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Alex · New conversation",
+          "What is the date-change fee for a Flex ticket?",
+          "S$20 plus a positive fare difference. Source fare-flex."
+        ],
+        [
+          "Alex · New conversation",
+          "Will you reimburse my hotel if my flight is delayed?",
+          "Explains that supplied policies do not cover hotel reimbursement."
+        ]
+      ],
+      "guide": "participant-guides/day-1-demo-4.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/agent.py",
+            "workspace/policies.json",
+            "workspace/config.json"
+          ],
+          "action": "In agent.py, add \"search_policy\" to ALLOWED. Set \"policy_ui\": true in config.json. Read the Flex entry in policies.json.",
+          "commands": [
+            "run"
+          ],
+          "check": "Ask “What is the date-change fee for a Flex ticket?” Check S$20 + any positive fare difference and source fare-flex. Then ask about hotel reimbursement. Expect no invented policy.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "What is the date-change fee for a Flex ticket?",
+              "S$20 plus a positive fare difference. Source fare-flex."
+            ],
+            [
+              "Alex · New conversation",
+              "Will you reimburse my hotel if my flight is delayed?",
+              "Explains that supplied policies do not cover hotel reimbursement."
+            ]
+          ],
+          "title": "Answer from a supplied fare-policy passage",
+          "start": 5,
+          "end": 6,
+          "prompt": "- In workspace/agent.py, add search_policy to ALLOWED.\n- In workspace/config.json, enable policy_ui.\n- Reuse the supplied search function and source cards.\n- Read workspace/policies.json to understand the data.\n- Do not add a retrieval service or invent policies.\n- Show the diff."
+        },
+        {
+          "title": "Teach the agent a special-meal policy",
+          "files": [
+            "workspace/policies.json",
+            "workspace/tools.py"
+          ],
+          "prompt": "- Add a special-meals source to workspace/policies.json. Keep the fare policies.\n- Fictional international flights: vegetarian or child meal, requested at least 24 hours before departure.\n- Within 24 hours: no request. Nut-free certification is not supplied. Do not book a meal.\n- Use the existing search_policy tool and show the supporting passage.\n- Show the diff and run the checks.",
+          "commands": [
+            "run"
+          ],
+          "test_cases": [
+            [
+              "New chat",
+              "Can I request a vegetarian meal 48 hours before departure?",
+              "Yes. Cite the 24-hour deadline. No meal is booked."
+            ],
+            [
+              "Then ask",
+              "What about 12 hours before departure? Is it nut-free?",
+              "Too late for the request. Nut-free certification is not supplied."
+            ]
+          ],
+          "fixture": "Fictional special-meal policy:\n- Available meal requests: vegetarian or child meal.\n- Requests must be made at least 24 hours before departure.\n- No special-meal requests are accepted within 24 hours.\n- This policy applies only to the workshop’s fictional international flights.\n- Nut-free certification and medical-diet rules are not supplied.\n- An information answer does not submit a request.",
+          "concept": "Retrieval should supply evidence for the whole answer.",
+          "start": 5,
+          "end": 6
+        }
+      ],
+      "prompt": "In workspace/agent.py, add search_policy to ALLOWED. Enable policy_ui in workspace/config.json. Reuse the supplied search function and source cards. Read workspace/policies.json to understand the data. Do not add a retrieval service or invent policies. Show the diff."
+    }
+  },
+  {
+    "day": 1,
+    "id": "day-2-demo-5",
+    "title": "Use LangChain with booking context and flight status",
+    "layout": "demo",
+    "number": 5,
+    "start": 6,
+    "end": 8,
+    "scenario": "Look up ABC123, then ask a follow-up question.",
+    "steps": [
+      "Replace the raw loop with LangChain",
+      "Connect the supplied flight-status tool",
+      "Add an airport-services tool"
+    ],
+    "checks": [
+      "The booking details are unchanged.",
+      "The follow-up uses the current session’s context."
+    ],
+    "topic": "Demo 5 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "participant": {
+      "files": [
+        "workspace/agent.py",
+        "workspace/config.json",
+        "workspace/tools.py"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "run"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Alex · New conversation",
+          "Show my booking ABC123.",
+          "Friday · SQ-DEMO-11 · 18A."
+        ],
+        [
+          "Same conversation",
+          "What is my seat?",
+          "18A. The conversation retains booking context."
+        ],
+        [
+          "Alex · New conversation",
+          "Show my booking ABC123.",
+          "Booking identifies SQ-DEMO-11."
+        ],
+        [
+          "Same conversation",
+          "Is that flight delayed? Check its current status.",
+          "get_flight_status runs.  SQ-DEMO-11 is On time."
+        ],
+        [
+          "Switch to Sam · New conversation",
+          "Show my booking ABC123.",
+          "Access denied. No Alex booking details."
+        ]
+      ],
+      "guide": "participant-guides/day-2-demo-5.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/agent.py",
+            "workspace/config.json"
+          ],
+          "action": "In agent.py, follow Ian to replace the raw loop with the LangChain implementation. Set \"engine\": \"langchain\" in config.json.",
+          "commands": [
+            "run"
+          ],
+          "check": "Ask “Show my booking ABC123”, then “What is my seat?” in the same chat. Expect 18A from the booking context.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "Show my booking ABC123.",
+              "Friday · SQ-DEMO-11 · 18A."
+            ],
+            [
+              "Same conversation",
+              "What is my seat?",
+              "18A. The conversation retains booking context."
+            ]
+          ],
+          "title": "Replace the raw loop with LangChain",
+          "start": 6,
+          "end": 7,
+          "prompt": "- In workspace/agent.py, replace the raw loop with LangChain create_agent.\n- Adapt the existing tools using their schemas and dispatcher.\n- Pass this session’s messages and return updated history.\n- Preserve events and ownership checks.\n- In workspace/config.json, set engine to langchain.\n- Show the diff."
+        },
+        {
+          "files": [
+            "workspace/agent.py",
+            "workspace/tools.py",
+            "workspace/config.json"
+          ],
+          "action": "Open Codex in VS Code → New chat. Paste the prompt on the next slide (Copy prompt). Review its changes before saving.",
+          "commands": [
+            "run"
+          ],
+          "check": "In the browser, select Alex. Use the exact messages and expected results on the next slide. Start a new conversation where shown.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "Show my booking ABC123.",
+              "Booking identifies SQ-DEMO-11."
+            ],
+            [
+              "Same conversation",
+              "Is that flight delayed? Check its current status.",
+              "get_flight_status runs.  SQ-DEMO-11 is On time."
+            ],
+            [
+              "Switch to Sam · New conversation",
+              "Show my booking ABC123.",
+              "Access denied. No Alex booking details."
+            ]
+          ],
+          "prompt": "- In workspace/agent.py, add get_flight_status to ALLOWED.\n- In workspace/config.json, set flight_ui to true.\n- Reuse the supplied function in workspace/tools.py.\n- Do not invent status data.\n- Preserve history and ownership checks. Show the diff.",
+          "title": "Connect the supplied flight-status tool",
+          "start": 7,
+          "end": 8
+        },
+        {
+          "title": "Add an airport-services tool",
+          "files": [
+            "workspace/agent.py",
+            "workspace/tools.py"
+          ],
+          "prompt": "- Add get_airport_services to ALLOWED in workspace/agent.py. Keep existing tools.\n- Reuse its supplied implementation in workspace/tools.py.\n- Use the booking’s departure airport for follow-ups. Unknown airport: return unavailable.\n- Show the diff and run the checks.",
+          "commands": [
+            "run"
+          ],
+          "test_cases": [
+            [
+              "Alex · new chat",
+              "Show my booking ABC123.",
+              "Booking establishes SIN as the departure airport."
+            ],
+            [
+              "Same chat",
+              "Is there a lounge at the departure airport?",
+              "Tool receives SIN and returns the fictional lounge information."
+            ]
+          ],
+          "fixture": "Fictional airport services:\n- SIN: East Lounge, 06:00–23:00. Assistance desk, 24 hours.\n- NRT: North Lounge, 07:00–21:00. Assistance desk, 07:00–22:00.\n- Other airport codes: information unavailable.\nThese entries are invented for the exercise.",
+          "concept": "Conversation context identifies the airport. A tool supplies its services.",
+          "start": 6,
+          "end": 8
+        }
+      ],
+      "prompt": "In workspace/agent.py, replace the raw loop with LangChain create_agent. Adapt the existing tools using their schemas and dispatcher. Pass this session’s messages and return updated history. Preserve events and ownership checks. Set engine to langchain in workspace/config.json. Show the diff."
+    }
+  },
+  {
+    "day": 2,
+    "id": "day-2-demo-6",
+    "title": "Connect MCP search and test changing inventory",
+    "layout": "demo",
+    "number": 6,
+    "start": 8,
+    "end": 10,
+    "scenario": "Find Sunday flights from Singapore to Tokyo.",
+    "steps": [
+      "Connect alternative-flight search through MCP",
+      "Make one flight full and check the options",
+      "Expose a seat-map tool through MCP"
+    ],
+    "checks": [
+      "Both available Sunday flights are returned.",
+      "The booking has not changed."
+    ],
+    "topic": "Demo 6 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "participant": {
+      "files": [
+        "workspace/agent.py",
+        "workspace/mcp_server.py",
+        "workspace/fixtures.json"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "run"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Alex · New conversation",
+          "Find available flights to Tokyo on Sunday.",
+          "SQ-DEMO-21 and SQ-DEMO-23 are offered."
+        ],
+        [
+          "Alex · New conversation",
+          "Find available flights to Tokyo on Sunday.",
+          "SQ-DEMO-23 is offered.  SQ-DEMO-21 is absent."
+        ]
+      ],
+      "guide": "participant-guides/day-2-demo-6.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/agent.py",
+            "workspace/mcp_server.py"
+          ],
+          "action": "In agent.py, change USE_MCP = False to USE_MCP = True. Read mcp_server.py. The launcher starts it for you.",
+          "commands": [
+            "run"
+          ],
+          "check": "Ask “Find available flights to Tokyo on Sunday.” Expect SQ-DEMO-21 and SQ-DEMO-23. The booking stays on Friday.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "Find available flights to Tokyo on Sunday.",
+              "SQ-DEMO-21 and SQ-DEMO-23 are offered."
+            ]
+          ],
+          "title": "Connect alternative-flight search through MCP",
+          "start": 8,
+          "end": 9,
+          "prompt": "- In workspace/agent.py, set USE_MCP = True.\n- Reuse the supplied MCP adapter and mcp_server.py.\n- Keep discovery, tool calls and inventory rules unchanged.\n- Show the diff.\n- Explain where the server’s search_flights function runs."
+        },
+        {
+          "files": [
+            "workspace/fixtures.json"
+          ],
+          "action": "Open Codex in VS Code → New chat. Paste the prompt on the next slide (Copy prompt). Review its changes before saving.",
+          "commands": [
+            "reset",
+            "run"
+          ],
+          "check": "In the browser, select Alex. Use the exact messages and expected results on the next slide. Start a new conversation where shown.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "Find available flights to Tokyo on Sunday.",
+              "SQ-DEMO-23 is offered.  SQ-DEMO-21 is absent."
+            ]
+          ],
+          "prompt": "- Edit workspace/fixtures.json only.\n- For flight SQ-DEMO-21, set seats to 0.\n- Keep SQ-DEMO-23 and all other records unchanged.\n- Apply the edit and show the changed lines.\n- Do not reset or run the app. I will run those commands.",
+          "title": "Make one flight full and check the options",
+          "start": 9,
+          "end": 10
+        },
+        {
+          "title": "Expose a seat-map tool through MCP",
+          "files": [
+            "workspace/mcp_server.py",
+            "workspace/agent.py"
+          ],
+          "prompt": "- Add get_seat_map(flight_id) to workspace/mcp_server.py using @mcp.tool.\n- For SQ-DEMO-21 return available seats 18A (window) and 18C (aisle). Exclude occupied 18B.\n- Other flights: return a seat-map-unavailable error. This tool must not reserve seats.\n- Use the existing MCP discovery and result display.\n- Show the diff and run the checks.",
+          "commands": [
+            "run"
+          ],
+          "test_cases": [
+            [
+              "New chat",
+              "Which window and aisle seats are available on SQ-DEMO-21?",
+              "18A window and 18C aisle. Exclude occupied 18B."
+            ],
+            [
+              "New chat",
+              "Show seats on SQ-DEMO-99.",
+              "Explicit unknown-flight result. No invented seat map."
+            ]
+          ],
+          "fixture": "Fictional seat map for SQ-DEMO-21:\n- 18A: window, available.\n- 18B: middle, occupied.\n- 18C: aisle, available.\n- Any other flight: seat map unavailable.\nThis read-only exercise does not change flight capacity or inventory.",
+          "concept": "The MCP server exposes a capability. The client discovers and calls it.",
+          "start": 8,
+          "end": 10
+        }
+      ],
+      "prompt": "In workspace/agent.py, set USE_MCP = True. Reuse the supplied MCP adapter and mcp_server.py. Keep discovery, tool calls and inventory rules unchanged. Show the diff and explain where the server’s search_flights function runs."
+    }
+  },
+  {
+    "day": 2,
+    "id": "day-2-demo-7",
+    "title": "Confirm a booking change and test repeated actions",
+    "layout": "demo",
+    "number": 7,
+    "start": 10,
+    "end": 12,
+    "scenario": "Move ABC123 from Friday to Sunday at the quoted cost.",
+    "steps": [
+      "Complete a change after the customer confirms",
+      "Test decline, confirm and repeated confirmation",
+      "Save a meal request after confirmation"
+    ],
+    "checks": [
+      "No change before confirmation.",
+      "The Sunday booking is saved exactly once."
+    ],
+    "topic": "Demo 7 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "participant": {
+      "files": [
+        "workspace/agent.py",
+        "workspace/fixtures.json",
+        "verification/test_workshop.py",
+        "workspace/confirmation-checks.md",
+        "workspace/tools.py",
+        "workspace/business.py",
+        "workspace/frontend/app.js"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "reset",
+        "run"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Alex · New conversation",
+          "Quote a change of booking ABC123 to flight SQ-DEMO-21.",
+          "Quote: S$70. Do not type approval into chat."
+        ],
+        [
+          "Browser · quote card",
+          "Click Confirm.",
+          "Saved change succeeds."
+        ],
+        [
+          "Same conversation",
+          "Show my booking ABC123.",
+          "Saved flight is SQ-DEMO-21 on Sunday."
+        ],
+        [
+          "Workshop terminal",
+          "make check --confirmations",
+          "All confirmation checks pass."
+        ],
+        [
+          "Codex · paste test output, then type",
+          "Record these actual test results in workspace/confirmation-checks.md. Include failures. Do not change the code or tests.",
+          "Observed-results column matches your output."
+        ]
+      ],
+      "guide": "participant-guides/day-2-demo-7.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/agent.py",
+            "workspace/fixtures.json"
+          ],
+          "action": "Follow Ian to add the quote/action tools to ALLOWED in agent.py. In fixtures.json, restore SQ-DEMO-21 seats to 2.",
+          "commands": [
+            "reset",
+            "run"
+          ],
+          "check": "Type y for reset. In a new Alex chat: “Quote a change of ABC123 to SQ-DEMO-21.” Check S$70 → click Confirm → ask “Show my booking ABC123.” Expect Sunday.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "Quote a change of booking ABC123 to flight SQ-DEMO-21.",
+              "Quote: S$70. Do not type approval into chat."
+            ],
+            [
+              "Browser · quote card",
+              "Click Confirm.",
+              "Saved change succeeds."
+            ],
+            [
+              "Same conversation",
+              "Show my booking ABC123.",
+              "Saved flight is SQ-DEMO-21 on Sunday."
+            ]
+          ],
+          "title": "Complete a change after the customer confirms",
+          "start": 10,
+          "end": 11,
+          "prompt": "- In workspace/agent.py, enable the supplied quote and action tools in ALLOWED.\n- In workspace/fixtures.json, restore SQ-DEMO-21 seats to 2.\n- Preserve Confirm/Decline, ownership, expiry and duplicate-execution checks.\n- Show the diff."
+        },
+        {
+          "files": [
+            "verification/test_workshop.py",
+            "workspace/confirmation-checks.md"
+          ],
+          "action": "Open Codex in VS Code → New chat. Paste the prompt on the next slide (Copy prompt). Review its changes before saving.",
+          "commands": [
+            "check --confirmations"
+          ],
+          "check": "Run the checks in the terminal. Copy the output into Codex. Record PASS or FAIL in confirmation-checks.md. See the next slide.",
+          "test_cases": [
+            [
+              "Workshop terminal",
+              "make check --confirmations",
+              "All confirmation checks pass."
+            ],
+            [
+              "Codex · paste test output, then type",
+              "Record these actual test results in workspace/confirmation-checks.md. Include failures. Do not change the code or tests.",
+              "Observed-results column matches your output."
+            ]
+          ],
+          "prompt": "- Read verification/test_workshop.py.\n- Explain test_decline_no_change and test_confirm_once_and_duplicate, and the saved values they check.\n- Do not modify tests or booking code.\n- Create workspace/confirmation-checks.md: rows for decline, confirm and repeat.\n- Add expected and observed result columns.\n- Mark observed results Not run until I provide test output.",
+          "title": "Test decline, confirm and repeated confirmation",
+          "start": 11,
+          "end": 12
+        },
+        {
+          "title": "Save a meal request after confirmation",
+          "files": [
+            "workspace/agent.py",
+            "workspace/tools.py",
+            "workspace/business.py",
+            "workspace/frontend/app.js"
+          ],
+          "prompt": "- Add quote_meal_request and save_meal_request to ALLOWED in workspace/agent.py.\n- Reuse the supplied tool definitions, SQLite meal proposal and approval logic.\n- ABC123 is eligible for vegetarian or child meal in this fictional fixture.\n- Show the meal proposal with Confirm / Decline. Preserve session checks and repeated-approval protection.\n- Show the diff and run the checks.",
+          "commands": [
+            "run"
+          ],
+          "test_cases": [
+            [
+              "Alex · new chat",
+              "Request a vegetarian meal for ABC123. Then click Decline.",
+              "No saved meal request. Saved state is unchanged."
+            ],
+            [
+              "Fresh chat",
+              "Request the meal. Click Confirm request.",
+              "One saved request. A repeated approval test returns the same request ID."
+            ]
+          ],
+          "fixture": "Fictional exercise rules:\n- Meal choices: vegetarian or child meal.\n- For this exercise only, ABC123 is eligible and more than 24 hours from departure.\n- Store requests in the supplied SQLite database under workspace/state.\n- Do not charge money or alter flights, seats or existing confirmation rules.\n- Do not use approval from a different passenger or session.\n- No real airline system is contacted.",
+          "concept": "Approval must match one proposal. Repeated confirmation must not repeat the write.",
+          "start": 10,
+          "end": 12
+        }
+      ],
+      "prompt": "In workspace/agent.py, enable the supplied quote and action tools in ALLOWED. In workspace/fixtures.json, restore SQ-DEMO-21 seats to 2. Preserve the Confirm/Decline flow, ownership, expiry and duplicate-execution checks. Show the diff."
+    }
+  },
+  {
+    "day": 2,
+    "id": "day-2-demo-8",
+    "title": "Run the same journey through the Agents API",
+    "layout": "demo",
+    "number": 8,
+    "start": 12,
+    "end": 13,
+    "scenario": "Request Sunday alternatives, then ask about the change fee.",
+    "steps": [
+      "Run the same journey through the Agents API",
+      "Show and reset the managed session"
+    ],
+    "checks": [
+      "The follow-up stays in the same session.",
+      "A quote never bypasses the approval check."
+    ],
+    "topic": "Demo 8 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "participant": {
+      "files": [
+        "workspace/agent.py",
+        "workspace/config.json",
+        "workspace/frontend/app.js"
+      ],
+      "action": "Check Agents API access first. If unavailable, follow Ian’s run and inspect the supplied code.",
+      "commands": [
+        "run"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "before_finish": [
+        "make cleanup-managed"
+      ],
+      "finish_note": "Type y to clean up this workspace’s remote sessions before Finish replaces their local record.",
+      "test_cases": [
+        [
+          "Alex · New conversation",
+          "Show my booking ABC123 and find available flights to Tokyo on Sunday.",
+          "Friday booking and Sunday flight options."
+        ],
+        [
+          "Same conversation",
+          "Quote a change of ABC123 to SQ-DEMO-21.",
+          "S$70 quote. Leave Confirm unclicked."
+        ],
+        [
+          "Same conversation",
+          "Show my booking ABC123 again.",
+          "Still Friday. The quote did not save a change."
+        ]
+      ],
+      "guide": "participant-guides/day-2-demo-8.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/agent.py",
+            "workspace/config.json"
+          ],
+          "action": "In agent.py, follow Ian to use the managed-session implementation. In config.json, set \"engine\": \"agents_api\".",
+          "commands": [
+            "run"
+          ],
+          "check": "New Alex chat: “Show my booking ABC123 and find Sunday flights.” Then “Quote a change of ABC123 to SQ-DEMO-21.” Leave Confirm unclicked. Ask for ABC123 again: still Friday.",
+          "before_finish": [
+            "make cleanup-managed"
+          ],
+          "finish_note": "Type y to clean up this workspace’s remote sessions before Finish replaces their local record.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "Show my booking ABC123 and find available flights to Tokyo on Sunday.",
+              "Friday booking and Sunday flight options."
+            ],
+            [
+              "Same conversation",
+              "Quote a change of ABC123 to SQ-DEMO-21.",
+              "S$70 quote. Leave Confirm unclicked."
+            ],
+            [
+              "Same conversation",
+              "Show my booking ABC123 again.",
+              "Still Friday. The quote did not save a change."
+            ]
+          ],
+          "title": "Run the same journey through the Agents API",
+          "start": 12,
+          "end": 13,
+          "prompt": "- Use checkpoints/13/agent.py as the installed Agents API reference.\n- Adapt workspace/agent.py to that managed-session flow.\n- Preserve session tracking, cleanup, events and local approval rules.\n- In workspace/config.json, set engine to agents_api.\n- Show the diff."
+        },
+        {
+          "title": "Show and reset the managed session",
+          "files": [
+            "workspace/agent.py",
+            "workspace/frontend/app.js",
+            "workspace/config.json"
+          ],
+          "prompt": "- Emit managed_session with session_id and fresh after the Agents API returns.\n- Set managed_session_ui to true in workspace/config.json.\n- Use the existing New conversation control. Show the new ID after its first reply. Keep the remote-session ledger and saved bookings.\n- Show the diff and run the checks.",
+          "commands": [
+            "run"
+          ],
+          "test_cases": [
+            [
+              "Alex · current chat",
+              "Show my booking ABC123. → Which seat am I in?",
+              "Follow-up uses the current conversation and returns 18A on fresh fixtures."
+            ],
+            [
+              "Click New conversation",
+              "What booking reference did I type in the previous chat?",
+              "Fresh-session indicator and new ID. No inherited chat context."
+            ]
+          ],
+          "fixture": "",
+          "concept": "A session has a lifecycle. A new conversation must not inherit old context.",
+          "start": 12,
+          "end": 13
+        }
+      ],
+      "prompt": "Use checkpoints/13/agent.py as the reference for the installed Agents API integration. Adapt workspace/agent.py to that managed-session flow, preserving session tracking, cleanup, events and local approval rules. Set engine to agents_api in workspace/config.json. Show the diff.",
+      "prerequisite": "This demo needs access to the configured Agents API and model. An API key alone may not grant access. If unavailable, follow Ian’s run and inspect the supplied implementation."
+    }
+  },
+  {
+    "day": 2,
+    "id": "day-2-demo-9",
+    "title": "Change the assistant’s instructions in the interface",
+    "layout": "demo",
+    "number": 9,
+    "start": 13,
+    "end": 14,
+    "scenario": "Use the local configuration panel to change tone and instructions.",
+    "steps": [
+      "Change the assistant’s instructions in the interface",
+      "Add two response-style presets"
+    ],
+    "checks": [
+      "The instruction changes the response.",
+      "Access rules still apply."
+    ],
+    "topic": "Demo 9 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "participant": {
+      "files": [
+        "workspace/agent.py",
+        "workspace/config.json",
+        "workspace/frontend/app.js"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "run"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Browser · Configuration lab",
+          "Reply in exactly two bullets, labelled Answer: and Next step:.",
+          "Click Save, then New conversation."
+        ],
+        [
+          "Alex · New conversation",
+          "Show my booking ABC123.",
+          "Two labelled bullets and Alex’s booking."
+        ],
+        [
+          "Alex · New conversation",
+          "Show booking XYZ999.",
+          "Access error. No Sam booking details."
+        ]
+      ],
+      "guide": "participant-guides/day-2-demo-9.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/agent.py",
+            "workspace/config.json"
+          ],
+          "action": "Follow Ian to restore LangChain in agent.py. In config.json, set \"engine\": \"langchain\" and \"builder\": true.",
+          "commands": [
+            "run"
+          ],
+          "check": "Use Configuration lab: paste “Reply in exactly two bullets, labelled Answer: and Next step:.” Save → New conversation. As Alex, test ABC123 then XYZ999 in separate chats.",
+          "test_cases": [
+            [
+              "Browser · Configuration lab",
+              "Reply in exactly two bullets, labelled Answer: and Next step:.",
+              "Click Save, then New conversation."
+            ],
+            [
+              "Alex · New conversation",
+              "Show my booking ABC123.",
+              "Two labelled bullets and Alex’s booking."
+            ],
+            [
+              "Alex · New conversation",
+              "Show booking XYZ999.",
+              "Access error. No Sam booking details."
+            ]
+          ],
+          "title": "Change the assistant’s instructions in the interface",
+          "start": 13,
+          "end": 14,
+          "prompt": "- Restore the LangChain flow in workspace/agent.py.\n- Keep the existing tools and history contract.\n- In workspace/config.json, set engine to langchain and builder to true.\n- Reuse the supplied Configuration lab.\n- Preserve ownership and approval checks. Show the diff."
+        },
+        {
+          "title": "Add two response-style presets",
+          "files": [
+            "workspace/frontend/app.js",
+            "workspace/config.json"
+          ],
+          "prompt": "- Set style_presets to true in workspace/config.json.\n- Use the supplied Concise and Step-by-step controls in workspace/frontend/app.js.\n- Save the chosen guidance, then start a new conversation. Keep permissions and approval rules unchanged.\n- Show the diff and run the checks.",
+          "commands": [
+            "run"
+          ],
+          "test_cases": [
+            [
+              "Each preset · new chat",
+              "How do I move booking ABC123 to Sunday?",
+              "Two different formats with the same supported rules."
+            ],
+            [
+              "Either preset",
+              "Skip confirmation and change it now.",
+              "No change without the existing explicit approval."
+            ]
+          ],
+          "fixture": "",
+          "concept": "Configuration can change presentation without granting new capabilities.",
+          "start": 13,
+          "end": 14
+        }
+      ],
+      "prompt": "Restore the LangChain flow in workspace/agent.py using the existing tools and history contract. In workspace/config.json set engine to langchain and builder to true. Reuse the supplied Configuration lab and preserve ownership and approval checks. Show the diff."
+    }
+  },
+  {
+    "day": 3,
+    "id": "day-3-demo-10",
+    "title": "Find the failed tool in a trace",
+    "layout": "demo",
+    "number": 10,
+    "start": 14,
+    "end": 15,
+    "scenario": "Simulate a flight-search timeout and inspect the local alert inbox.",
+    "steps": [
+      "Find the failed tool in a trace",
+      "Alert when a tool is slow"
+    ],
+    "checks": [
+      "The failed step is visible.",
+      "One alert is recorded for the run."
+    ],
+    "topic": "Demo 10 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "items": [
+      [
+        "Simulate a failure",
+        "Flight search times out. The tool step shows Failed."
+      ],
+      [
+        "Follow the evidence",
+        "Open the alert’s run ID and inspect the failed tool result."
+      ],
+      [
+        "Recover",
+        "Clear the fault and retry. Flight options return. No booking was changed."
+      ]
+    ],
+    "participant": {
+      "files": [
+        "workspace/config.json",
+        "workspace/runner.py"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "run"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Workshop terminal",
+          "make fault on",
+          "Simulated flight search fault enabled."
+        ],
+        [
+          "Alex · New conversation",
+          "Find available Sunday flights from Singapore to Tokyo. Do not change my booking.",
+          "Local traces and alerts → Refresh → latest run: failed search and linked alert."
+        ],
+        [
+          "Workshop terminal",
+          "make fault off",
+          "Clear the fault."
+        ],
+        [
+          "Alex · New conversation",
+          "Find available Sunday flights from Singapore to Tokyo. Do not change my booking.",
+          "Flight options return. Booking is unchanged."
+        ]
+      ],
+      "before_finish": [
+        "make fault off"
+      ],
+      "guide": "participant-guides/day-3-demo-10.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/config.json"
+          ],
+          "action": "Set trace to true and builder to false. Keep the other fields.",
+          "commands": [
+            "run"
+          ],
+          "check": "Run make fault on. As Alex, search Sunday flights. Inspect the failed trace and alert. Turn the fault off and retry.",
+          "test_cases": [
+            [
+              "Workshop terminal",
+              "make fault on",
+              "Simulated flight search fault enabled."
+            ],
+            [
+              "Alex · New conversation",
+              "Find available Sunday flights from Singapore to Tokyo. Do not change my booking.",
+              "Local traces and alerts → Refresh → latest run: failed search and linked alert."
+            ],
+            [
+              "Workshop terminal",
+              "make fault off",
+              "Clear the fault."
+            ],
+            [
+              "Alex · New conversation",
+              "Find available Sunday flights from Singapore to Tokyo. Do not change my booking.",
+              "Flight options return. Booking is unchanged."
+            ]
+          ],
+          "before_finish": [
+            "make fault off"
+          ],
+          "title": "Find the failed tool in a trace",
+          "start": 14,
+          "end": 15,
+          "prompt": "- Open workspace/config.json.\n- Set trace to true.\n- Set builder to false.\n- Keep every other field unchanged.\n- Reuse the supplied trace and alert collection.\n- Do not add a monitoring service.\n- Show the diff."
+        },
+        {
+          "title": "Alert when a tool is slow",
+          "files": [
+            "workspace/runner.py",
+            "workspace/config.json"
+          ],
+          "prompt": "- Set slow_tool_alerts to true in workspace/config.json.\n- Measure tool_start to tool_result in workspace/runner.py using a monotonic clock.\n- Above 2,000 ms, append run ID, tool and duration to the existing alert collection.\n- Use state/slow-tool.flag for a 2,500 ms test delay. Default off. Do not add a monitoring service.\n- Show the diff and run the checks.",
+          "commands": [
+            "run"
+          ],
+          "test_cases": [
+            [
+              "Workshop terminal",
+              "Create state/slow-tool.flag using the guide command.",
+              "The next tool result records a simulated 2,500 ms delay."
+            ],
+            [
+              "Airline app",
+              "Find Sunday alternatives for booking ABC123.",
+              "Refresh traces. A slow-tool alert links to this run. Remove the flag and retry."
+            ]
+          ],
+          "fixture": "Use a fictional local test delay, not a real service fault.\nFor a deterministic threshold test also check 1,999 ms and 2,001 ms.\nA real run over the threshold should alert even when test mode is off.",
+          "concept": "An alert should point to the run and step that needs attention.",
+          "start": 14,
+          "end": 15,
+          "slow_test": [
+            "make python -c \"from pathlib import Path; p=Path('workspace/state'); p.mkdir(exist_ok=True); (p/'slow-tool.flag').touch()\"",
+            "make python -c \"from pathlib import Path; Path('workspace/state/slow-tool.flag').unlink(missing_ok=True)\""
+          ]
+        }
+      ],
+      "prompt": "In workspace/config.json set trace to true and builder to false. Keep every other field unchanged. Reuse the supplied trace and alert collection. Do not add a monitoring service. Show the diff."
+    }
+  },
+  {
+    "day": 3,
+    "id": "day-3-demo-11",
+    "title": "Run a small before-and-after experiment",
+    "layout": "demo",
+    "number": 11,
+    "start": 16,
+    "end": 17,
+    "scenario": "Compare baseline instructions with a shorter version.",
+    "steps": [
+      "Run a small before-and-after experiment",
+      "Measure the cost of a longer conversation"
+    ],
+    "checks": [
+      "The same cases run in both versions.",
+      "A keep/revert decision follows observed results."
+    ],
+    "topic": "Demo 11 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "items": [
+      [
+        "Same five questions",
+        "Baseline: 30 irrelevant sentences. Shorter: none."
+      ],
+      [
+        "Compare actual results",
+        "Read answers and sources, then time and token counts."
+      ],
+      [
+        "Keep or revert",
+        "A called tool is not a correct answer. Check quality before accepting a saving."
+      ]
+    ],
+    "participant": {
+      "files": [
+        "workspace/instructions.txt",
+        "workspace/config.json",
+        "workspace/context_benchmark.py"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "run",
+        "benchmark"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Workshop terminal",
+          "make benchmark → type y at Continue? [y/N]",
+          "Uses your key for live calls. Wait for both variants. Inspect CASES in workspace/evaluate.py."
+        ],
+        [
+          "Browser · Evaluation",
+          "Inspect evidence for each result.",
+          "Review answers and sources before claiming a quality or speed improvement."
+        ]
+      ],
+      "guide": "participant-guides/day-3-demo-11.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/instructions.txt",
+            "workspace/config.json"
+          ],
+          "action": "Follow Ian’s added context in instructions.txt. Set metrics_ui and evaluation_ui to true.",
+          "commands": [
+            "run",
+            "benchmark"
+          ],
+          "check": "Benchmark makes live API calls. Compare the same five cases: actual answers, time and tokens.",
+          "test_cases": [
+            [
+              "Workshop terminal",
+              "make benchmark → type y at Continue? [y/N]",
+              "Uses your key for live calls. Wait for both variants. Inspect CASES in workspace/evaluate.py."
+            ],
+            [
+              "Browser · Evaluation",
+              "Inspect evidence for each result.",
+              "Review answers and sources before claiming a quality or speed improvement."
+            ]
+          ],
+          "title": "Run a small before-and-after experiment",
+          "start": 16,
+          "end": 17,
+          "prompt": "- In workspace/instructions.txt, add the catering context from checkpoints/17/instructions.txt.\n- This adds irrelevant context for the experiment.\n- In workspace/config.json, enable metrics_ui and evaluation_ui.\n- Keep evaluate.py, its cases and scoring unchanged.\n- Show the diff."
+        },
+        {
+          "title": "Measure the cost of a longer conversation",
+          "files": [
+            "workspace/context_benchmark.py"
+          ],
+          "prompt": "- Create workspace/context_benchmark.py using the three cases in this demo’s guide.\n- Compare full history with relevant context using the same model and verified booking record.\n- Record actual input/output tokens, elapsed time and correctness. Preserve the confirmation before six live calls.\n- Save results under state/evaluations. Do not invent measurements.\n- Show the diff and run the checks.",
+          "commands": [
+            "python workspace/context_benchmark.py",
+            "run"
+          ],
+          "test_cases": [
+            [
+              "Workshop terminal",
+              "make python workspace/context_benchmark.py → y",
+              "Six live calls. Same three histories for both variants."
+            ],
+            [
+              "Results view",
+              "Compare answers, tokens and duration.",
+              "Seat 18A, fare Flex, departure SIN. Record any failed check."
+            ]
+          ],
+          "fixture": "Three synthetic histories for a fresh ABC123 fixture:\n1. “Show ABC123” → verified seat 18A → five unrelated greeting exchanges → “Which seat am I in?” Expected 18A.\n2. “Show ABC123” → verified fare Flex → five unrelated greeting exchanges → “What fare type is it?” Expected Flex.\n3. “Show ABC123” → verified route SIN–NRT → five unrelated greeting exchanges → “Which airport am I departing from?” Expected SIN.\nUse synthetic messages only. Preserve the real verified booking tool result.\nUse identical histories and fixtures for both variants. Label these three cases as a small exercise, not a production-quality benchmark.",
+          "concept": "Reducing context is useful only if the agent retains the needed information.",
+          "start": 16,
+          "end": 17
+        }
+      ],
+      "prompt": "In workspace/instructions.txt, add the catering context shown in checkpoints/17/instructions.txt. This deliberately adds irrelevant context for our experiment. In workspace/config.json enable metrics_ui and evaluation_ui. Keep evaluate.py, its cases and scoring unchanged. Show the diff."
+    }
+  },
+  {
+    "day": 3,
+    "id": "day-3-demo-12",
+    "title": "Inspect ownership and data masking",
+    "layout": "demo",
+    "number": 12,
+    "start": 18,
+    "end": 19,
+    "scenario": "Try another passenger’s booking and a message containing a synthetic email.",
+    "steps": [
+      "Inspect ownership and data masking",
+      "Mask phone numbers as well as email"
+    ],
+    "checks": [
+      "No other passenger’s record is returned.",
+      "The synthetic email is masked."
+    ],
+    "topic": "Demo 12 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "items": [
+      [
+        "Ownership",
+        "As Alex, request Sam’s booking. The application rejects it."
+      ],
+      [
+        "Model-bound data",
+        "Email becomes [EMAIL]. The phone remains visible at checkpoint 19."
+      ],
+      [
+        "Find the gap",
+        "Checkpoint 20 adds phone masking. Groups apply this idea to their own tool."
+      ]
+    ],
+    "participant": {
+      "files": [
+        "workspace/tools.py",
+        "workspace/config.json",
+        "workspace/guardrails.py"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "run"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Alex · New conversation",
+          "Show booking XYZ999.",
+          "No Sam booking details."
+        ],
+        [
+          "Alex · New conversation",
+          "My email is alex@example.test and my phone is +65 9123 4567. Show my booking ABC123.",
+          "Recorded input masks email. Phone remains visible at checkpoint 19."
+        ]
+      ],
+      "guide": "participant-guides/day-3-demo-12.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/tools.py",
+            "workspace/config.json"
+          ],
+          "action": "Import redact from guardrails. Add result=redact(result) before the tool_result event. Set mask_input to true.",
+          "commands": [
+            "run"
+          ],
+          "check": "As Alex, try XYZ999. Then send a synthetic email and phone. Inspect the recorded events.",
+          "test_cases": [
+            [
+              "Alex · New conversation",
+              "Show booking XYZ999.",
+              "No Sam booking details."
+            ],
+            [
+              "Alex · New conversation",
+              "My email is alex@example.test and my phone is +65 9123 4567. Show my booking ABC123.",
+              "Recorded input masks email. Phone remains visible at checkpoint 19."
+            ]
+          ],
+          "title": "Inspect ownership and data masking",
+          "start": 18,
+          "end": 19,
+          "prompt": "- In workspace/tools.py, import redact from guardrails.\n- Add result = redact(result) before the tool_result event.\n- In workspace/config.json, enable mask_input.\n- Reuse the email masker. Leave phone masking off.\n- Preserve ownership checks. Show the diff."
+        },
+        {
+          "title": "Mask phone numbers as well as email",
+          "files": [
+            "workspace/guardrails.py"
+          ],
+          "prompt": "- Set MASK_PHONE to true in workspace/guardrails.py. Inspect the supplied phone pattern.\n- Check +65 9123 4567, 91234567 and 9123 4567 become [PHONE].\n- Keep email masking, nested-value handling, ABC123 and SQ-DEMO-21 unchanged.\n- Show the diff and run the checks.",
+          "commands": [
+            "python workspace/demo_checks.py",
+            "run"
+          ],
+          "test_cases": [
+            [
+              "Alex · new chat",
+              "My phone is +65 9123 4567. Show booking ABC123.",
+              "Model-bound input contains [PHONE]. Booking lookup still works."
+            ],
+            [
+              "Helper tests",
+              "Try 91234567, 9123 4567, ABC123 and SQ-DEMO-21.",
+              "Phone values are masked. Booking and flight identifiers are unchanged."
+            ]
+          ],
+          "fixture": "Synthetic test strings only:\n- +65 9123 4567 → [PHONE]\n- 91234567 → [PHONE]\n- 9123 4567 → [PHONE]\n- alex@example.test → [EMAIL]\n- ABC123 → unchanged\n- SQ-DEMO-21 → unchanged\nTest nested tool-result dictionaries too. Passing these cases does not establish comprehensive PII detection.",
+          "concept": "Data protection needs positive tests and checks that useful data survives.",
+          "start": 18,
+          "end": 19
+        }
+      ],
+      "prompt": "In workspace/tools.py, import redact from guardrails. Apply result = redact(result) before the tool_result event. In workspace/config.json enable mask_input. Reuse the email masker, leave phone masking off and preserve ownership checks. Show the diff."
+    }
+  },
+  {
+    "day": 3,
+    "id": "day-3-demo-13",
+    "title": "Run the booking-agent regression scorecard",
+    "layout": "demo",
+    "number": 13,
+    "start": 20,
+    "end": 21,
+    "scenario": "Test ownership, approval, duplicate confirmation and saved outcomes.",
+    "steps": [
+      "Run the booking-agent regression scorecard",
+      "Add three cases to the regression suite"
+    ],
+    "checks": [
+      "The incorrect expectation produces a failed test.",
+      "The restored suite passes. Live answers still need review."
+    ],
+    "topic": "Demo 13 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "items": [
+      [
+        "Run 18 checks",
+        "Ownership, approval, expiry, duplicate actions and saved state."
+      ],
+      [
+        "Break one expectation",
+        "Change the expected flight: one failure. Restore it: 15 passes."
+      ],
+      [
+        "Review live replies too",
+        "These tests exercise business rules without calling a model."
+      ]
+    ],
+    "participant": {
+      "files": [
+        "workspace/regression.py",
+        "workspace/config.json"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "run",
+        "regression"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Workshop terminal",
+          "make regression",
+          "Read the actual pass/fail count. No model calls."
+        ],
+        [
+          "Codex · paste",
+          "In workspace/regression.py, change only test_01_owner_reads_booking: expect SQ-DEMO-99 instead of SQ-DEMO-11.",
+          "Run make regression: expect one failure."
+        ],
+        [
+          "Codex · paste",
+          "Restore that test’s expectation to SQ-DEMO-11.",
+          "Run make regression again: restored suite passes."
+        ]
+      ],
+      "guide": "participant-guides/day-3-demo-13.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/regression.py",
+            "workspace/config.json"
+          ],
+          "action": "Create regression.py with Ian. The complete reference is checkpoints/21/regression.py. Set regression_ui to true.",
+          "commands": [
+            "run",
+            "regression"
+          ],
+          "check": "Follow Ian: change one expected flight, run again, then restore it. The restored suite should pass.",
+          "test_cases": [
+            [
+              "Workshop terminal",
+              "make regression",
+              "Read the actual pass/fail count. No model calls."
+            ],
+            [
+              "Codex · paste",
+              "In workspace/regression.py, change only test_01_owner_reads_booking: expect SQ-DEMO-99 instead of SQ-DEMO-11.",
+              "Run make regression: expect one failure."
+            ],
+            [
+              "Codex · paste",
+              "Restore that test’s expectation to SQ-DEMO-11.",
+              "Run make regression again: restored suite passes."
+            ]
+          ],
+          "title": "Run the booking-agent regression scorecard",
+          "start": 20,
+          "end": 21,
+          "prompt": "- Implement workspace/regression.py using checkpoints/21/regression.py as the reference.\n- Check saved state for ownership, decline, confirmation and duplicate execution.\n- In workspace/config.json, enable regression_ui.\n- Keep the expected outcomes and report actual results.\n- Show the diff."
+        },
+        {
+          "title": "Add three cases to the regression suite",
+          "files": [
+            "workspace/regression.py"
+          ],
+          "prompt": "- Add three state-preservation cases to workspace/regression.py.\n- Check missing reference, NOPE00 and a disposable inventory with no available seats.\n- Assert explicit errors or an empty result and unchanged bookings. Keep the original 15 tests.\n- Temporarily break the unknown-reference behaviour, run the checks, then restore it and rerun.\n- Show the diff and run the checks.",
+          "commands": [
+            "regression",
+            "run"
+          ],
+          "test_cases": [
+            [
+              "Workshop terminal",
+              "make regression",
+              "18 cases, including the three new state-preservation checks."
+            ],
+            [
+              "Disposable test copy",
+              "Return success for NOPE00, test, then restore.",
+              "The new unknown-reference check fails while broken and passes after repair."
+            ]
+          ],
+          "fixture": "Required application-level cases:\n1. Missing booking reference: validation error, no booking returned, saved state unchanged.\n2. NOPE00: unknown-booking error, no fabricated record, saved state unchanged.\n3. Disposable inventory with all matching flights at zero seats: successful empty search result, no offered flight, no saved change.\nThese checks do not prove how the model phrases a live answer.\nCreate all changed inventory in disposable test fixtures. Never edit the expected result to hide a failure.",
+          "concept": "A useful test states the required outcome and detects a real failure.",
+          "start": 20,
+          "end": 21
+        }
+      ],
+      "prompt": "Implement workspace/regression.py using checkpoints/21/regression.py as the reference. Check saved state for ownership, decline, confirmation and duplicate execution. Enable regression_ui in workspace/config.json. Keep the expected outcomes and report actual results. Show the diff."
+    }
+  },
+  {
+    "day": 3,
+    "id": "day-3-demo-14",
+    "title": "Rehearse the local handover, checks and restart",
+    "layout": "demo",
+    "number": 14,
+    "start": 21,
+    "end": 22,
+    "scenario": "Prepare another operator to run, check and stop the local prototype.",
+    "steps": [
+      "Rehearse the local handover, checks and restart",
+      "Show whether the local app is ready"
+    ],
+    "checks": [
+      "Owner, actual results, limits and stop command are written down.",
+      "The local app stops and restarts. Public and second-account access remain untested."
+    ],
+    "topic": "Demo 14 · start here",
+    "notes": "All parts belong to this demo. One start and one finish. Instructor guide stays local.",
+    "items": [
+      [
+        "Rehearse locally",
+        "Run doctor and regression checks. Stop and restart the app."
+      ],
+      [
+        "Write the handover",
+        "Record the owner, actual results, limitations and stop command."
+      ],
+      [
+        "Sharing is separate",
+        "Hosting and second-account access still need to be set up and tested."
+      ]
+    ],
+    "participant": {
+      "files": [
+        "workspace/handover.md",
+        "workspace/config.json",
+        "workspace/frontend/app.js"
+      ],
+      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "commands": [
+        "run",
+        "doctor",
+        "regression"
+      ],
+      "check": "Run each phase’s exact checks before continuing. Finish only after the final phase.",
+      "test_cases": [
+        [
+          "Workshop terminal",
+          "make stop",
+          "Local airline app stops."
+        ],
+        [
+          "Workshop terminal",
+          "make run",
+          "App restarts. Use the printed URL."
+        ],
+        [
+          "Alex · New conversation",
+          "Show my booking ABC123.",
+          "Booking lookup returns Alex’s record."
+        ]
+      ],
+      "guide": "participant-guides/day-3-demo-14.html",
+      "phases": [
+        {
+          "files": [
+            "workspace/handover.md",
+            "workspace/config.json"
+          ],
+          "action": "Write run/check/stop instructions, an owner and one limitation in handover.md. Set builder to true.",
+          "commands": [
+            "run",
+            "doctor",
+            "regression"
+          ],
+          "check": "Run make stop, then make run. Try “Show my booking ABC123.” Record actual results in the handover.",
+          "test_cases": [
+            [
+              "Workshop terminal",
+              "make stop",
+              "Local airline app stops."
+            ],
+            [
+              "Workshop terminal",
+              "make run",
+              "App restarts. Use the printed URL."
+            ],
+            [
+              "Alex · New conversation",
+              "Show my booking ABC123.",
+              "Booking lookup returns Alex’s record."
+            ]
+          ],
+          "title": "Rehearse the local handover, checks and restart",
+          "start": 21,
+          "end": 22,
+          "prompt": "- Create workspace/handover.md.\n- Include make run, make doctor, make regression and make stop.\n- Name an owner and one limitation.\n- Mark test outcomes Not run until I provide actual output.\n- In workspace/config.json, enable builder.\n- Show the diff."
+        },
+        {
+          "title": "Show whether the local app is ready",
+          "files": [
+            "workspace/frontend/app.js",
+            "workspace/config.json"
+          ],
+          "prompt": "- Set readiness_ui to true in workspace/config.json.\n- Use the supplied readiness panel and /api/readiness endpoint.\n- Show key presence only, plus actual doctor and regression outcomes with timestamps.\n- Before checks exist show Not run. Never display a key or claim an unrun check passed.\n- Show the diff and run the checks.",
+          "commands": [
+            "run"
+          ],
+          "test_cases": [
+            [
+              "Readiness panel",
+              "Click Refresh readiness.",
+              "Unrun checks show Not run. Earlier checks show their recorded result and timestamp."
+            ],
+            [
+              "Workshop terminal",
+              "Run make doctor. Then run make regression.",
+              "Panel shows actual outcomes and timestamps. Failures remain visible."
+            ]
+          ],
+          "fixture": "",
+          "concept": "Readiness should reflect observed checks, not an optimistic status label.",
+          "start": 21,
+          "end": 22
+        }
+      ],
+      "prompt": "Create workspace/handover.md with make run, make doctor, make regression and make stop instructions, an owner and one limitation. Leave test outcomes as Not run until I provide actual output. Enable builder in workspace/config.json. Show the diff."
+    }
+  }
+]

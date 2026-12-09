@@ -1,6 +1,27 @@
 [
- {"id":"fare-flex", "title":"Flex: date changes", "text":"Fictional workshop policy. Flex fares allow date changes. The change fee is SGD 20 plus any positive fare difference. A quote is valid for five minutes, subject to seat availability. The passenger must confirm the exact quote before a booking changes."},
- {"id":"fare-lite", "title":"Lite: date changes", "text":"Fictional workshop policy. Lite fares cannot be changed in this simulation. Offer escalation to a human. Do not invent an exception."},
- {"id":"cancel", "title":"Cancellation and refunds", "text":"Fictional workshop policy. A Flex cancellation has an SGD 50 fee and refunds the remaining paid fare. Lite fares are non-refundable. Always show the quoted refund and request explicit confirmation. All payments are simulated."},
- {"id":"baggage", "title":"Baggage", "text":"Fictional workshop policy. Flex includes 30 kg of checked baggage, Lite includes 20 kg. This is workshop data, not Singapore Airlines policy. Special sports-equipment rules are not supplied; escalate rather than guess."}
+  {
+    "id": "fare-flex",
+    "title": "Flex: date changes",
+    "text": "Fictional workshop policy. Flex fares allow date changes. The change fee is SGD 20 plus any positive fare difference. A quote is valid for five minutes, subject to seat availability. The passenger must confirm the exact quote before a booking changes."
+  },
+  {
+    "id": "fare-lite",
+    "title": "Lite: date changes",
+    "text": "Fictional workshop policy. Lite fares cannot be changed in this simulation. Offer escalation to a human. Do not invent an exception."
+  },
+  {
+    "id": "cancel",
+    "title": "Cancellation and refunds",
+    "text": "Fictional workshop policy. A Flex cancellation has an SGD 50 fee and refunds the remaining paid fare. Lite fares are non-refundable. Always show the quoted refund and request explicit confirmation. All payments are simulated."
+  },
+  {
+    "id": "baggage",
+    "title": "Baggage",
+    "text": "Fictional workshop policy. Flex includes 30 kg of checked baggage, Lite includes 20 kg. This is workshop data, not Singapore Airlines policy. Special sports-equipment rules are not supplied; escalate rather than guess."
+  },
+  {
+    "id": "special-meals",
+    "title": "Special meal vegetarian child deadline policy",
+    "text": "Fictional international flights: vegetarian or child meal requests require at least 24 hours before departure. Within 24 hours no special-meal requests are accepted. Nut-free certification and medical-diet rules are not supplied. An information answer does not submit a request."
+  }
 ]
