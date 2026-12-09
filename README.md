@@ -1,6 +1,6 @@
 # Module 5 · Airline agent workshop
 
-Build a fictional airline assistant through 14 demos across all three days. Use Codex for edits and follow the start and finish checkpoints on each slide. Each demo includes all of its parts before one final finish command. The group project is a separate hotel agent built from scratch.
+Build a fictional airline assistant through 14 demos across all three days. Type the demo code directly in VS Code, or use the browser Playground. Follow the start and finish checkpoints on each slide. Codex is used only for the separate hotel group project. Each demo includes all of its parts before one final finish command. The group project is a separate hotel agent built from scratch.
 
 This repository is independent of the teaching slide deck. All passengers, bookings, prices and policies are fictional. No Singapore Airlines systems are connected. The app runs on your laptop and uses your own OpenAI API key for live model calls.
 

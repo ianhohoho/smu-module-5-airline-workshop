@@ -25,7 +25,7 @@
         "workspace/runner.py",
         "workspace/frontend/app.js"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run"
       ],
@@ -65,7 +65,7 @@
           "title": "Make the first live model call",
           "start": 0,
           "end": 1,
-          "prompt": "- Edit workspace/agent.py: replace the fixed respond() answer with a live OpenAI Responses call.\n- Keep the function signature and answer events. Send instructions and this session’s messages.\n- In workspace/config.json, set engine to raw.\n- Do not add tools or booking writes.\n- Show the diff."
+          "prompt": "- Edit workspace/agent.py: replace the fixed respond() answer with a live OpenAI Responses call.\n- Keep the function signature and answer events. Send instructions and this session’s messages.\n- In workspace/config.json, set engine to raw.\n- Do not add tools or booking writes."
         },
         {
           "title": "Answer in the passenger’s preferred language",
@@ -75,7 +75,7 @@
             "workspace/frontend/app.js",
             "workspace/config.json"
           ],
-          "prompt": "- Enable language_ui in workspace/config.json.\n- Use the supplied English / Mandarin selector and validated language field. Keep conversation history.\n- Inspect the request in server.py and the reply handling in workspace/agent.py. Do not add tools.\n- Show the diff and run the checks.",
+          "prompt": "- Enable language_ui in workspace/config.json.\n- Use the supplied English / Mandarin selector and validated language field. Keep conversation history.\n- Inspect the request in server.py and the reply handling in workspace/agent.py. Do not add tools.",
           "commands": [
             "run"
           ],
@@ -127,7 +127,7 @@
         "workspace/config.json",
         "workspace/tools.py"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run"
       ],
@@ -183,7 +183,7 @@
           "files": [
             "workspace/instructions.txt"
           ],
-          "action": "Open Codex in VS Code → New chat. Paste the prompt on the next slide (Copy prompt). Review its changes before saving.",
+          "action": "Open the listed files and type the edits shown by Ian. Check against the full guide.",
           "commands": [
             "run"
           ],
@@ -205,7 +205,7 @@
               "Clear error. No invented itinerary."
             ]
           ],
-          "prompt": "- Edit workspace/instructions.txt only.\n- Ask for a booking reference when it is missing.\n- Explain unknown references without inventing booking details.\n- Keep ownership checks and tool permissions unchanged.\n- Apply the edit and show the changed lines.",
+          "prompt": "- Edit workspace/instructions.txt only.\n- Ask for a booking reference when it is missing.\n- Explain unknown references without inventing booking details.\n- Keep ownership checks and tool permissions unchanged.",
           "title": "Make booking errors easy to understand",
           "start": 2,
           "end": 3
@@ -216,7 +216,7 @@
             "workspace/agent.py",
             "workspace/tools.py"
           ],
-          "prompt": "- In workspace/agent.py, add get_baggage_allowance to ALLOWED. Keep existing tools.\n- Inspect its definition and dispatcher in workspace/tools.py. Reuse the ownership-checked lookup.\n- Use the supplied fictional values: Flex 30 kg, Lite 20 kg. Unknown fare or sports equipment: no rule supplied.\n- Show the diff and run the checks.",
+          "prompt": "- In workspace/agent.py, add get_baggage_allowance to ALLOWED. Keep existing tools.\n- Inspect its definition and dispatcher in workspace/tools.py. Reuse the ownership-checked lookup.\n- Use the supplied fictional values: Flex 30 kg, Lite 20 kg. Unknown fare or sports equipment: no rule supplied.",
           "commands": [
             "run"
           ],
@@ -251,7 +251,7 @@
     "end": 5,
     "scenario": "Make the chat’s error message more visible.",
     "steps": [
-      "Ask Codex for one small interface change",
+      "Make error messages easier to see",
       "Turn a booking result into an itinerary card",
       "Show the evidence behind a reply"
     ],
@@ -267,7 +267,7 @@
         "workspace/config.json",
         "workspace/frontend/app.js"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run"
       ],
@@ -301,7 +301,7 @@
           "files": [
             "workspace/frontend/style.css"
           ],
-          "action": "Open Codex in VS Code → New chat. Paste the prompt on the next slide (Copy prompt). Review its changes before saving.",
+          "action": "Open the listed files and type the edits shown by Ian. Check against the full guide.",
           "commands": [
             "run"
           ],
@@ -318,8 +318,8 @@
               "Friday · SQ-DEMO-11 · seat 18A."
             ]
           ],
-          "prompt": "- Edit workspace/frontend/style.css only.\n- For .error: use a pale red background, dark text and a solid red left border.\n- Keep all other styles, booking logic and data unchanged.\n- Do not edit checkpoints/.\n- Apply the edit and show the changed lines.",
-          "title": "Ask Codex for one small interface change",
+          "prompt": "- Edit workspace/frontend/style.css only.\n- For .error: use a pale red background, dark text and a solid red left border.\n- Keep all other styles, booking logic and data unchanged.\n- Do not edit checkpoints/.",
+          "title": "Make error messages easier to see",
           "start": 3,
           "end": 4
         },
@@ -329,7 +329,7 @@
             "workspace/frontend/app.js",
             "workspace/frontend/style.css"
           ],
-          "action": "Open Codex in VS Code → New chat. Paste the prompt on the next slide (Copy prompt). Review its changes before saving.",
+          "action": "Open the listed files and type the edits shown by Ian. Check against the full guide.",
           "commands": [
             "run"
           ],
@@ -357,7 +357,7 @@
             "workspace/frontend/app.js",
             "workspace/config.json"
           ],
-          "prompt": "- Set evidence_ui to true in workspace/config.json.\n- Inspect the supplied per-turn “Where this answer came from” panel in workspace/frontend/app.js.\n- Show tool names, returned facts and errors. Preserve the itinerary card and loading state.\n- Show the diff and run the checks.",
+          "prompt": "- Set evidence_ui to true in workspace/config.json.\n- Inspect the supplied per-turn “Where this answer came from” panel in workspace/frontend/app.js.\n- Show tool names, returned facts and errors. Preserve the itinerary card and loading state.",
           "commands": [
             "run"
           ],
@@ -407,7 +407,7 @@
         "workspace/config.json",
         "workspace/tools.py"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run"
       ],
@@ -452,7 +452,7 @@
           "title": "Answer from a supplied fare-policy passage",
           "start": 5,
           "end": 6,
-          "prompt": "- In workspace/agent.py, add search_policy to ALLOWED.\n- In workspace/config.json, enable policy_ui.\n- Reuse the supplied search function and source cards.\n- Read workspace/policies.json to understand the data.\n- Do not add a retrieval service or invent policies.\n- Show the diff."
+          "prompt": "- In workspace/agent.py, add search_policy to ALLOWED.\n- In workspace/config.json, enable policy_ui.\n- Reuse the supplied search function and source cards.\n- Read workspace/policies.json to understand the data.\n- Do not add a retrieval service or invent policies."
         },
         {
           "title": "Teach the agent a special-meal policy",
@@ -460,7 +460,7 @@
             "workspace/policies.json",
             "workspace/tools.py"
           ],
-          "prompt": "- Add a special-meals source to workspace/policies.json. Keep the fare policies.\n- Fictional international flights: vegetarian or child meal, requested at least 24 hours before departure.\n- Within 24 hours: no request. Nut-free certification is not supplied. Do not book a meal.\n- Use the existing search_policy tool and show the supporting passage.\n- Show the diff and run the checks.",
+          "prompt": "- Add a special-meals source to workspace/policies.json. Keep the fare policies.\n- Fictional international flights: vegetarian or child meal, requested at least 24 hours before departure.\n- Within 24 hours: no request. Nut-free certification is not supplied. Do not book a meal.\n- Use the existing search_policy tool and show the supporting passage.",
           "commands": [
             "run"
           ],
@@ -511,7 +511,7 @@
         "workspace/config.json",
         "workspace/tools.py"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run"
       ],
@@ -570,7 +570,7 @@
           "title": "Replace the raw loop with LangChain",
           "start": 6,
           "end": 7,
-          "prompt": "- In workspace/agent.py, replace the raw loop with LangChain create_agent.\n- Adapt the existing tools using their schemas and dispatcher.\n- Pass this session’s messages and return updated history.\n- Preserve events and ownership checks.\n- In workspace/config.json, set engine to langchain.\n- Show the diff."
+          "prompt": "- In workspace/agent.py, replace the raw loop with LangChain create_agent.\n- Adapt the existing tools using their schemas and dispatcher.\n- Pass this session’s messages and return updated history.\n- Preserve events and ownership checks.\n- In workspace/config.json, set engine to langchain."
         },
         {
           "files": [
@@ -578,7 +578,7 @@
             "workspace/tools.py",
             "workspace/config.json"
           ],
-          "action": "Open Codex in VS Code → New chat. Paste the prompt on the next slide (Copy prompt). Review its changes before saving.",
+          "action": "Open the listed files and type the edits shown by Ian. Check against the full guide.",
           "commands": [
             "run"
           ],
@@ -611,7 +611,7 @@
             "workspace/agent.py",
             "workspace/tools.py"
           ],
-          "prompt": "- Add get_airport_services to ALLOWED in workspace/agent.py. Keep existing tools.\n- Reuse its supplied implementation in workspace/tools.py.\n- Use the booking’s departure airport for follow-ups. Unknown airport: return unavailable.\n- Show the diff and run the checks.",
+          "prompt": "- Add get_airport_services to ALLOWED in workspace/agent.py. Keep existing tools.\n- Reuse its supplied implementation in workspace/tools.py.\n- Use the booking’s departure airport for follow-ups. Unknown airport: return unavailable.",
           "commands": [
             "run"
           ],
@@ -662,7 +662,7 @@
         "workspace/mcp_server.py",
         "workspace/fixtures.json"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run"
       ],
@@ -701,13 +701,13 @@
           "title": "Connect alternative-flight search through MCP",
           "start": 8,
           "end": 9,
-          "prompt": "- In workspace/agent.py, set USE_MCP = True.\n- Reuse the supplied MCP adapter and mcp_server.py.\n- Keep discovery, tool calls and inventory rules unchanged.\n- Show the diff.\n- Explain where the server’s search_flights function runs."
+          "prompt": "- In workspace/agent.py, set USE_MCP = True.\n- Reuse the supplied MCP adapter and mcp_server.py.\n- Keep discovery, tool calls and inventory rules unchanged.\n- Explain where the server’s search_flights function runs."
         },
         {
           "files": [
             "workspace/fixtures.json"
           ],
-          "action": "Open Codex in VS Code → New chat. Paste the prompt on the next slide (Copy prompt). Review its changes before saving.",
+          "action": "Open the listed files and type the edits shown by Ian. Check against the full guide.",
           "commands": [
             "reset",
             "run"
@@ -720,7 +720,7 @@
               "SQ-DEMO-23 is offered.  SQ-DEMO-21 is absent."
             ]
           ],
-          "prompt": "- Edit workspace/fixtures.json only.\n- For flight SQ-DEMO-21, set seats to 0.\n- Keep SQ-DEMO-23 and all other records unchanged.\n- Apply the edit and show the changed lines.\n- Do not reset or run the app. I will run those commands.",
+          "prompt": "- Edit workspace/fixtures.json only.\n- For flight SQ-DEMO-21, set seats to 0.\n- Keep SQ-DEMO-23 and all other records unchanged.\n- Do not reset or run the app. I will run those commands.",
           "title": "Make one flight full and check the options",
           "start": 9,
           "end": 10
@@ -731,7 +731,7 @@
             "workspace/mcp_server.py",
             "workspace/agent.py"
           ],
-          "prompt": "- Add get_seat_map(flight_id) to workspace/mcp_server.py using @mcp.tool.\n- For SQ-DEMO-21 return available seats 18A (window) and 18C (aisle). Exclude occupied 18B.\n- Other flights: return a seat-map-unavailable error. This tool must not reserve seats.\n- Use the existing MCP discovery and result display.\n- Show the diff and run the checks.",
+          "prompt": "- Add get_seat_map(flight_id) to workspace/mcp_server.py using @mcp.tool.\n- For SQ-DEMO-21 return available seats 18A (window) and 18C (aisle). Exclude occupied 18B.\n- Other flights: return a seat-map-unavailable error. This tool must not reserve seats.\n- Use the existing MCP discovery and result display.",
           "commands": [
             "run"
           ],
@@ -786,7 +786,7 @@
         "workspace/business.py",
         "workspace/frontend/app.js"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "reset",
         "run"
@@ -814,8 +814,8 @@
           "All confirmation checks pass."
         ],
         [
-          "Codex · paste test output, then type",
-          "Record these actual test results in workspace/confirmation-checks.md. Include failures. Do not change the code or tests.",
+          "VS Code · workspace/confirmation-checks.md",
+          "Type the actual pass/fail results from the terminal into workspace/confirmation-checks.md. Include failures. Leave the tests unchanged.",
           "Observed-results column matches your output."
         ]
       ],
@@ -852,14 +852,14 @@
           "title": "Complete a change after the customer confirms",
           "start": 10,
           "end": 11,
-          "prompt": "- In workspace/agent.py, enable the supplied quote and action tools in ALLOWED.\n- In workspace/fixtures.json, restore SQ-DEMO-21 seats to 2.\n- Preserve Confirm/Decline, ownership, expiry and duplicate-execution checks.\n- Show the diff."
+          "prompt": "- In workspace/agent.py, enable the supplied quote and action tools in ALLOWED.\n- In workspace/fixtures.json, restore SQ-DEMO-21 seats to 2.\n- Preserve Confirm/Decline, ownership, expiry and duplicate-execution checks."
         },
         {
           "files": [
             "verification/test_workshop.py",
             "workspace/confirmation-checks.md"
           ],
-          "action": "Open Codex in VS Code → New chat. Paste the prompt on the next slide (Copy prompt). Review its changes before saving.",
+          "action": "Open the listed files and type the edits shown by Ian. Check against the full guide.",
           "commands": [
             "check --confirmations"
           ],
@@ -871,12 +871,12 @@
               "All confirmation checks pass."
             ],
             [
-              "Codex · paste test output, then type",
-              "Record these actual test results in workspace/confirmation-checks.md. Include failures. Do not change the code or tests.",
+              "VS Code · workspace/confirmation-checks.md",
+              "Type the actual pass/fail results from the terminal into workspace/confirmation-checks.md. Include failures. Leave the tests unchanged.",
               "Observed-results column matches your output."
             ]
           ],
-          "prompt": "- Read verification/test_workshop.py.\n- Explain test_decline_no_change and test_confirm_once_and_duplicate, and the saved values they check.\n- Do not modify tests or booking code.\n- Create workspace/confirmation-checks.md: rows for decline, confirm and repeat.\n- Add expected and observed result columns.\n- Mark observed results Not run until I provide test output.",
+          "prompt": "- Read verification/test_workshop.py.\n- Explain test_decline_no_change and test_confirm_once_and_duplicate, and the saved values they check.\n- Do not modify tests or booking code.\n- Create workspace/confirmation-checks.md: rows for decline, confirm and repeat.\n- Add expected and observed result columns.\n- Keep observed results as Not run until you run the tests. Then type the actual results.",
           "title": "Test decline, confirm and repeated confirmation",
           "start": 11,
           "end": 12
@@ -889,7 +889,7 @@
             "workspace/business.py",
             "workspace/frontend/app.js"
           ],
-          "prompt": "- Add quote_meal_request and save_meal_request to ALLOWED in workspace/agent.py.\n- Reuse the supplied tool definitions, SQLite meal proposal and approval logic.\n- ABC123 is eligible for vegetarian or child meal in this fictional fixture.\n- Show the meal proposal with Confirm / Decline. Preserve session checks and repeated-approval protection.\n- Show the diff and run the checks.",
+          "prompt": "- Add quote_meal_request and save_meal_request to ALLOWED in workspace/agent.py.\n- Reuse the supplied tool definitions, SQLite meal proposal and approval logic.\n- ABC123 is eligible for vegetarian or child meal in this fictional fixture.\n- Show the meal proposal with Confirm / Decline. Preserve session checks and repeated-approval protection.",
           "commands": [
             "run"
           ],
@@ -939,7 +939,7 @@
         "workspace/config.json",
         "workspace/frontend/app.js"
       ],
-      "action": "Check Agents API access first. If unavailable, follow Ian’s run and inspect the supplied code.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run"
       ],
@@ -1001,7 +1001,7 @@
           "title": "Run the same journey through the Agents API",
           "start": 12,
           "end": 13,
-          "prompt": "- Use checkpoints/13/agent.py as the installed Agents API reference.\n- Adapt workspace/agent.py to that managed-session flow.\n- Preserve session tracking, cleanup, events and local approval rules.\n- In workspace/config.json, set engine to agents_api.\n- Show the diff."
+          "prompt": "- Use checkpoints/13/agent.py as the installed Agents API reference.\n- Adapt workspace/agent.py to that managed-session flow.\n- Preserve session tracking, cleanup, events and local approval rules.\n- In workspace/config.json, set engine to agents_api."
         },
         {
           "title": "Show and reset the managed session",
@@ -1010,7 +1010,7 @@
             "workspace/frontend/app.js",
             "workspace/config.json"
           ],
-          "prompt": "- Emit managed_session with session_id and fresh after the Agents API returns.\n- Set managed_session_ui to true in workspace/config.json.\n- Use the existing New conversation control. Show the new ID after its first reply. Keep the remote-session ledger and saved bookings.\n- Show the diff and run the checks.",
+          "prompt": "- Emit managed_session with session_id and fresh after the Agents API returns.\n- Set managed_session_ui to true in workspace/config.json.\n- Use the existing New conversation control. Show the new ID after its first reply. Keep the remote-session ledger and saved bookings.",
           "commands": [
             "run"
           ],
@@ -1061,7 +1061,7 @@
         "workspace/config.json",
         "workspace/frontend/app.js"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run"
       ],
@@ -1123,7 +1123,7 @@
             "workspace/frontend/app.js",
             "workspace/config.json"
           ],
-          "prompt": "- Set style_presets to true in workspace/config.json.\n- Use the supplied Concise and Step-by-step controls in workspace/frontend/app.js.\n- Save the chosen guidance, then start a new conversation. Keep permissions and approval rules unchanged.\n- Show the diff and run the checks.",
+          "prompt": "- Set style_presets to true in workspace/config.json.\n- Use the supplied Concise and Step-by-step controls in workspace/frontend/app.js.\n- Save the chosen guidance, then start a new conversation. Keep permissions and approval rules unchanged.",
           "commands": [
             "run"
           ],
@@ -1186,7 +1186,7 @@
         "workspace/config.json",
         "workspace/runner.py"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run"
       ],
@@ -1255,7 +1255,7 @@
           "title": "Find the failed tool in a trace",
           "start": 14,
           "end": 15,
-          "prompt": "- Open workspace/config.json.\n- Set trace to true.\n- Set builder to false.\n- Keep every other field unchanged.\n- Reuse the supplied trace and alert collection.\n- Do not add a monitoring service.\n- Show the diff."
+          "prompt": "- Open workspace/config.json.\n- Set trace to true.\n- Set builder to false.\n- Keep every other field unchanged.\n- Reuse the supplied trace and alert collection.\n- Do not add a monitoring service."
         },
         {
           "title": "Alert when a tool is slow",
@@ -1263,7 +1263,7 @@
             "workspace/runner.py",
             "workspace/config.json"
           ],
-          "prompt": "- Set slow_tool_alerts to true in workspace/config.json.\n- Measure tool_start to tool_result in workspace/runner.py using a monotonic clock.\n- Above 2,000 ms, append run ID, tool and duration to the existing alert collection.\n- Use state/slow-tool.flag for a 2,500 ms test delay. Default off. Do not add a monitoring service.\n- Show the diff and run the checks.",
+          "prompt": "- Set slow_tool_alerts to true in workspace/config.json.\n- Measure tool_start to tool_result in workspace/runner.py using a monotonic clock.\n- Above 2,000 ms, append run ID, tool and duration to the existing alert collection.\n- Use state/slow-tool.flag for a 2,500 ms test delay. Default off. Do not add a monitoring service.",
           "commands": [
             "run"
           ],
@@ -1331,7 +1331,7 @@
         "workspace/config.json",
         "workspace/context_benchmark.py"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run",
         "benchmark"
@@ -1377,14 +1377,14 @@
           "title": "Run a small before-and-after experiment",
           "start": 16,
           "end": 17,
-          "prompt": "- In workspace/instructions.txt, add the catering context from checkpoints/17/instructions.txt.\n- This adds irrelevant context for the experiment.\n- In workspace/config.json, enable metrics_ui and evaluation_ui.\n- Keep evaluate.py, its cases and scoring unchanged.\n- Show the diff."
+          "prompt": "- In workspace/instructions.txt, add the catering context from checkpoints/17/instructions.txt.\n- This adds irrelevant context for the experiment.\n- In workspace/config.json, enable metrics_ui and evaluation_ui.\n- Keep evaluate.py, its cases and scoring unchanged."
         },
         {
           "title": "Measure the cost of a longer conversation",
           "files": [
             "workspace/context_benchmark.py"
           ],
-          "prompt": "- Create workspace/context_benchmark.py using the three cases in this demo’s guide.\n- Compare full history with relevant context using the same model and verified booking record.\n- Record actual input/output tokens, elapsed time and correctness. Preserve the confirmation before six live calls.\n- Save results under state/evaluations. Do not invent measurements.\n- Show the diff and run the checks.",
+          "prompt": "- Create workspace/context_benchmark.py using the three cases in this demo’s guide.\n- Compare full history with relevant context using the same model and verified booking record.\n- Record actual input/output tokens, elapsed time and correctness. Preserve the confirmation before six live calls.\n- Save results under state/evaluations. Do not invent measurements.",
           "commands": [
             "python workspace/context_benchmark.py",
             "run"
@@ -1449,7 +1449,7 @@
         "workspace/config.json",
         "workspace/guardrails.py"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run"
       ],
@@ -1500,7 +1500,7 @@
           "files": [
             "workspace/guardrails.py"
           ],
-          "prompt": "- Set MASK_PHONE to true in workspace/guardrails.py. Inspect the supplied phone pattern.\n- Check +65 9123 4567, 91234567 and 9123 4567 become [PHONE].\n- Keep email masking, nested-value handling, ABC123 and SQ-DEMO-21 unchanged.\n- Show the diff and run the checks.",
+          "prompt": "- Set MASK_PHONE to true in workspace/guardrails.py. Inspect the supplied phone pattern.\n- Check +65 9123 4567, 91234567 and 9123 4567 become [PHONE].\n- Keep email masking, nested-value handling, ABC123 and SQ-DEMO-21 unchanged.",
           "commands": [
             "python workspace/demo_checks.py",
             "run"
@@ -1564,7 +1564,7 @@
         "workspace/regression.py",
         "workspace/config.json"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run",
         "regression"
@@ -1577,12 +1577,12 @@
           "Read the actual pass/fail count. No model calls."
         ],
         [
-          "Codex · paste",
+          "VS Code · workspace/regression.py",
           "In workspace/regression.py, change only test_01_owner_reads_booking: expect SQ-DEMO-99 instead of SQ-DEMO-11.",
           "Run make regression: expect one failure."
         ],
         [
-          "Codex · paste",
+          "VS Code · workspace/regression.py",
           "Restore that test’s expectation to SQ-DEMO-11.",
           "Run make regression again: restored suite passes."
         ]
@@ -1607,12 +1607,12 @@
               "Read the actual pass/fail count. No model calls."
             ],
             [
-              "Codex · paste",
+              "VS Code · workspace/regression.py",
               "In workspace/regression.py, change only test_01_owner_reads_booking: expect SQ-DEMO-99 instead of SQ-DEMO-11.",
               "Run make regression: expect one failure."
             ],
             [
-              "Codex · paste",
+              "VS Code · workspace/regression.py",
               "Restore that test’s expectation to SQ-DEMO-11.",
               "Run make regression again: restored suite passes."
             ]
@@ -1620,14 +1620,14 @@
           "title": "Run the booking-agent regression scorecard",
           "start": 20,
           "end": 21,
-          "prompt": "- Implement workspace/regression.py using checkpoints/21/regression.py as the reference.\n- Check saved state for ownership, decline, confirmation and duplicate execution.\n- In workspace/config.json, enable regression_ui.\n- Keep the expected outcomes and report actual results.\n- Show the diff."
+          "prompt": "- Implement workspace/regression.py using checkpoints/21/regression.py as the reference.\n- Check saved state for ownership, decline, confirmation and duplicate execution.\n- In workspace/config.json, enable regression_ui.\n- Keep the expected outcomes and report actual results."
         },
         {
           "title": "Add three cases to the regression suite",
           "files": [
             "workspace/regression.py"
           ],
-          "prompt": "- Add three state-preservation cases to workspace/regression.py.\n- Check missing reference, NOPE00 and a disposable inventory with no available seats.\n- Assert explicit errors or an empty result and unchanged bookings. Keep the original 15 tests.\n- Temporarily break the unknown-reference behaviour, run the checks, then restore it and rerun.\n- Show the diff and run the checks.",
+          "prompt": "- Add three state-preservation cases to workspace/regression.py.\n- Check missing reference, NOPE00 and a disposable inventory with no available seats.\n- Assert explicit errors or an empty result and unchanged bookings. Keep the original 15 tests.\n- Temporarily break the unknown-reference behaviour, run the checks, then restore it and rerun.",
           "commands": [
             "regression",
             "run"
@@ -1692,7 +1692,7 @@
         "workspace/config.json",
         "workspace/frontend/app.js"
       ],
-      "action": "Open Codex in VS Code. Use the next slide’s prompt. Review the diff.",
+      "action": "Open the listed files. Type the edits with Ian. Use the full guide for exact code.",
       "commands": [
         "run",
         "doctor",
@@ -1750,7 +1750,7 @@
           "title": "Rehearse the local handover, checks and restart",
           "start": 21,
           "end": 22,
-          "prompt": "- Create workspace/handover.md.\n- Include make run, make doctor, make regression and make stop.\n- Name an owner and one limitation.\n- Mark test outcomes Not run until I provide actual output.\n- In workspace/config.json, enable builder.\n- Show the diff."
+          "prompt": "- Create workspace/handover.md.\n- Include make run, make doctor, make regression and make stop.\n- Name an owner and one limitation.\n- Mark test outcomes Not run until I provide actual output.\n- In workspace/config.json, enable builder."
         },
         {
           "title": "Show whether the local app is ready",
@@ -1758,7 +1758,7 @@
             "workspace/frontend/app.js",
             "workspace/config.json"
           ],
-          "prompt": "- Set readiness_ui to true in workspace/config.json.\n- Use the supplied readiness panel and /api/readiness endpoint.\n- Show key presence only, plus actual doctor and regression outcomes with timestamps.\n- Before checks exist show Not run. Never display a key or claim an unrun check passed.\n- Show the diff and run the checks.",
+          "prompt": "- Set readiness_ui to true in workspace/config.json.\n- Use the supplied readiness panel and /api/readiness endpoint.\n- Show key presence only, plus actual doctor and regression outcomes with timestamps.\n- Before checks exist show Not run. Never display a key or claim an unrun check passed.",
           "commands": [
             "run"
           ],

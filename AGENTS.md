@@ -1,8 +1,10 @@
-# Workshop coding assistant
+# Workshop guidance
 
 Help a beginner with the current airline demo in workspace/. Read workspace/config.json first. Follow the current deck, the learner's request and the matching task brief. Explain changes simply, show the diff and check the actual result.
 
 ## Airline demos and required demo parts
+
+- Demos are manual live coding in VS Code or the browser Playground. Do not direct participants to Codex or generate their demo edits. Codex is reserved for the separate hotel group project.
 
 - Participants may follow the demos on all three days. Use the start and finish checkpoints stated on the current demo slide.
 - Read SESSIONS.md and the matching participant guide from the deck. Every demo includes all its parts.
