@@ -622,9 +622,14 @@
               "Booking establishes SIN as the departure airport."
             ],
             [
-              "Same chat",
+              "Same conversation, after the ABC123 booking result",
               "Is there a lounge at the departure airport?",
-              "Tool receives SIN and returns the fictional lounge information."
+              "Activity shows get_airport_services requested with SIN, then returned with East Lounge. The reply is readable text."
+            ],
+            [
+              "New conversation without a booking or airport",
+              "Is there a lounge at the departure airport?",
+              "The agent may ask for the airport or booking reference. A clarification can have no tool calls. Supply ABC123 to continue."
             ]
           ],
           "fixture": "Fictional airport services:\n- SIN: East Lounge, 06:00–23:00. Assistance desk, 24 hours.\n- NRT: North Lounge, 07:00–21:00. Assistance desk, 07:00–22:00.\n- Other airport codes: information unavailable.\nThese entries are invented for the exercise.",

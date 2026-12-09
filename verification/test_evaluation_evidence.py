@@ -30,6 +30,7 @@ def test_eval_preserves_both_reports(tmp_path,monkeypatch):
 def test_langchain_closes_async_client_on_success_and_error(tmp_path,monkeypatch):
     import asyncio
     from types import SimpleNamespace
+    from langchain_core.messages import AIMessage
     spec=importlib.util.spec_from_file_location('rehearsal_langchain',ROOT/'authoring'/'langchain_loop.py')
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     import shutil
@@ -39,7 +40,7 @@ def test_langchain_closes_async_client_on_success_and_error(tmp_path,monkeypatch
         async def close(self):closed.append(True)
     monkeypatch.setattr(module,'ChatOpenAI',lambda **kwargs:SimpleNamespace(root_async_client=Client()))
     class Agent:
-        async def ainvoke(self,*args,**kwargs):return {'messages':[SimpleNamespace(content='Ready',usage_metadata=None)]}
+        async def ainvoke(self,*args,**kwargs):return {'messages':[AIMessage(content='Ready')]}
     monkeypatch.setattr(module,'create_agent',lambda **kwargs:Agent())
     module.respond('test',[],tmp_path,'alex','s',lambda event:None,'test')
     assert closed==[True]

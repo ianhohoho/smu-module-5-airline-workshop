@@ -52,8 +52,9 @@ async def run_agent(text, history, root, customer, session, emit, instructions):
             if message in history: continue
             usage=getattr(message,'usage_metadata',None)
             if usage: emit({'type':'usage',**usage})
-        answer=result['messages'][-1].content
-        if not isinstance(answer,str): answer=json.dumps(answer)
+        # LangChain content may contain structured text and reasoning blocks.
+        # Display only the message text, not the provider's JSON envelope.
+        answer=result['messages'][-1].text
         emit({'type':'answer','text':answer})
         return result['messages']
 
